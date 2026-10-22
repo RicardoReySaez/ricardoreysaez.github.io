@@ -112,7 +112,7 @@ Franco-Martínez, A., Vadillo, M. A., & [**Rey-Sáez, R.**]{.underline} (2026, O
 
 ::: {.content-visible when-format="html"}
 ::: {.btn-group role="group" aria-label="Open Science Links"}
-[Data](https://doi.org/10.5281/zenodo.23416077){.btn-sm .btn .btn-primary aria-label="Data"}
+[Data](){.btn-sm .btn .disabled .btn-primary title="data unavailable"}
 [Code](https://github.com/AliciaFrancoMartinez/multisitepower_tutorial){.btn-sm .btn .btn-primary aria-label="Code"}
 [PDF](https://osf.io/preprints/psyarxiv/gwhzv_v1){.btn-sm .btn .btn-primary aria-label="PDF"}
 [OSF](){.btn-sm .btn .disabled .btn-primary title="OSF unavailable"}
