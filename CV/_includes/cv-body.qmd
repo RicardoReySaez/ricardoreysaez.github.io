@@ -93,6 +93,7 @@
 
 ::: {.content-visible when-format="pdf"}
 
+1. Franco-Martínez, A., Vadillo, M. A., & [**Rey-Sáez, R.**]{.underline} (2026, October 19). How Many Sites, Participants, and Trials? A Tutorial on Multilevel Power Analysis for Multisite Studies with Repeated Measures. *PsyArXiv*. <https://doi.org/10.31234/osf.io/gwhzv_v1>
 1. [**Rey-Sáez, R.**]{.underline}, & Revuelta, J. (2026). An Efficient Rotation-Sign-Permutation Algorithm to Solve Rotational Indeterminacy in Bayesian Exploratory Factor Analysis. *Bayesian Analysis*. <https://doi.org/10.1214/26-BA1611>
 1. [**Rey-Sáez, R.**]{.underline}, Franco-Martínez, A., Revuelta, J. & Vadillo, M. A. (2026). A Unified Framework for Psychometrics in Experimental Psychology: The Standardized Generalized Hierarchical Factor Model. *Psychological Methods*. Advance online publication. <https://doi.org/10.1037/met0000846>
 1. Garre-Frutos, F., Martínez-López, P., Ariza, A., [**Rey-Sáez, R.**]{.underline}, Luque, D., Vadillo, M. A., & González, F. (2026, March 22). Explicit knowledge modulates Pavlovian attentional biases. *PsyArxiv*. <https://doi.org/10.31234/osf.io/uwge3_v2>
@@ -106,6 +107,17 @@
 :::
 
 ::: {.content-visible when-format="html"}
+
+Franco-Martínez, A., Vadillo, M. A., & [**Rey-Sáez, R.**]{.underline} (2026, October 19). How Many Sites, Participants, and Trials? A Tutorial on Multilevel Power Analysis for Multisite Studies with Repeated Measures. *PsyArXiv*. <https://doi.org/10.31234/osf.io/gwhzv_v1>
+
+::: {.content-visible when-format="html"}
+::: {.btn-group role="group" aria-label="Open Science Links"}
+[Data](https://doi.org/10.5281/zenodo.23416077){.btn-sm .btn .btn-primary aria-label="Data"}
+[Code](https://github.com/AliciaFrancoMartinez/multisitepower_tutorial){.btn-sm .btn .btn-primary aria-label="Code"}
+[PDF](https://osf.io/preprints/psyarxiv/gwhzv_v1){.btn-sm .btn .btn-primary aria-label="PDF"}
+[OSF](){.btn-sm .btn .disabled .btn-primary title="OSF unavailable"}
+:::
+:::
 
 [**Rey-Sáez, R.**]{.underline}, & Revuelta, J. (2026). An Efficient Rotation-Sign-Permutation Algorithm to Solve Rotational Indeterminacy in Bayesian Exploratory Factor Analysis. *Bayesian Analysis*. <https://doi.org/10.1214/26-BA1611>
 
