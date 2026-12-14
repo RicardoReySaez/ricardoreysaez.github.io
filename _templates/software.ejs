@@ -1,0 +1,37 @@
+```{=html}
+<%
+// Página Software. Los datos llegan preparados por scripts/build-data.ts.
+// Textos de la interfaz: t('inglés', 'castellano').
+const es = templateParams.lang === 'es', root = es ? '../../' : '../';
+const t = (en, sp) => (es ? sp : en);
+const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const button = (href, label) => (href ? `<a href="${esc(href)}">${label}</a>` : '');
+const people = (list) => { const a = list.map((x) => esc(x.replace(/^([^,]+), (.*)$/, '$2 $1'))); return a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} ${t('and', 'y')} ${a.at(-1)}`; };
+// la orden de instalación, partida para que quepa en la cara de atrás del hexágono
+const back = (s) => esc(s).replace('::', '::<wbr>').replace(/\((&quot;.*?&quot;).*\)$/, (_, q) => `(<br><span>${q.replace('/', '/<br>')}</span>)`);
+const breakable = (s) => esc(s).replace(/(::|\(|\/)/g, '$1<wbr>');   // dónde puede partirse la orden si no cabe
+%>
+<div class="packages">
+<% for (const s of items) { %>
+  <article class="card" id="<%= s.id %>">
+    <div class="hex" aria-hidden="true"><div class="hex-in">
+      <div class="hex-face"><img src="<%= root %>assets/img/hex/<%= esc(s.hex) %>" alt="" width="448" height="520"></div>
+      <div class="hex-face hex-back"><code><%= back(s.install) %></code></div>
+    </div></div>
+    <div class="info">
+      <p class="kind"><%= t('R package', 'Paquete de R') %> · <%= s.cran ? 'CRAN' : 'GitHub' %></p>
+      <h2 class="no-anchor"><a href="<%= esc(s.docs ?? s.github) %>"><%= esc(s.name) %></a></h2>
+      <p class="what"><%= esc(t(s.description, s.description_es ?? s.description)) %>.<% if (s.coauthors.length) { %> <%= t('Co-developed with', 'Desarrollado con') %> <%= people(s.coauthors) %>.<% } %></p>
+      <div class="install"><code id="install-<%= s.id %>"><%= breakable(s.install) %></code><button type="button" class="copy" data-copy="install-<%= s.id %>" data-done="<%= t('Copied', 'Copiado') %>"><%= t('Copy', 'Copiar') %></button></div>
+      <div class="instr">
+        <%= button(s.docs, t('Documentation', 'Documentación')) %>
+        <%= button(s.github, 'GitHub') %>
+        <%= button(s.cran && `https://CRAN.R-project.org/package=${s.cran}`, 'CRAN') %>
+      </div>
+      <% if (s.downloads) { %><p class="stats"><i class="bi bi-download" aria-hidden="true"></i><b><%= s.downloads.toLocaleString(es ? 'es-ES' : 'en-US') %></b> <%= t('downloads from CRAN', 'descargas en CRAN') %></p><% } %>
+      <% if (s.paper) { %><p class="paper"><span class="lab"><%= t('Paper', 'Artículo') %></span> <a href="../publications/index.html#<%= s.paper.id %>"<%= es ? ' lang="en"' : '' %>><%= esc(s.paper.title) %></a></p><% } %>
+    </div>
+  </article>
+<% } %>
+</div>
+```

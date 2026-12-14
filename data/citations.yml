@@ -1,0 +1,300 @@
+# QUIÉN CITA CADA TRABAJO · lo escribe scripts/update-stats.ts: no hace falta editarlo
+# Para añadir una cita que falte o quitar una que sobre: data/citations-extra.yml
+
+updated: 2026-12-14
+works:
+  unified-framework:
+    - title: "A Multilevel Signal Detection Theory Approach to Unconscious Processing Research"
+      authors: "Ricardo Rey-Sáez et al."
+      year: 2026
+      venue: "PsyArXiv"
+      url: "https://doi.org/10.31234/osf.io/7jrqm_v1"
+      via: ["a mano"]
+    - title: "An Efficient Rotation-Sign-Permutation Algorithm to Solve Rotational Indeterminacy in Bayesian Exploratory Factor Analysis"
+      authors: "Ricardo Rey-Sáez & Javier Revuelta"
+      year: 2026
+      venue: "Bayesian Analysis"
+      url: "https://doi.org/10.1214/26-ba1611"
+      via: ["OpenAlex", "Semantic Scholar"]
+    - title: "How to Measure the Reliability of Tasks in Experimental Psychology"
+      authors: "Marc Brysbaert"
+      year: 2026
+      venue: "Journal of Cognition"
+      url: "https://doi.org/10.5334/joc.516"
+      via: ["OpenAlex", "Semantic Scholar"]
+    - title: "Temporal stability for individual differences in both habit learning and expression"
+      authors: "Pablo Martínez-López et al."
+      year: 2026
+      venue: "bioRxiv"
+      url: "https://doi.org/10.64898/2026.11.04.764200"
+      via: ["OpenAlex"]
+    - title: "The Experimental Study of Habitual Behavior in Humans: A Review of the Validity of Current Protocols"
+      authors: "Pablo Martínez-López et al."
+      year: 2026
+      venue: "PsyArXiv"
+      url: "https://doi.org/10.31234/osf.io/r62pa_v2"
+      via: ["a mano"]
+  pavlovian-biases:
+    - title: "Attentional bias to signals predicting negative information in depression: Evidence from a reliable attention paradigm"
+      authors: "Julian Basanovic et al."
+      year: 2026
+      venue: "Behaviour Research and Therapy"
+      url: "https://doi.org/10.1016/j.brat.2026.105069"
+      via: ["OpenAlex"]
+    - title: "The role of selective attention in value-modulated attentional capture"
+      authors: "Francisco Garre-Frutos et al."
+      year: 2026
+      venue: "Psychonomic Bulletin & Review"
+      url: "https://doi.org/10.3758/s13423-026-02964-x"
+      via: ["OpenAlex"]
+  multilevel-sdt: []
+  multisite-power: []
+  rotation-algorithm: []
+  unconscious-wm-multisite:
+    - title: "A Gentle Push Toward Leading Your First Multisite Registered Report: Resources and Recommendations From an Early-Career Coordinator"
+      authors: "Alicia Franco-Martínez & Miguel A. Vadillo"
+      year: 2026
+      venue: "Collabra: Psychology"
+      url: "https://doi.org/10.1525/collabra.159983"
+      via: ["a mano"]
+    - title: "A Multilevel Signal Detection Theory Approach to Unconscious Processing Research"
+      authors: "Ricardo Rey-Sáez et al."
+      year: 2026
+      venue: "PsyArXiv"
+      url: "https://doi.org/10.31234/osf.io/7jrqm_v1"
+      via: ["a mano"]
+    - title: "A unified framework for psychometrics in experimental psychology: The standardized generalized hierarchical factor model"
+      authors: "Ricardo Rey-Sáez et al."
+      year: 2026
+      venue: "Psychological Methods"
+      url: "https://doi.org/10.1037/met0000846"
+      via: ["a mano"]
+    - title: "Evidence for a dissociation between subjective working memory experience and objective task performance"
+      authors: "Aleksandra Lipińska et al."
+      year: 2026
+      venue: "Consciousness and Cognition"
+      url: "https://doi.org/10.1016/j.concog.2026.104160"
+      via: ["OpenAlex", "Semantic Scholar"]
+    - title: "Is conscious perception necessary to direct attention?"
+      authors: "Yung-Jung Chen"
+      year: 2026
+      venue: "University of Sussex"
+      url: "https://hdl.handle.net/10779/uos.34911492.v1"
+      via: ["a mano"]
+    - title: "Is conscious perception necessary to direct attention? A replication of Jiang et al. (2006): Stage 2 Registered Report"
+      authors: "Yung-Jung Chen et al."
+      year: 2026
+      venue: "PsyArXiv"
+      url: "https://doi.org/10.31234/osf.io/6w3dk_v3"
+      via: ["a mano"]
+    - title: "Mindlessly Motivated – a Critical Review of Subliminal Motivation"
+      authors: "Lena Lange & Axel Cleeremans"
+      year: 2026
+      venue: "Affective Science"
+      url: "https://doi.org/10.1007/s42761-026-00380-x"
+      via: ["OpenAlex"]
+    - title: "Subliminal Beauty Engages the Brain's Valuation Circuits"
+      authors: "Patrícia Fernandes et al."
+      year: 2026
+      venue: "Journal of Neuroscience"
+      url: "https://doi.org/10.1523/jneurosci.2265-25.2026"
+      via: ["OpenAlex"]
+    - title: "The Deliberation Taboo"
+      authors: "Jake Quilty-Dunn & John W. Krakauer"
+      year: 2026
+      venue: "PsyArXiv"
+      url: "https://www.psyarxiv.org/preprint/ryzqd/v3"
+      via: ["a mano"]
+    - title: "The Two Lives of Visual Working Memory: Evidence for Distinct Conscious and Unconscious Representations"
+      authors: "Aleksandra Lipińska et al."
+      year: 2026
+      venue: "bioRxiv"
+      url: "https://doi.org/10.64898/2026.05.01.722131"
+      via: ["OpenAlex", "Semantic Scholar"]
+  school-well-being: []
+  positive-affect-esm:
+    - title: "Anticipate, experience, strengthen: a network analysis of daily life positive affect dynamics"
+      authors: "Ana Mar Pacheco-Romero et al."
+      year: 2026
+      venue: "Motivation and Emotion"
+      url: "https://doi.org/10.1007/s11031-026-10259-w"
+      via: ["OpenAlex", "Semantic Scholar"]
+    - title: "Depressive Symptoms and Self-Reported Emotion Regulation Strategy Use Among Empty-Nest Older Adults Following Recalled Happy and Sad Events"
+      authors: "Junni Wang et al."
+      year: 2026
+      venue: "Behavioral Sciences"
+      url: "https://doi.org/10.3390/bs16060851"
+      via: ["OpenAlex", "Semantic Scholar"]
+    - title: "The relation of depressive symptoms to social-emotional expertise in adults"
+      authors: "Bridget A. Nestor et al."
+      year: 2026
+      venue: "Journal of Affective Disorders"
+      url: "https://doi.org/10.1016/j.jad.2026.121939"
+      via: ["OpenAlex", "Semantic Scholar"]
+    - title: "The Worst Experience Rule: Depression Relates More Strongly to Individuals’ Worst Well-Being Experiences Than to Their Average or Peak Well-Being Experiences"
+      authors: "Jean‐Baptiste Pavani et al."
+      year: 2026
+      venue: "Affective Science"
+      url: "https://doi.org/10.1007/s42761-026-00372-x"
+      via: ["OpenAlex", "Semantic Scholar"]
+    - title: "Emotion regulation in daily life: Testing bidirectional temporal associations with positive and negative affect"
+      authors: "Samiul Hossain et al."
+      year: 2025
+      venue: "Emotion"
+      url: "https://doi.org/10.1037/emo0001496"
+      via: ["OpenAlex"]
+    - title: "The interplay between mental health and mental illness in the daily experience of persons with major depressive disorder in remission: A real-time sampling study"
+      authors: "Veronica Pirola et al."
+      year: 2025
+      venue: "Journal of Affective Disorders"
+      url: "https://doi.org/10.1016/j.jad.2025.120794"
+      via: ["OpenAlex", "Semantic Scholar"]
+    - title: "Dear Diary: Advances in Experience Sampling Methodology Studies"
+      authors: "Anastasiia Galkina"
+      year: null
+      venue: "BOA (University of Milano-Bicocca)"
+      url: "https://hdl.handle.net/10281/606350"
+      via: ["OpenAlex"]
+  partner-violence-invariance:
+    - title: "Addictive use of social media scales are not necessarily measuring problematic behavior: Evidence from the international 2017 health behaviour in school-aged children study"
+      authors: "Víctor Ciudad-Fernández et al."
+      year: 2026
+      venue: "Journal of Psychopathology and Clinical Science"
+      url: "https://doi.org/10.1037/abn0001138"
+      via: ["a mano"]
+    - title: "An Exploration of Police Views on Gender-Based Violence in the Dominican Republic"
+      authors: "Jessenia G. Ogunade"
+      year: 2026
+      venue: "The Chicago School of Professional Psychology"
+      url: "https://www.proquest.com/openview/a5ded61004c171ca69e56b53b41e4218/1"
+      via: ["a mano"]
+    - title: "Violence against women and survivors’ experiences in Brazilian health services: a qualitative systematic review"
+      authors: "Berta Guedes-Santana et al."
+      year: 2026
+      venue: "Public Health"
+      url: "https://doi.org/10.1016/j.puhe.2026.106345"
+      via: ["OpenAlex", "Semantic Scholar"]
+    - title: "Adult Intimate Partner Violence: How Practitioners in Medical Settings Feel About Breaching Confidentiality"
+      authors: "Amberly D. Pritchard"
+      year: 2025
+      venue: "Freed-Hardeman University"
+      url: "https://www.proquest.com/openview/674b82bb16fbbf0e21ab4f92f65610e4/1"
+      via: ["a mano"]
+    - title: "Economic dependence, control, power dynamics, and Intimate Partner Violence (IPV) in the Caribbean Community (CARICOM): An integrated literature review"
+      authors: "Marika Dawkins & Sherill V. C. Morris"
+      year: 2025
+      venue: "Journal of Ethnicity in Criminal Justice"
+      url: "https://doi.org/10.1080/15377938.2025.2554869"
+      via: ["OpenAlex", "OpenCitations", "Semantic Scholar"]
+    - title: "Global trends in men's and women's acceptance of intimate partner violence, 1999–2022: an analysis of population-based survey data from 83 countries"
+      authors: "Irina Bergenfeld et al."
+      year: 2025
+      venue: "EClinicalMedicine"
+      url: "https://doi.org/10.1016/j.eclinm.2025.103199"
+      via: ["OpenAlex", "OpenCitations", "Semantic Scholar"]
+    - title: "Neighborhoods can be sexist too: Hostile sexism and risk of intimate partner violence across city neighborhoods"
+      authors: "Enrique Gracia et al."
+      year: 2025
+      venue: "Social Science & Medicine"
+      url: "https://doi.org/10.1016/j.socscimed.2025.118241"
+      via: ["OpenAlex", "OpenCitations", "Semantic Scholar"]
+    - title: "Police Records of Intimate Partner Violence against Women in Spain: An Eight-year Analysis of Demographic Patterns and Temporal Trends"
+      authors: "Enrique Gracia et al."
+      year: 2025
+      venue: "The European Journal of Psychology Applied to Legal Context"
+      url: "https://doi.org/10.5093/ejpalc2025a6"
+      via: ["OpenAlex", "OpenCitations", "Semantic Scholar"]
+    - title: "Economic Challenges and Social Norms: A Trifocal Lens on Feminist Economics in Latin America"
+      authors: "Laura Marcela Beltran Figueroa"
+      year: 2024
+      venue: "The University of Utah"
+      url: "https://www.proquest.com/openview/c295ba6063efd9e21e170e830f224651/1"
+      via: ["a mano"]
+  perinatal-depression:
+    - title: "Factors influencing the adjustment of pregnant nurses in continuing to provide nursing care: a qualitative content analysis"
+      authors: "Mina Shayestefar et al."
+      year: 2026
+      venue: "BMC Pregnancy and Childbirth"
+      url: "https://doi.org/10.1186/s12884-026-08719-9"
+      via: ["OpenAlex", "Semantic Scholar"]
+    - title: "Maternal-Fetal Attachment (MFA) in the Context of Pregnancy Adaptation: A Literature Review of Internal and External Factors Affecting Mothers"
+      authors: "Umi Aniroh & Tina Mawardika"
+      year: 2026
+      venue: "Health & Medical Sciences"
+      url: "https://doi.org/10.47134/phms.v3i3.629"
+      via: ["OpenAlex"]
+    - title: "An analysis of key factors related to adaptation during pregnancy that contribute to the risk of perinatal depression"
+      authors: "María Vega-Sanz et al."
+      year: 2025
+      venue: "Women’s Health"
+      url: "https://doi.org/10.1177/17455057251340822"
+      via: ["OpenAlex", "Semantic Scholar"]
+    - title: "Cognitive vulnerability factors associated with antenatal depression among Chinese pregnant women: A cross-sectional study"
+      authors: "Min Liang et al."
+      year: 2025
+      venue: "Acta Psychologica"
+      url: "https://doi.org/10.1016/j.actpsy.2025.105026"
+      via: ["OpenAlex", "OpenCitations", "Semantic Scholar"]
+    - title: "Cuidados de enfermería que fomentan el vínculo afectivo padres - neonatos prematuros: revisión bibliográfica"
+      authors: "Anny Yessenia Ruiz Castro"
+      year: 2025
+      venue: "Universidad de Ciencias Aplicadas y Ambientales"
+      url: "https://repository.udca.edu.co/handle/11158/6728"
+      via: ["a mano"]
+    - title: "Evolución de la Depresión Perinatal y su Influencia en el Vínculo Madre-Bebé : Estudio Longitudinal sobre Factores de Riesgo y Protección en la Perinatalidad"
+      authors: "María Vega Sanz"
+      year: 2025
+      venue: "Comillas Repository (Comillas Pontifical University)"
+      url: "http://hdl.handle.net/11531/99362"
+      via: ["OpenAlex"]
+  seven-wonderings:
+    - title: "From Prompt to Practice: Evaluating Unedited AI-Generated Psychometric Scales"
+      authors: "Peter J. Martini et al."
+      year: 2026
+      venue: "Survey Practice"
+      url: "https://doi.org/10.29115/sp-2026-0002"
+      via: ["OpenAlex"]
+    - title: "The use of GPT-4o and Other Large Language Models for the Improvement and Design of Self-Assessment Scales for Measurement of Interpersonal Communication Skills"
+      authors: "Goran Bubaš"
+      year: 2024
+      venue: "arXiv"
+      url: "https://arxiv.org/abs/2409.14050"
+      via: ["a mano"]
+  replica-validacion-cruzada:
+    - title: "Assessing Positive Organizational Culture: Psychometric Properties of the POCS"
+      authors: "Javier Barría-González et al."
+      year: 2025
+      venue: "Psicothema"
+      url: "https://doi.org/10.70478/psicothema.2025.37.23"
+      via: ["OpenAlex", "OpenCitations", "Semantic Scholar"]
+    - title: "Co-Active Coping Inventory: Development and Validation for the Chilean Population"
+      authors: "Javier Barría-González et al."
+      year: 2023
+      venue: "The Spanish Journal of Psychology"
+      url: "https://doi.org/10.1017/sjp.2023.24"
+      via: ["OpenAlex", "OpenCitations", "Semantic Scholar"]
+    - title: "Escala de Clima Ético Universitário (ECEU): Propriedades psicométricas"
+      authors: "Loriane Trombini Frick et al."
+      year: 2023
+      venue: "Revista Portuguesa de Educação"
+      url: "https://doi.org/10.21814/rpe.31246"
+      via: ["OpenAlex"]
+  analisis-datos-r:
+    - title: "Is the recovery process always positive for individuals with severe mental health conditions? The mediating role of openness to the future between recovery and life satisfaction"
+      authors: "Rocío Caballero & Pablo Fernandez"
+      year: 2026
+      venue: "Research Square"
+      url: "https://doi.org/10.21203/rs.3.rs-9364996/v1"
+      via: ["OpenAlex, texto completo"]
+    - title: "Interrelación entre economía y cambio climático. Alternativas al modelo económico actual"
+      authors: "Inés Romero Fernández"
+      year: 2025
+      venue: "Universidad de Sevilla"
+      url: "https://hdl.handle.net/11441/176136"
+      via: ["a mano"]
+    - title: "Software Libre en la formación sociológica: R para el análisis de datos sociales en la era digital"
+      authors: "David Moreno-Alameda"
+      year: 2025
+      venue: "Revista de Sociología de la Educación-RASE"
+      url: "https://doi.org/10.7203/rase.18.1.29809"
+      via: ["OpenAlex, texto completo"]

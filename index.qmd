@@ -1,68 +1,25 @@
 ---
-title: "Ricardo Rey-Sáez"
 pagetitle: "Ricardo Rey-Sáez"
-subtitle: "**PhD Candidate | Psychometrics | Bayesian Statistics**" 
-image: logosRRS/home_light.png
-image-alt: "Logo with three greek letters: two rhos and one sigma"
-open-graph:
-  title: "Ricardo Rey-Sáez"
-  description: "PhD student in Psychology | Psychometrics and Bayesian statistical modeling"
-  image: assets/img/RRS-social.png
-
-twitter-card:
-  title: "Ricardo Rey-Sáez"
-  description: "PhD student in Psychology | Psychometrics and Bayesian statistical modeling"
-  image: assets/img/RRS-social.png
-
-about:
-  template: solana
-  image-width: 24em
-  id: hero-heading
-  links:
-    - text: "{{< iconify fa6-brands bluesky >}}"
-      aria-label: "Bluesky"
-      href: https://bsky.app/profile/ricardoreysaez.bsky.social
-    - text: "{{< iconify fa6-brands github >}}"
-      href: https://github.com/rreysa
-    - text: "{{< iconify fa6-brands orcid >}}"
-      href: https://orcid.org/0000-0001-6739-2035
-    - text: "{{< iconify fa6-brands researchgate >}}"
-      href: https://www.researchgate.net/profile/Ricardo-Rey-Saez  
-    - text: "{{< iconify fa6-brands twitter >}}"
-      href: https://x.com/RicardoRey_95
-    - text: "{{< iconify fa6-brands youtube >}}"
-      href: https://www.youtube.com/@psicometries
-    - text: "{{< iconify academicons google-scholar >}}"
-      href: https://scholar.google.com/citations?user=SxTNYh4AAAAJ&hl
-    - text: "{{< iconify mdi gmail >}}"
-      url: mailto:ricardoreysaez95@gmail.com
-      
+description-meta: "Ricardo Rey-Sáez, Ph.D. candidate in Psychology at Universidad Autónoma de Madrid. Psychometrics, Bayesian statistics and open science."
 page-layout: full
-
-execute: 
-  freeze: false
-  echo: false
-  warning: false
-
-resources:
-  - assets/index.css
-
-format:
-  html:
-    include-in-header:
-      - text: |
-          <link rel="stylesheet" href="assets/index.css">
-          <link rel="preload" as="image" href="logosRRS/home_light.png">
-          <link rel="preload" as="image" href="logosRRS/home_dark.png">
+body-classes: home-page
+include-after-body:
+  - assets/js/home.html
+  - assets/js/galton.html
 ---
 
-<br><br>
+```{=html}
+<div class="title-page live">
+<div class="hero">
+<img class="hero-seal" src="assets/logo/rrs-seal.svg" alt="My seal: the Greek letters rho, rho and sigma, my initials">
+<h1 class="hero-name"><span class="ini">R</span>icardo <em><span class="ini">R</span>ey-<span class="ini">S</span>áez</em></h1>
+<p class="hero-line">Ph.D. candidate in Psychology at Universidad Autónoma de Madrid</p>
+<p class="hero-line">Psychometrics · Bayesian Statistics · Open Science</p>
+</div>
 
-::: {#hero-heading}
-
-I’m a PhD candidate in Psychology at Universidad Autónoma de Madrid, where I work on **developing and validating psychometric models for experimental data.** I also enjoy doing outreach in statistics for psychology. 
-
-The most unexpected plot twist in my journey is that, after a long time as a frequentist, I’ve finally surrendered to **the Bayesian dark side of probability.**
-
-:::
-
+<div class="plate galton" data-plate="galton">
+<div class="plate-stage"></div>
+<p class="plate-caption"><button type="button" data-do="bar">Pull the bar</button> and let the balls fall through the <a href="https://en.wikipedia.org/wiki/Galton_board">Galton board</a>.<br>Drag it to tilt it, or <button type="button" data-do="over">turn it over</button> to fill it again.</p>
+</div>
+</div>
+```

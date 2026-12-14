@@ -1,0 +1,233 @@
+# PUBLICACIONES · artículos, preprints y libros
+# De aquí salen la página Publications, el CV web y el PDF.
+#
+# · Lo más nuevo, arriba. El número de cada publicación se calcula solo, contando desde abajo.
+# · Autores: en una línea, como en APA pero separados por punto y coma: Apellido, I.; Apellido, I.
+#   (la «&» y tu nombre destacado los pone la web). Ponlos todos: si son más de 20, la web los abrevia como en APA.
+# · Borra las líneas que no uses: un botón solo sale si existe su enlace.
+# · El resumen va aparte, en abstracts.yml, con el mismo id.
+#
+# Plantilla para copiar (quita las almohadillas):
+#
+# - id: nombre-corto                 # sin espacios ni tildes, no lo cambies después
+#   type: article                    # article | preprint | book
+#   title: "Título: entre comillas"
+#   authors: Rey-Sáez, R.; Apellido, I.
+#   when: 2026                       # en preprints, el día: 2026-11-18
+#   venue: Psychological Methods     # revista (en preprints, PsyArXiv)
+#   volume: 31
+#   issue: 6
+#   pages: 1724–1755
+#   status: Advance online publication   # solo si aún no tiene volumen
+#   doi: 10.1037/met0000846          # sin https://doi.org/
+#   psyarxiv: gv6k7_v3               # código y versión: psyarxiv.org/preprint/gv6k7/v3
+#   tags: [psychometrics, bayesian]   # temas del filtro: están en tags.yml
+#   lang: es                         # solo si el título está en castellano
+#   links:
+#     pdf: https://…                 # solo si el PDF no está en PsyArXiv
+#     data: https://…
+#     code: https://…
+#     osf: https://…                 # proyecto en OSF: se guarda, pero no sale como botón (D2)
+
+- id: unified-framework
+  type: article
+  title: "A unified framework for psychometrics in experimental psychology: The standardized generalized hierarchical factor model"
+  authors: Rey-Sáez, R.; Franco-Martínez, A.; Revuelta, J.; Vadillo, M. A.
+  when: 2026
+  venue: Psychological Methods
+  volume: 31
+  issue: 6
+  pages: 1724–1755
+  doi: 10.1037/met0000846
+  psyarxiv: gv6k7_v3
+  tags: [psychometrics, hierarchical, bayesian, experimental]
+  links:
+    data: https://osf.io/5dutv/files/osfstorage
+    code: https://osf.io/5dutv/files/osfstorage
+    osf: https://osf.io/5dutv/overview
+
+- id: pavlovian-biases
+  type: preprint
+  title: "Explicit knowledge modulates Pavlovian attentional biases"
+  authors: Garre-Frutos, F.; Martínez-López, P.; Ariza, A.; Rey-Sáez, R.; Luque, D.; Vadillo, M. A.; González, F.
+  when: 2026-11-18
+  venue: PsyArXiv
+  doi: 10.31234/osf.io/uwge3_v3
+  psyarxiv: uwge3_v3
+  tags: [experimental]
+  links:
+    data: https://osf.io/xzs9f/files/osfstorage
+    code: https://osf.io/xzs9f/files/osfstorage
+    materials: https://doi.org/10.5281/zenodo.24354355
+    osf: https://osf.io/xzs9f/overview
+
+- id: multilevel-sdt
+  type: preprint
+  title: "A Multilevel Signal Detection Theory Approach to Unconscious Processing Research"
+  authors: Rey-Sáez, R.; Franco-Martínez, A.; Vadillo, M. A.; Garre-Frutos, F.
+  when: 2026-11-08
+  venue: PsyArXiv
+  doi: 10.31234/osf.io/7jrqm_v1
+  psyarxiv: 7jrqm_v1
+  tags: [hierarchical, bayesian, experimental]
+  links:
+    data: https://github.com/RicardoReySaez/uSDT_pub/tree/main/Data
+    code: https://github.com/RicardoReySaez/uSDT_pub/tree/main/R%20scripts
+    materials: https://doi.org/10.5281/zenodo.24019945
+    osf: https://osf.io/548sn/
+
+- id: multisite-power
+  type: preprint
+  title: "How Many Sites, Participants, and Trials? A Tutorial on Multilevel Power Analysis for Multisite Studies with Repeated Measures"
+  authors: Franco-Martínez, A.; Vadillo, M. A.; Rey-Sáez, R.
+  when: 2026-10-29
+  venue: PsyArXiv
+  doi: 10.31234/osf.io/gwhzv_v2
+  psyarxiv: gwhzv_v2
+  tags: [hierarchical, experimental]
+  links:
+    code: https://github.com/AliciaFrancoMartinez/multisitepower_tutorial
+    materials: https://doi.org/10.5281/zenodo.23416076
+
+- id: rotation-algorithm
+  type: article
+  title: "An Efficient Rotation-Sign-Permutation Algorithm to Solve Rotational Indeterminacy in Bayesian Exploratory Factor Analysis"
+  authors: Rey-Sáez, R.; Revuelta, J.
+  when: 2026
+  venue: Bayesian Analysis
+  pages: 1–23
+  status: Advance online publication
+  doi: 10.1214/26-BA1611
+  psyarxiv: 6drsw_v2
+  tags: [psychometrics, bayesian]
+  links:
+    pdf: https://projecteuclid.org/journalArticle/Download?urlId=10.1214%2F26-BA1611
+    data: https://osf.io/4nyd7/files/osfstorage
+    code: https://osf.io/4nyd7/files/osfstorage
+    osf: https://osf.io/4nyd7/overview
+
+- id: unconscious-wm-multisite
+  type: article
+  title: "Replicating the unconscious working memory effect: A multisite Registered Report"
+  authors: >-
+    Franco-Martínez, A.; Rey-Sáez, R.; Adrián-Ventura, J.; Amerio, P.; Baciero, A.; Bennis, A.; Bergström, F.;
+    Cleeremans, A.; Contu, L.; Dell’Acqua, R.; Deng, X.; Dolu, F. N.; Gambarota, F.; Gao, Y.; Garre-Frutos, F.;
+    Grubert, A.; Hernando, A.; Hinojosa, J. A.; Hoory, A.; Hou, Z.; Hung, S.-M.; Ito, A.; Jimenez, M.;
+    Kosachenko, A. I.; Kulaksız, M.; Lee, D. Y. H.; Malas, E. M.; Malejka, S.; Montoro, P. R.; Mudrik, L.;
+    Pavlov, Y. G.; Pesimena, G.; Prieto, A.; Rahnev, D.; Ringenberg, L.; Sandoval-Lentisco, A.; Sarodo, A.;
+    Schreiber, M.; Sessa, P.; Solana, P.; Tarasov, D. A.; Tortajada, M.; Xue, K.; Xue, Z.; Zheng, Y.; Çinici, M.;
+    Shanks, D. R.; Soto, D.; Vadillo, M. A.
+  when: 2026
+  venue: Neuroscience of Consciousness
+  volume: 2026
+  issue: 1
+  pages: Article niaf046
+  doi: 10.1093/nc/niaf046
+  psyarxiv: sj7fz_v1
+  tags: [experimental]
+  links:
+    pdf: https://doi.org/10.1093/nc/niaf046
+    data: https://osf.io/xzv9t/overview
+    code: https://osf.io/xzv9t/overview
+    materials: https://osf.io/xzv9t/overview
+    prereg: https://osf.io/nz6m5
+    osf: https://osf.io/xzv9t
+
+- id: school-well-being
+  type: preprint
+  title: "Children’s Voices on School Well-Being (CV-SWB): A child-centered approach to understanding early school experiences in preschool and primary education"
+  authors: Guerrero, S.; Oliva-Lozano, M.; González, L.; Rey-Sáez, R.; Pardo-Guijarro, M. J.
+  when: 2026-04-08
+  venue: PsyArXiv
+  doi: 10.31234/osf.io/2vwpu_v4
+  psyarxiv: 2vwpu_v4
+  tags: [psychometrics, clinical]
+  links:
+    data: https://osf.io/kxueg/files/osfstorage
+
+- id: positive-affect-esm
+  type: article
+  title: "An integrative analysis of potential mechanisms of reduced positive affect in daily life in depression: an ESM study"
+  authors: Pacheco-Romero, A. M.; Martín-García, Ó.; Rey-Sáez, R.; Boemo, T.; Blanco, I.; Vázquez, C.; Sánchez-López, Á.
+  when: 2024
+  venue: Cognition and Emotion
+  volume: 38
+  issue: 4
+  pages: 587–604
+  doi: 10.1080/02699931.2024.2314066
+  tags: [hierarchical, bayesian, clinical]
+  links:
+    pdf: https://www.tandfonline.com/doi/epdf/10.1080/02699931.2024.2314066?needAccess=true
+    data: https://osf.io/qx4bg
+    code: https://osf.io/g5zw9
+    osf: https://osf.io/qx4bg
+
+- id: partner-violence-invariance
+  type: article
+  title: "Attitudes justifying partner violence against women in Latin-American and Caribbean countries: A measurement invariance study"
+  authors: Gracia, E.; Martín-Fernández, M.; Rey-Sáez, R.; Yount, K. M.
+  when: 2024
+  venue: Psychology of Violence
+  volume: 14
+  issue: 2
+  pages: 127–136
+  doi: 10.1037/vio0000497
+  tags: [psychometrics, clinical]
+  links:
+    pdf: https://www.researchgate.net/publication/376721907_Attitudes_Justifying_Partner_Violence_Against_Women_in_Latin-American_and_Caribbean_Countries_A_Measurement_Invariance_Study
+    data: https://mics.unicef.org/surveys
+
+- id: perinatal-depression
+  type: article
+  title: "Difficulties in pregnancy adjustment as predictors of perinatal depression: Indirect effects through the role of brooding rumination and maternal–fetal bonding"
+  authors: Vega-Sanz, M.; Rey-Sáez, R.; Berástegui, A.; Sánchez-López, Á.
+  when: 2024
+  venue: American Journal of Perinatology
+  volume: 41
+  issue: S 01
+  pages: e2870–e2877
+  doi: 10.1055/s-0043-1776062
+  tags: [clinical]
+  links:
+    pdf: https://www.thieme-connect.de/products/ejournals/html/10.1055/s-0043-1776062
+
+- id: seven-wonderings
+  type: preprint
+  title: "The seven wonderings of large language models as psychometric designers, refiners, and analysts"
+  authors: Franco-Martínez, A.; Rey-Sáez, R.; Castillejo, I.
+  when: 2023
+  venue: PsyArXiv
+  doi: 10.31234/osf.io/kmqy5
+  psyarxiv: kmqy5_v1
+  tags: [psychometrics]
+  links:
+    data: https://osf.io/f2an4
+    code: https://osf.io/f2an4
+    osf: https://osf.io/7kce5
+
+- id: replica-validacion-cruzada
+  type: article
+  title: "Réplica a: Validación cruzada sobre una misma muestra: Una práctica sin fundamento"
+  authors: Rey-Sáez, R.
+  when: 2022
+  venue: R.E.M.A. Revista Electrónica de Metodología Aplicada
+  volume: 24
+  issue: 1
+  pages: 41–44
+  doi: 10.17811/rema.24.1.2022.41-44
+  tags: [psychometrics]
+  lang: es
+  links:
+    pdf: https://doi.org/10.17811/rema.24.1.2022.41-44
+
+# ── Libros (van en su propia sección y no cuentan en la numeración) ──────────
+
+- id: analisis-datos-r
+  type: book
+  title: "Análisis de datos con R en Ciencias Sociales y de la Salud"
+  authors: Rey-Sáez, R.; Estrada, E.
+  when: 2024
+  venue: Editorial Síntesis
+  lang: es
+  links:
+    web: https://www.sintesis.com/libro/analisis-de-datos-con-r-en-ciencias-sociales-y-de-la-salud

@@ -1,0 +1,32 @@
+# NOVEDADES · guardadas: ahora mismo no se enseñan en ninguna página (13/12/2026)
+#
+# · now: en qué andas ahora. Una o dos frases.
+# · news: lo más nuevo, arriba.
+# · when: 2026-11 (año y mes). Si duró varios meses, añade until.
+# · En los textos puedes poner enlaces, [texto](https://…), y cursivas, *así*.
+
+now:
+  text: "Writing my thesis at the [Cognition, Attention and Learning Lab](https://calluam.wordpress.com/quienes-somos/) in Madrid. I expect to defend it in June 2028."
+  text_es: "Estoy con la tesis en el [Cognition, Attention and Learning Lab](https://calluam.wordpress.com/quienes-somos/), en Madrid. Espero defenderla en junio de 2028."
+
+news:
+  - when: 2026-12
+    text: "Our [unified framework for psychometrics in experimental psychology](https://doi.org/10.1037/met0000846) is in the December issue of *Psychological Methods*."
+    text_es: "Nuestro [marco unificado para la psicometría en psicología experimental](https://doi.org/10.1037/met0000846) sale en el número de diciembre de *Psychological Methods*."
+
+  - when: 2026-11
+    text: "New preprint: [a multilevel signal detection approach to unconscious processing](https://www.psyarxiv.org/preprint/7jrqm/v1). It comes with an R package, [uSDT](https://ricardoreysaez.github.io/uSDT/), already on CRAN."
+    text_es: "Preprint nuevo: [teoría de detección de señales multinivel para estudiar el procesamiento inconsciente](https://www.psyarxiv.org/preprint/7jrqm/v1). Trae su paquete de R, [uSDT](https://ricardoreysaez.github.io/uSDT/), que ya está en CRAN."
+
+  - when: 2026-07
+    text: "[Psicometríes](https://www.youtube.com/@psicometries) received a [SIPS Commendation](https://improvingpsych.org/mission/awards/)."
+    text_es: "[Psicometríes](https://www.youtube.com/@psicometries) ha recibido una [SIPS Commendation](https://improvingpsych.org/mission/awards/)."
+
+  - when: 2026-06
+    text: "[An efficient rotation-sign-permutation algorithm](https://doi.org/10.1214/26-BA1611) is online in *Bayesian Analysis*, and you can use it in R with [BayesianEFA](https://ricardoreysaez.github.io/BayesianEFA/)."
+    text_es: "[Un algoritmo eficiente de rotación, signo y permutación](https://doi.org/10.1214/26-BA1611) ya está en línea en *Bayesian Analysis*, y se puede usar en R con [BayesianEFA](https://ricardoreysaez.github.io/BayesianEFA/)."
+
+  - when: 2026-03
+    until: 2026-05
+    text: "Three months in Amsterdam, with Dora Matzke and the [Amsterdam Mathematical Psychology Lab](https://www.ampl-psych.com/)."
+    text_es: "Tres meses en Ámsterdam, con Dora Matzke y el [Amsterdam Mathematical Psychology Lab](https://www.ampl-psych.com/)."

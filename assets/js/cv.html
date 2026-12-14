@@ -1,0 +1,56 @@
+<script>
+/* Página CV: listas plegadas, índice que sigue la lectura y cifras que cuentan. Sin JavaScript se ve todo. */
+(() => {
+  'use strict';
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+
+  /* ── «Ver todo» / «Ver menos» ── */
+  const setFold = (btn, open) => {
+    btn.dataset.more ??= btn.textContent;
+    btn.setAttribute('aria-expanded', open);
+    btn.textContent = open ? btn.dataset.less : btn.dataset.more;
+    const box = document.getElementById(btn.dataset.fold);
+    if (open) box.removeAttribute('hidden'); else box.setAttribute('hidden', 'until-found');
+  };
+  $$('[data-fold]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      setFold(btn, open);
+      if (!open) btn.closest('section').scrollIntoView({ block: 'start' });    // al plegar, vuelve al principio de la lista
+    });
+    document.getElementById(btn.dataset.fold).addEventListener('beforematch', () => setFold(btn, true));   // Ctrl+F
+  });
+  // un enlace del cronograma puede llevar a una entrada plegada: se despliega antes de saltar
+  const reveal = (hash) => {
+    const el = hash.length > 1 && document.getElementById(decodeURIComponent(hash.slice(1))), box = el && el.closest('.fold[hidden]');
+    if (box) { setFold(document.querySelector(`[data-fold="${box.id}"]`), true); return el; }
+  };
+  document.addEventListener('click', (e) => { const a = e.target.closest('a[href*="#"]'); if (a && a.pathname === location.pathname) reveal(a.hash); }, true);
+  reveal(location.hash)?.scrollIntoView();
+
+  /* ── Índice: marca la sección que se está leyendo ── */
+  const links = new Map($$('.cv-nav a').map((a) => [a.hash.slice(1), a]));
+  const sections = $$('.cv-body > section');
+  const mark = () => {
+    const end = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+    const now = end ? sections.at(-1) : sections.filter((s) => s.getBoundingClientRect().top < 160).at(-1);
+    links.forEach((a, id) => (now?.id === id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+  };
+  let queued = false;
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; mark(); }); } }, { passive: true });
+  mark();
+
+  /* ── Cifras: cuentan desde cero una vez ── */
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || document.hidden) return;
+  $$('[data-count]').forEach((el) => {
+    const n = +el.dataset.count, final = el.textContent, t0 = performance.now();
+    const tick = (now) => {
+      const k = Math.min(1, (now - t0) / 900);
+      el.textContent = k < 1 ? Math.round(n * (1 - (1 - k) ** 3)) : final;
+      if (k < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+    setTimeout(() => { el.textContent = final; }, 1500);                       // por si la página deja de dibujarse a medias
+  });
+})();
+</script>

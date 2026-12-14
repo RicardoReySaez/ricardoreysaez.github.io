@@ -1,0 +1,14 @@
+---
+title: "Publications"
+description: "Articles, preprints and a textbook. Most recent first, with links to data and code."
+listing:
+  id: list
+  contents: ../data/_build/publications.yml
+  template: ../_templates/publications.ejs
+  template-params: { lang: en }
+  sort: false
+include-after-body: ../assets/js/lists.html
+---
+
+::: {#list}
+:::

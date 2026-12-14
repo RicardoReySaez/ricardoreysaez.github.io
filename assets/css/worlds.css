@@ -1,0 +1,87 @@
+/* El globo y el cuaderno de bitácora de About. El globo lo dibuja assets/js/worlds.html con estos colores. */
+.worlds, .worlds-key { --k-talk: var(--blue); --k-visit: var(--red); --k-teaching: #D6990F; --k-training: var(--silver); }
+.worlds {
+  --ocean: #DFEAF3; --ocean-deep: #BFD2E3; --land: #F4EBD8; --coast: #14213D; --crown: var(--seal-crown);
+  --glare: rgba(255, 255, 255, .5); --night: rgba(20, 33, 61, .20);
+}
+.quarto-dark .worlds, .quarto-dark .worlds-key { --k-teaching: var(--yellow); }
+.quarto-dark .worlds {
+  --ocean: #141D2E; --ocean-deep: #0B101B; --land: #2B3449; --coast: #C9D2E0;
+  --glare: rgba(255, 255, 255, .09); --night: rgba(0, 0, 0, .5);
+}
+.about-page section.level2 { margin-top: 8px; scroll-margin-top: 66px; }
+.about-page h2 { border: 0; padding: 0; margin: 0 0 2px; font-size: clamp(1.8rem, 3.4vw, 2.4rem); text-align: center; }
+.worlds-stats { text-align: center; font: italic 400 1.1rem/1.45 "Source Serif 4", Georgia, serif; color: var(--ink-soft); margin: 0 auto 16px; text-wrap: balance; }
+.worlds { display: grid; grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr); gap: 30px; }
+.worlds [data-kind="talk"], .worlds-key [data-kind="talk"] { --k: var(--k-talk); }
+.worlds [data-kind="visit"] { --k: var(--k-visit); }
+.worlds [data-kind="teaching"] { --k: var(--k-teaching); }
+.worlds [data-kind="training"] { --k: var(--k-training); }
+
+/* la estrella de cuatro puntas, llena o hueca, y la corona: las mismas que dibuja el globo */
+.mark { display: inline-block; width: 14px; height: 14px; background: var(--k, var(--ink-soft)); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
+.mark.online { clip-path: polygon(evenodd, 50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%, 50% 0, 50% 26%, 43% 43%, 26% 50%, 43% 57%, 50% 74%, 57% 57%, 74% 50%, 57% 43%, 50% 26%); }
+.bi-crown { display: inline-block; width: 15px; height: 12px; background: var(--seal-crown); clip-path: polygon(0 100%, 8% 18%, 34% 52%, 50% 0, 66% 52%, 92% 18%, 100% 100%); }
+
+/* ── El globo ─────────────────────────────────────────────────────────────── */
+.worlds-globe { margin: 0; min-width: 0; }
+.worlds-stage { position: relative; width: min(100%, 620px, calc(100svh - 190px)); min-width: min(100%, 320px); margin: 0 auto; aspect-ratio: 1; }
+.worlds-stage canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.worlds-stage canvas.zoomed { touch-action: none; }
+.worlds-stage canvas.grabbing { cursor: grabbing; }
+.worlds-stage canvas.over { cursor: pointer; }
+.worlds-stage canvas:focus:not(:focus-visible) { outline: 0; }
+.worlds-note { position: absolute; left: 50%; top: 50%; translate: -50% -50%; margin: 0; padding: 7px 14px; border-radius: 10px; width: max-content; max-width: 80%; text-align: center; background: color-mix(in srgb, var(--ink) 88%, transparent); color: var(--bg); font: 600 .8rem var(--f-mono); pointer-events: none; opacity: 0; transition: opacity .25s; }
+.worlds-note.show { opacity: 1; }
+.worlds-zoom { position: absolute; right: 0; bottom: 4px; display: grid; gap: 5px; }
+.worlds-zoom button { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--ink); font: 600 1.05rem/1 var(--f-mono); cursor: pointer; transition: border-color .2s, color .2s; }
+.worlds-zoom button:hover { border-color: var(--accent); color: var(--accent); }
+.worlds-zoom .bi { font-size: .95rem; }
+.worlds .plate-caption { margin: 10px auto 6px; max-width: 34em; text-align: center; font-style: italic; font-size: .95rem; text-wrap: balance; }
+.worlds-key { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px 13px; margin: 0 -8px; padding: 0; list-style: none; font: 400 .72rem/1.6 var(--f-mono); color: var(--ink-soft); }
+.worlds-key li { display: inline-flex; align-items: center; gap: 5px; margin: 0; }
+
+/* ── El cuaderno ──────────────────────────────────────────────────────────── */
+.worlds-log { position: relative; min-width: 0; }
+.worlds-log-in { position: absolute; inset: 0; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 18px; background: color-mix(in srgb, var(--surface) 45%, var(--bg)); overflow: hidden; }
+.worlds-log h3 { margin: 0; padding: 14px 18px 10px; font-size: 1.28rem; border-bottom: 1px solid var(--line); }
+.worlds-list { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 8px 10px; scrollbar-width: thin; scrollbar-color: var(--line) transparent; outline: 0; }
+.worlds-list h4 { position: sticky; top: 0; z-index: 1; margin: 0 -8px; padding: 9px 18px 5px; font: 600 .78rem/1.3 var(--f-mono); letter-spacing: .08em; color: var(--ink-soft); background: color-mix(in srgb, var(--surface) 45%, var(--bg)); }
+.worlds-list ul { list-style: none; margin: 0; padding: 0; }
+.entry { border-radius: 12px; transition: background-color .2s; margin: 0; }
+.entry:hover, .entry.lit { background: color-mix(in srgb, var(--k) 11%, transparent); }
+.entry.open { background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); margin-block: 4px; }
+.entry-row { display: grid; grid-template-columns: 14px minmax(0, 1fr) 12px; gap: 0 10px; width: 100%; padding: 7px 12px; border: 0; border-radius: 12px; background: none; color: inherit; text-align: left; cursor: pointer; }
+.entry-row .mark { margin-top: 5px; }
+.entry-name { font: 600 .95rem/1.4 "Source Serif 4", Georgia, serif; color: var(--ink); }
+.entry-where { grid-column: 2; font: 400 .75rem/1.5 var(--f-mono); color: var(--ink-soft); }
+.entry-row::after { content: ""; grid-area: 1 / 3; align-self: center; width: 7px; height: 7px; border: solid var(--ink-soft); border-width: 0 1.6px 1.6px 0; transform: rotate(45deg); transition: transform .25s; }
+.entry-row[aria-expanded="true"]::after { transform: translateY(3px) rotate(-135deg); }
+.entry-more { padding: 4px 14px 14px 36px; }
+.entry-head { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; }
+.entry-logo { flex: none; display: grid; place-items: center; width: 84px; height: 56px; border-radius: 10px; border: 1px solid #E4DCCB; background: #FFFDF8; overflow: hidden; }   /* los logos, siempre sobre papel claro: así se leen también de noche */
+.entry-logo img { max-width: 72px; max-height: 44px; object-fit: contain; }
+.entry-full { margin: 0; font-size: .88rem; line-height: 1.35; font-weight: 600; }
+.entry-full a { color: var(--ink); text-decoration-color: color-mix(in srgb, var(--k) 50%, transparent); }
+.entry-full a:hover { color: var(--accent); }
+.entry-when { margin: 3px 0 0; font: 400 .74rem/1.4 var(--f-mono); color: var(--ink-soft); }
+.entry-works { display: grid; gap: 11px; }
+.entry-works li { padding-left: 11px; border-left: 2px solid var(--k); margin: 0; }
+.entry-works p { margin: 0; }
+.entry-works .wt { font-size: .9rem; line-height: 1.38; font-style: italic; color: var(--ink); }
+.entry-works .wa { margin-top: 3px; font-size: .82rem; line-height: 1.42; color: var(--ink-soft); }
+.entry-works .who { white-space: nowrap; }
+.entry-works .me { font-weight: 600; color: var(--ink); }
+.entry-works .wk { margin-top: 3px; font: 400 .72rem/1.45 var(--f-mono); color: var(--ink-soft); }
+.entry-works .wk b { color: var(--ink); font-weight: 600; }
+.only, .worlds-filter button { border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); padding: 3px 12px; font: 600 .74rem/1.5 var(--f-mono); cursor: pointer; transition: border-color .2s, color .2s; }
+.only { margin-top: 12px; }
+.only:hover, .worlds-filter button:hover { border-color: var(--accent); color: var(--accent); }
+.worlds-filter { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px 8px 18px; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--accent) 10%, transparent); font-size: .92rem; }
+.worlds :is(.entry, section, .worlds-filter, .entry-more)[hidden] { display: none; }
+
+@media (max-width: 900px) {
+  .worlds { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .worlds-log-in { position: static; }
+  .worlds-list { max-height: 72svh; }
+}

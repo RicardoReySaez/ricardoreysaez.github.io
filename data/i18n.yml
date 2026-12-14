@@ -1,0 +1,9 @@
+# Textos de la interfaz en español: inglés → castellano.
+# Se usan en la cabecera de las páginas de es/ (los pone scripts/post-render.ts).
+# Formato: una línea por texto, «Texto en inglés: Texto en español».
+About: Sobre mí
+Publications: Publicaciones
+Software: Software
+CV: CV
+Blog: Blog
+Home: Inicio

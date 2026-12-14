@@ -1,0 +1,67 @@
+# CITAS A MANO · para lo que veas en Google Scholar y no encuentren las fuentes automáticas
+# Con DOI, basta con ponerlo: título, autores y revista se completan solos.
+# Sin DOI (una tesis, por ejemplo), una ficha con title, authors, year, venue y url.
+#
+# Cruce con el perfil público de Google Scholar: 13/12/2026, los 8 artículos y preprints con citas y el manual.
+# Lo que Scholar cuenta y aquí no está, a propósito:
+#   · unconscious-wm-multisite: «Working Memory and Consciousness» (unfinishablemap.org), una web escrita por una IA
+#   · seven-wonderings: un artículo de 2009 y una tesis de la UNAM (hdl 20.500.14330/TES01000869480) que no lo citan
+#   · analisis-datos-r: la guía docente de una asignatura de la UAB (44038)
+#   · partner-violence, réplica y perinatal: el mismo artículo contado dos veces (versión en español o PDF de referencias)
+
+add:
+  unified-framework: [10.31234/osf.io/r62pa_v2, 10.31234/osf.io/7jrqm_v1]
+  unconscious-wm-multisite:
+    - 10.1037/met0000846
+    - 10.1525/collabra.159983
+    - 10.31234/osf.io/6w3dk_v3
+    - 10.31234/osf.io/7jrqm_v1
+    - title: "The Deliberation Taboo"      # la v3 aún no está registrada en Crossref
+      authors: Jake Quilty-Dunn & John W. Krakauer
+      year: 2026
+      venue: PsyArXiv
+      url: https://www.psyarxiv.org/preprint/ryzqd/v3
+    - title: "Is conscious perception necessary to direct attention?"
+      authors: Yung-Jung Chen
+      year: 2026
+      venue: University of Sussex
+      url: https://hdl.handle.net/10779/uos.34911492.v1
+  partner-violence-invariance:
+    - 10.1037/abn0001138
+    - title: "An Exploration of Police Views on Gender-Based Violence in the Dominican Republic"
+      authors: Jessenia G. Ogunade
+      year: 2026
+      venue: The Chicago School of Professional Psychology
+      url: https://www.proquest.com/openview/a5ded61004c171ca69e56b53b41e4218/1
+    - title: "Adult Intimate Partner Violence: How Practitioners in Medical Settings Feel About Breaching Confidentiality"
+      authors: Amberly D. Pritchard
+      year: 2025
+      venue: Freed-Hardeman University
+      url: https://www.proquest.com/openview/674b82bb16fbbf0e21ab4f92f65610e4/1
+    - title: "Economic Challenges and Social Norms: A Trifocal Lens on Feminist Economics in Latin America"
+      authors: Laura Marcela Beltran Figueroa
+      year: 2024
+      venue: The University of Utah
+      url: https://www.proquest.com/openview/c295ba6063efd9e21e170e830f224651/1
+  perinatal-depression:
+    - title: "Cuidados de enfermería que fomentan el vínculo afectivo padres - neonatos prematuros: revisión bibliográfica"
+      authors: Anny Yessenia Ruiz Castro
+      year: 2025
+      venue: Universidad de Ciencias Aplicadas y Ambientales
+      url: https://repository.udca.edu.co/handle/11158/6728
+  seven-wonderings:
+    # en SSRN el apellido sale roto («Buba scaron»): se quita esa ficha y se pone la de arXiv
+    - title: "The use of GPT-4o and Other Large Language Models for the Improvement and Design of Self-Assessment Scales for Measurement of Interpersonal Communication Skills"
+      authors: Goran Bubaš
+      year: 2024
+      venue: arXiv
+      url: https://arxiv.org/abs/2409.14050
+  analisis-datos-r:
+    - title: "Interrelación entre economía y cambio climático. Alternativas al modelo económico actual"
+      authors: Inés Romero Fernández
+      year: 2025
+      venue: Universidad de Sevilla
+      url: https://hdl.handle.net/11441/176136
+
+remove:                                    # cuando una fuente se equivoca, también con el DOI
+  seven-wonderings: [10.2139/ssrn.4943486]

@@ -1,0 +1,16 @@
+/* Iconos de redes (Simple Icons, CC0; el sobre es propio). Se pintan con el color del texto,
+   así que siguen al tema claro/oscuro sin más. */
+.ico {
+  display: inline-block; width: 1.05rem; height: 1.05rem; background: currentColor;
+  -webkit-mask-position: center; mask-position: center;
+  -webkit-mask-size: contain; mask-size: contain;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+}
+.ico-orcid         { -webkit-mask-image: url(../icons/orcid.svg);         mask-image: url(../icons/orcid.svg); }
+.ico-googlescholar { -webkit-mask-image: url(../icons/googlescholar.svg); mask-image: url(../icons/googlescholar.svg); }
+.ico-github        { -webkit-mask-image: url(../icons/github.svg);        mask-image: url(../icons/github.svg); }
+.ico-researchgate  { -webkit-mask-image: url(../icons/researchgate.svg);  mask-image: url(../icons/researchgate.svg); }
+.ico-bluesky       { -webkit-mask-image: url(../icons/bluesky.svg);       mask-image: url(../icons/bluesky.svg); }
+.ico-x             { -webkit-mask-image: url(../icons/x.svg);             mask-image: url(../icons/x.svg); }
+.ico-youtube       { -webkit-mask-image: url(../icons/youtube.svg);       mask-image: url(../icons/youtube.svg); }
+.ico-mail          { -webkit-mask-image: url(../icons/mail.svg);          mask-image: url(../icons/mail.svg); }

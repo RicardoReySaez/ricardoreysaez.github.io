@@ -1,0 +1,290 @@
+# CONGRESOS · cada congreso una vez, con tus trabajos dentro
+# De aquí salen la lista de charlas del CV (web y PDF) y los congresos del globo.
+#
+# · Lo más nuevo, arriba.
+# · when / until: primer y último día (2026-09-09). Si solo dura un día, sin until.
+# · short: nombre corto para el cuaderno del globo; short_es solo si cambia en castellano.
+# · place: una ciudad de places.yml · logo: un fichero de assets/logos/
+# · type de cada trabajo: oral | poster | organizer (organizas el simposio)
+#
+# Plantilla para copiar (quita las almohadillas):
+#
+# - id: congreso-2027
+#   name: "Nombre oficial completo"
+#   short: Siglas 2027
+#   place: madrid
+#   when: 2027-07-01
+#   until: 2027-07-04
+#   url: https://…
+#   logo: assc.png
+#   works:
+#     - title: "Título: entre comillas, sin punto final"
+#       authors: Rey-Sáez, R.; Apellido, I.
+#       type: oral
+#       symposium: Nombre del simposio     # solo si va dentro de uno
+
+# ── 2026 ─────────────────────────────────────────────────────────────────────
+
+- id: sepex-2026
+  name: "XV Conference of the Spanish Society for Experimental Psychology (SEPEX) and II Joint Meeting of the SEPEX and the Belgian Psychological Association (BAPS)"
+  name_es: "XV Congreso de la Sociedad Española de Psicología Experimental (SEPEX) y II Reunión Conjunta de la SEPEX y la Belgian Psychological Association (BAPS)"
+  short: XV SEPEX + II Joint Meeting SEPEX–BAPS
+  short_es: XV SEPEX + II Reunión Conjunta SEPEX–BAPS
+  place: valencia
+  when: 2026-09-09
+  until: 2026-09-11
+  url: https://www.uv.es/sepexbaps2026
+  logo: sepexbaps.png
+  works:
+    - title: "Experimental Psychometrics"
+      authors: Rey-Sáez, R.
+      type: organizer
+    - title: "Don’t Aggregate-then-Correlate, Model! Unleashing the Power of Generalized Hierarchical Factor Models in Experimental Psychology"
+      authors: Rey-Sáez, R.; Franco-Martínez, A.; Revuelta, J.; Vadillo, M. A.
+      type: oral
+      symposium: Experimental Psychometrics
+    - title: "A multilevel-signal detection framework for unconscious processing research"
+      authors: Garre-Frutos, F.; Franco-Martínez, A.; Vadillo, M. A.; Rey-Sáez, R.
+      type: oral
+      symposium: Experimental Psychometrics
+    - title: "Explicit knowledge modulates Pavlovian attentional biases"
+      authors: Garre-Frutos, F.; Martínez-López, P.; Rey-Sáez, R.; Luque, D.; Vadillo, M. A.; González, F.
+      type: oral
+      symposium: Current Debates in Research on Habits
+
+- id: aemcco-2026
+  name: "XIX Congreso de Metodología de las Ciencias Sociales y de la Salud"
+  short: XIX Congreso de Metodología (AEMCCO)
+  place: almeria
+  when: 2026-07-07
+  until: 2026-07-09
+  url: https://www.aemccoalmeria2026.es/
+  logo: aemcco.png
+  works:
+    - title: "Cuando el análisis factorial empezó a contestar preguntas de psicología experimental"
+      authors: Franco-Martínez, A.; Rey-Sáez, R.; Revuelta, J.; Vadillo, M. A.
+      type: oral
+      symposium: Nuevos desarrollos en Análisis Factorial
+    - title: "Rotaciones Oblicuas en AFE Bayesiano: superando a los métodos frecuentistas en su propio terreno"
+      authors: Rey-Sáez, R.; Revuelta, J.
+      type: oral
+      symposium: Nuevos desarrollos en Análisis Factorial
+    - title: "Simultaneous Latent Dimensionality Assessment and Factor Loading Estimation in Sparse Bayesian Exploratory Factor Analysis"
+      authors: Rey-Sáez, R.
+      type: oral
+
+- id: multilevel-2026
+  name: "15th International Multilevel Conference"
+  short: 15th International Multilevel Conference
+  place: utrecht
+  when: 2026-04-14
+  until: 2026-04-15
+  url: https://multilevel.fss.uu.nl/
+  logo: multilevel.png
+  works:
+    - title: "A Multilevel Psychometric Framework for Experimental Tasks: The Generalized Hierarchical Factor Model"
+      authors: Rey-Sáez, R.; Franco-Martínez, A.; Revuelta, J.; Vadillo, M. A.
+      type: oral
+    - title: "How do I start planning my multisite project? A tutorial on multilevel simulation-based power and sensitivity analysis"
+      authors: Franco-Martínez, A.; Rey-Sáez, R.; Vadillo, M. A.
+      type: oral
+
+# ── 2025 ─────────────────────────────────────────────────────────────────────
+
+- id: aiidi-2025
+  name: "XIV Conference – Asociación Iberoamericana para la Investigación de las Diferencias Individuales (AIIDI)"
+  name_es: "XIV Jornadas de la Asociación Iberoamericana para la Investigación de las Diferencias Individuales (AIIDI)"
+  short: XIV AIIDI Conference
+  short_es: XIV Jornadas AIIDI
+  place: madrid
+  when: 2025-09-25
+  until: 2025-09-26
+  url: https://aiidi.com/2025/06/30/xiv-jornadas-aiidi/
+  logo: aiidi.png
+  works:
+    - title: "New Hierarchical Models to Answer Old Psychometric Questions in Experimental Research: Which Task Best Measures Inhibition?"
+      authors: Rey-Sáez, R.; Franco-Martínez, A.; Revuelta, J.; Vadillo, M. A.
+      type: oral
+
+- id: eam-2025
+  name: "XI Conference – European Congress of Methodology"
+  name_es: "XI European Congress of Methodology"
+  short: XI European Congress of Methodology
+  place: laguna
+  when: 2025-07-23
+  until: 2025-07-25
+  url: https://wp.ull.es/eam2025/
+  logo: eam.gif
+  works:
+    - title: "Where psychometrics meets experimental psychology: Bayesian hierarchical factor models for response times"
+      authors: Rey-Sáez, R.; Franco-Martínez, A.; Revuelta, J.; Vadillo, M. A.
+      type: oral
+    - title: "From random effects to common factors: Latent dimensionality assessment in experimental psychology"
+      authors: Rey-Sáez, R.; Revuelta, J.; Vadillo, M. A.
+      type: oral
+
+- id: assc-2025
+  name: "28th Annual Meeting of the Association for the Scientific Study of Consciousness"
+  short: ASSC 28
+  place: heraklion
+  when: 2025-07-06
+  until: 2025-07-09
+  url: https://theassc.org/past-conferences/
+  logo: assc.png
+  works:
+    - title: "Addressing methodological challenges in unconscious process research: A hierarchical modeling approach"
+      authors: Rey-Sáez, R.; Garre-Frutos, F.; Franco-Martínez, A.; Castillejo, I.; Vadillo, M. A.
+      type: poster
+
+- id: reca-2025
+  name: "XIV Reunión Científica sobre Atención"
+  short: RECA 14
+  place: madrid
+  when: 2025-04-03
+  until: 2025-04-04
+  url: https://websepex.com/2024/12/12/reca-14-renion-cientifica-sobre-atencion-en-madrid-3-4-abril-2025/
+  logo: reca.png
+  works:
+    - title: "Hierarchical models in experimental psychology: A solution for measuring unconscious psychological processes"
+      authors: Rey-Sáez, R.; Garre-Frutos, F.; Franco-Martínez, A.; Castillejo, I.; Vadillo, M. A.
+      type: poster
+
+# ── 2024 ─────────────────────────────────────────────────────────────────────
+
+- id: aemcco-2024
+  name: "XVIII Congreso de Metodología de las Ciencias Sociales y de la Salud"
+  short: XVIII Congreso de Metodología (AEMCCO)
+  place: sevilla
+  when: 2024-09-03
+  until: 2024-09-06
+  url: https://psicologia.us.es/agenda/xviii-congreso-de-metodologia-de-las-ciencias-sociales-y-de-la-salud-en-la-facultad-de
+  logo: aemcco.png
+  works:
+    - title: "What psychometrics can offer to experimental psychology: The multilevel model as the legacy of factor analysis"
+      authors: Rey-Sáez, R.; Garre-Frutos, F.; Vadillo, M. A.
+      type: oral
+    - title: "Approximate measurement invariance with multiple groups: A comparison between Bayesian SEM and the alignment method"
+      authors: Rey-Sáez, R.; Lecuona, Ó.; Martín-Fernández, M.
+      type: oral
+
+- id: itc-2024
+  name: "13th Conference of The International Test Commission"
+  short: 13th ITC Conference
+  place: granada
+  when: 2024-07-02
+  until: 2024-07-05
+  url: https://www.intestcom.org/
+  logo: itc.png
+  works:
+    - title: "Studying invariance with multiple groups in large datasets: A comparison of bayesian SEM and alignment method"
+      authors: Lecuona, Ó.; Rey-Sáez, R.; Martín-Fernández, M.
+      type: oral
+
+- id: assc-2024
+  name: "27th Annual Meeting of the Association for the Scientific Study of Consciousness"
+  short: ASSC 27
+  place: tokio
+  when: 2024-07-02
+  until: 2024-07-05
+  url: https://theassc.org/past-conferences/
+  logo: assc.png
+  works:
+    - title: "From unconscious to unreliable? Measurement error biases evidence on studies of unconscious processing"
+      authors: Rey-Sáez, R.; Franco-Martínez, A.; Castillejo, I.; Vadillo, M. A.
+      type: poster
+    - title: "Advances in “replicating the unconscious working memory effect: A multisite preregistered study”"
+      authors: Franco-Martínez, A.; Rey-Sáez, R.; Shanks, D. R.; Soto, D.; Vadillo, M. A.
+      type: poster
+
+# ── 2023 ─────────────────────────────────────────────────────────────────────
+
+- id: emotions-2023
+  name: "Emotions Congress 2023"
+  short: Emotions 2023
+  place: tilburg
+  when: 2023-10-04
+  until: 2023-10-06
+  url: https://experiencesampling.nl/event/emotions-conference-2023/
+  logo: tilburg.png
+  works:
+    - title: "Modulatory role of motivational self-focuses on the relation between perceived stress and momentary affect: An ESM study"
+      authors: Martín-García, Ó.; Rey-Sáez, R.; Boemo, T.; Pacheco-Romero, A. M.; Blanco, I.; Sánchez-López, Á.
+      type: oral
+
+- id: vss-2023
+  name: "23rd Annual Meeting of the Vision Sciences Society"
+  short: VSS 2023
+  place: stpete
+  when: 2023-05-19
+  until: 2023-05-24
+  url: https://www.visionsciences.org/
+  logo: vss.png
+  works:
+    - title: "Hard to ignore? Irrelevant distractors cannot be completely suppressed in a contextual cueing task"
+      authors: Aivar, P.; Rey-Sáez, R.; Vadillo, M. A.
+      type: poster
+
+- id: icps-2023
+  name: "International Convention of Psychological Science (ICPS)"
+  short: ICPS 2023
+  place: bruselas
+  when: 2023-03-09
+  until: 2023-03-11
+  url: https://www.psychologicalscience.org/conventions/icps-2023
+  logo: aps.png
+  works:
+    - title: "Affective reactivity to daily events predicts changes in future psychopathology and is modulated by the use of different forms of rumination"
+      authors: Pacheco-Romero, A. M.; Martín-García, Ó.; Rey-Sáez, R.; Boemo, T.; Blanco, I.; Sánchez-López, Á.
+      type: oral
+
+# ── 2022 ─────────────────────────────────────────────────────────────────────
+
+- id: eabct-2022
+  name: "52nd Congress of the European Association for Behavioural and Cognitive Therapies"
+  short: 52nd EABCT Congress
+  place: barcelona
+  when: 2022-09-07
+  until: 2022-09-10
+  url: https://eabct.eu/
+  logo: eabct.png
+  works:
+    - title: "Intra-individual mechanisms of positive affect regulation deficits in depression: An experience sampling study"
+      authors: Pacheco-Romero, A. M.; Martín-García, Ó.; Rey-Sáez, R.; Boemo, T.; Blanco, I.; Vázquez, C.; Sánchez-López, Á.
+      type: oral
+
+- id: aemcco-2022
+  name: "XVII Congreso de Metodología de las Ciencias Sociales y de la Salud"
+  short: XVII Congreso de Metodología (AEMCCO)
+  place: zaragoza
+  when: 2022-07-18
+  until: 2022-07-22
+  url: https://eventos.unizar.es/73942/detail/xvii-congreso-de-metodologia-de-las-ciencias-sociales-y-de-la-salud.html
+  logo: aemcco.png
+  works:
+    - title: "Investigando metodología en el multiverso de la academia: Comunidad, recursos y estrategias por y para jóvenes"
+      authors: Rey-Sáez, R.; Nájera, P.
+      type: organizer
+    - title: "Investigación, paso 1: ¿Cómo y dónde busco información? Nuevas herramientas para la detección eficiente de bibliografía de interés"
+      authors: Rey-Sáez, R.
+      type: oral
+    - title: "Approximate measurement invariance: Assessing the accuracy and sensitivity of alignment optimization under partial invariance with multiple groups"
+      authors: Rey-Sáez, R.
+      type: oral
+    - title: "Approximate measurement invariance in surveys on attitudes toward intimate partner violence in 12 Latin American countries"
+      authors: Martín-Fernández, M.; Rey-Sáez, R.
+      type: poster
+
+- id: uam-2022
+  name: "Research Conference of the Faculty of Psychology, Universidad Autónoma de Madrid"
+  name_es: "III Jornadas de Investigación en Psicología, Facultad de Psicología de la Universidad Autónoma de Madrid"
+  short: Research Conference · UAM
+  short_es: III Jornadas de Investigación · UAM
+  place: madrid
+  when: 2022-04-04
+  until: 2022-04-05
+  url: https://www.uam.es/psicologia/investigacion/investigar-en-la-facultad
+  logo: uam.png
+  works:
+    - title: "Approximate measurement invariance in surveys on attitudes toward intimate partner violence in 12 Latin American countries"
+      authors: Rey-Sáez, R.
+      type: oral

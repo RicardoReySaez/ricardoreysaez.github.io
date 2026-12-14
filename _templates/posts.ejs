@@ -1,0 +1,19 @@
+```{=html}
+<%
+// El listado del blog. Los datos salen de la cabecera de cada post; los minutos los pone scripts/post-render.ts.
+const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+%>
+<div class="posts">
+<% for (const post of items) { const href = post.path.replaceAll('\\', '/').replace(/^.*?blog\//, '').replace(/index\.(qmd|html)$/, ''); %>
+<article class="post">
+<p class="when"><time><%= post.date %></time><span data-minutes-of="<%= href %>"></span></p>
+<div>
+<h2><a href="<%= href %>index.html"><%= esc(post.title) %></a></h2>
+<% if (post.subtitle) { %><p class="sub"><%= esc(post.subtitle) %></p><% } %>
+<% if (post.categories?.length) { %><ul class="post-tags"><% for (const c of post.categories) { %><li><%= esc(c) %></li><% } %></ul><% } %>
+</div>
+<% if (post.image) { %><div class="cover"><img src="<%= post.image %>" alt=""></div><% } %>
+</article>
+<% } %>
+</div>
+```

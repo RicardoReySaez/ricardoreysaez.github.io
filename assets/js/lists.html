@@ -1,0 +1,83 @@
+<script>
+/* Páginas Publications y Software: desplegables, copiar y filtros. Sin JavaScript se ve todo, sin filtros. */
+(() => {
+  'use strict';
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+
+  /* ── Abstract, Cite y citas: uno abierto por publicación ── */
+  const setDrawer = (btn, open) => {
+    btn.setAttribute('aria-expanded', open);
+    const box = document.getElementById(btn.dataset.drawer);
+    if (open) box.removeAttribute('hidden'); else box.setAttribute('hidden', 'until-found');
+  };
+  $$('[data-drawer]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      $$('[data-drawer][aria-expanded="true"]', btn.closest('.pub')).forEach((b) => setDrawer(b, false));
+      setDrawer(btn, open);
+    });
+    // Ctrl+F del navegador: si encuentra texto dentro, lo abre él y aquí se actualiza el botón
+    document.getElementById(btn.dataset.drawer).addEventListener('beforematch', () => btn.setAttribute('aria-expanded', 'true'));
+  });
+
+  /* ── «+45 autores más» ── */
+  $$('[data-authors]').forEach((btn) => btn.addEventListener('click', () => {
+    document.getElementById(btn.dataset.authors).hidden = false;
+    btn.closest('[data-short]').hidden = true;
+  }));
+
+  /* ── Copiar ── */
+  $$('[data-copy]').forEach((btn) => {
+    const label = btn.textContent;
+    btn.setAttribute('aria-live', 'polite');
+    btn.addEventListener('click', async () => {
+      const el = document.getElementById(btn.dataset.copy);
+      try { await navigator.clipboard.writeText(el.textContent.trim()); } catch {
+        const r = document.createRange(); r.selectNodeContents(el);       // sin permiso: lo deja seleccionado
+        const s = getSelection(); s.removeAllRanges(); s.addRange(r); return;
+      }
+      btn.textContent = btn.dataset.done; btn.classList.add('ok');
+      setTimeout(() => { btn.textContent = label; btn.classList.remove('ok'); }, 1600);
+    });
+  });
+
+  /* ── Filtros: tipo y tema, combinables y guardados en la dirección (?type=preprint&topic=models) ── */
+  const bar = document.querySelector('[data-filters]');
+  if (!bar) return;
+  bar.hidden = false;
+  const pubs = $$('ol.pubs > .pub'), types = $$('[data-type]', bar), topics = $$('[data-topic]', bar);
+  const has = (p, f) => (!f.type || p.dataset.type === f.type) && (!f.topic || p.dataset.topics.split(' ').includes(f.topic));
+  const q = new URLSearchParams(location.search);
+  const known = (list, key, v) => (list.some((b) => b.dataset[key] === v) ? v : '');
+  const f = { type: known(types, 'type', q.get('type') ?? ''), topic: known(topics, 'topic', q.get('topic') ?? '') };
+  const shown = bar.querySelector('[data-shown]'), sw = document.querySelector('.lang-switch');
+
+  function apply() {
+    let n = 0;
+    pubs.forEach((p) => { p.hidden = !has(p, f); if (!p.hidden) n++; });
+    types.forEach((b) => b.setAttribute('aria-pressed', b.dataset.type === f.type));
+    topics.forEach((b) => {
+      const k = pubs.filter((p) => has(p, { type: f.type, topic: b.dataset.topic })).length, on = b.dataset.topic === f.topic;
+      b.querySelector('small').textContent = k;
+      b.setAttribute('aria-pressed', on);
+      b.disabled = !k && !on;                                              // un tema sin resultados no se puede pulsar
+    });
+    const active = f.type || f.topic;
+    shown.textContent = active ? shown.dataset.text.replace('{n}', n).replace('{total}', pubs.length) : '';
+    bar.classList.toggle('active', !!active);
+    document.body.classList.toggle('filtering', !!active);
+    const s = new URLSearchParams(Object.entries(f).filter(([, v]) => v)).toString();
+    // la dirección solo se reescribe si cambia el filtro
+    if (location.search.slice(1) !== s) history.replaceState(null, '', location.pathname + (s ? `?${s}` : '') + location.hash);
+    if (sw) sw.search = s;                                                 // EN/ES conserva el filtro
+  }
+  types.forEach((b) => b.addEventListener('click', () => {
+    f.type = b.dataset.type;
+    if (!pubs.some((p) => has(p, f))) f.topic = '';
+    apply();
+  }));
+  topics.forEach((b) => b.addEventListener('click', () => { f.topic = f.topic === b.dataset.topic ? '' : b.dataset.topic; apply(); }));
+  bar.querySelector('[data-reset]').addEventListener('click', () => { f.type = f.topic = ''; apply(); types[0].focus(); });
+  apply();
+})();
+</script>

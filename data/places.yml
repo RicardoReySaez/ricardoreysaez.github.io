@@ -1,0 +1,24 @@
+# LUGARES · ciudades del globo
+# En talks.yml y cv.yml se usa el nombre corto de la izquierda (place: valencia).
+# Ciudad nueva: copia una línea. Las coordenadas salen en Google Maps con clic derecho (latitud, longitud).
+
+madrid:     { name: Madrid, country: Spain, country_es: España, lat: 40.4168, lon: -3.7038, home: true }   # de aquí salen las rutas
+almeria:    { name: Almería, country: Spain, country_es: España, lat: 36.8340, lon: -2.4637 }
+barcelona:  { name: Barcelona, country: Spain, country_es: España, lat: 41.3874, lon: 2.1686 }
+bilbao:     { name: Bilbao, country: Spain, country_es: España, lat: 43.2630, lon: -2.9350 }
+granada:    { name: Granada, country: Spain, country_es: España, lat: 37.1773, lon: -3.5986 }
+laguna:     { name: La Laguna, country: Spain, country_es: España, lat: 28.4874, lon: -16.3159 }
+sevilla:    { name: Seville, name_es: Sevilla, country: Spain, country_es: España, lat: 37.3891, lon: -5.9845 }
+valencia:   { name: Valencia, country: Spain, country_es: España, lat: 39.4699, lon: -0.3763 }
+vitoria:    { name: Vitoria-Gasteiz, country: Spain, country_es: España, lat: 42.8467, lon: -2.6727 }
+zaragoza:   { name: Zaragoza, country: Spain, country_es: España, lat: 41.6488, lon: -0.8891 }
+amsterdam:  { name: Amsterdam, name_es: Ámsterdam, country: Netherlands, country_es: Países Bajos, lat: 52.3676, lon: 4.9041 }
+tilburg:    { name: Tilburg, country: Netherlands, country_es: Países Bajos, lat: 51.5555, lon: 5.0913 }
+utrecht:    { name: Utrecht, country: Netherlands, country_es: Países Bajos, lat: 52.0907, lon: 5.1214 }
+bruselas:   { name: Brussels, name_es: Bruselas, country: Belgium, country_es: Bélgica, lat: 50.8503, lon: 4.3517 }
+heraklion:  { name: Heraklion, name_es: Heraclión, country: Greece, country_es: Grecia, lat: 35.3387, lon: 25.1442 }
+tokio:      { name: Tokyo, name_es: Tokio, country: Japan, country_es: Japón, lat: 35.6762, lon: 139.6503 }
+stpete:     { name: St. Pete Beach, country: USA, country_es: EE. UU., lat: 27.7253, lon: -82.7412 }
+cambridge:  { name: Cambridge (MA), country: USA, country_es: EE. UU., lat: 42.3770, lon: -71.1167 }
+bogota:     { name: Bogotá, country: Colombia, country_es: Colombia, lat: 4.7110, lon: -74.0721 }
+sanjose:    { name: San José, country: Costa Rica, country_es: Costa Rica, lat: 9.9370, lon: -84.0510 }

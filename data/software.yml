@@ -1,0 +1,31 @@
+# SOFTWARE · paquetes de R
+# De aquí salen la página Software y la sección Software del CV.
+#
+# · description: una frase, sin punto final.
+# · coauthors: como en publications.yml, separados por punto y coma.
+# · cran: el nombre del paquete en CRAN (bórralo si no está en CRAN).
+# · hex: el hexsticker, en assets/img/hex/ · paper: el id del artículo, en publications.yml
+# · install: la orden que sale con botón de copiar.
+
+- id: BayesianEFA
+  name: BayesianEFA
+  description: R package for Bayesian exploratory factor analysis
+  description_es: Paquete de R para análisis factorial exploratorio bayesiano
+  hex: BayesianEFA.png
+  paper: rotation-algorithm
+  docs: https://ricardoreysaez.github.io/BayesianEFA/
+  github: https://github.com/RicardoReySaez/BayesianEFA
+  install: 'pak::pak("RicardoReySaez/BayesianEFA")'
+
+- id: uSDT
+  name: uSDT
+  description: R package for hierarchical signal detection theory models in unconscious processing research
+  description_es: Paquete de R para modelos jerárquicos de teoría de detección de señales en la investigación del procesamiento inconsciente
+  hex: uSDT.png
+  paper: multilevel-sdt
+  coauthors: Garre-Frutos, F.; Franco-Martínez, A.; Vadillo, M. A.
+  docs: https://ricardoreysaez.github.io/uSDT/
+  github: https://github.com/RicardoReySaez/uSDT
+  cran: uSDT
+  doi: 10.32614/CRAN.package.uSDT
+  install: 'install.packages("uSDT")'

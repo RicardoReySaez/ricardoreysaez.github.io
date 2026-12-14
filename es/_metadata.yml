@@ -1,0 +1,9 @@
+lang: es-ES
+# Textos propios de Quarto que en su traducción suenan raros
+language:
+  toggle-navigation: Abrir o cerrar el menú
+  toggle-dark-mode: Cambiar entre claro y oscuro
+  toggle-section: Abrir o cerrar la sección
+  appendix-attribution-cite-as: "Para citar esta entrada:"
+  appendix-view-license: Ver la licencia
+  search-submit-button-title: Buscar

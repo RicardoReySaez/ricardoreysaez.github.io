@@ -1,0 +1,15 @@
+<header id="title-block-header" class="post-head">
+$if(date)$
+<p class="post-meta"><time>$date$</time><span data-minutes></span></p>
+$endif$
+<h1 class="title">$title$</h1>
+$if(subtitle)$
+<p class="subtitle">$subtitle$</p>
+$endif$
+$if(description)$
+<div class="description">$description$</div>
+$endif$
+$if(categories)$
+<ul class="post-tags">$for(categories)$<li>$categories$</li>$endfor$</ul>
+$endif$
+</header>

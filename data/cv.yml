@@ -1,0 +1,335 @@
+# CV · formación, contratos, estancias, cursos, docencia y premios
+# De aquí salen el CV (web y PDF), el cronograma y las estancias, cursos y docencia del globo.
+# Las publicaciones van en publications.yml, las charlas en talks.yml y los paquetes en software.yml.
+#
+# · Lo más nuevo, arriba.
+# · when: cuándo, con el detalle que quieras (2025, 2026-03 o 2026-09-08).
+#   until: solo si dura hasta otra fecha; «present» si sigue en marcha.
+#   expected: fecha prevista de final, si sigue en marcha (la defensa de la tesis, el fin de un contrato).
+# · short / short_es: nombre corto, para el cronograma y el globo. Los contratos con el mismo puesto («Puesto · Centro»)
+#   comparten fila en el cronograma.
+# · Para el globo: place (ciudad de places.yml), online: true si no viajaste,
+#   y logo (fichero de assets/logos/).
+
+# ── Secciones ────────────────────────────────────────────────────────────────
+# El orden en que salen en la web y en el PDF. Para quitar una del CV, bórrala de la lista.
+sections: [education, positions, visits, awards, publications, books, software, talks, teaching, training]
+
+# ── Formación ────────────────────────────────────────────────────────────────
+education:
+  - degree: Ph.D.
+    degree_es: Doctorado en
+    field: Psychology
+    field_es: Psicología
+    institution: Universidad Autónoma de Madrid
+    when: 2024
+    until: present
+    expected: 2028-06-01          # defensa prevista; cuando defiendas, borra esta línea y pon until: 2028-06
+    short: Ph.D. Psychology · UAM
+    short_es: Doctorado en Psicología · UAM
+    details: Developing and validating psychometric models for the study of individual differences in experimental psychology.
+    details_es: Desarrollo y validación de modelos psicométricos para el estudio de las diferencias individuales en psicología experimental.
+
+  - degree: M.S.
+    degree_es: Máster en
+    field: Quantitative Research Methods for Behavioral and Health Sciences
+    field_es: Metodología de las Ciencias del Comportamiento y de la Salud
+    institution: Complutense University of Madrid
+    institution_es: Universidad Complutense de Madrid
+    when: 2020
+    until: 2022
+    short: M.S. Quantitative Methods · UCM
+    short_es: Máster en Metodología · UCM
+
+  - degree: B.S.
+    degree_es: Grado en
+    field: Psychology
+    field_es: Psicología
+    institution: Complutense University of Madrid
+    institution_es: Universidad Complutense de Madrid
+    when: 2017
+    until: 2020
+    short: B.S. Psychology · UCM
+    short_es: Grado en Psicología · UCM
+
+# ── Contratos de investigación ───────────────────────────────────────────────
+positions:
+  - title: Predoctoral Researcher
+    title_es: Personal Docente e Investigador en Formación (PDIF)
+    institution: Universidad Autónoma de Madrid
+    when: 2025-06
+    until: present
+    expected: 2029-05-31          # fin del contrato
+    short: Predoctoral researcher · UAM
+    short_es: Contrato predoctoral (PDIF) · UAM
+    details: Project-funded contract (PDIF)
+    details_es: Contrato vinculado a un proyecto
+
+  # Dos contratos seguidos: del 1/11/2022 al 10/9/2023 y del 1/11/2023 al 31/5/2025. Van juntos a propósito.
+  - title: Research Assistant
+    title_es: Técnico de investigación
+    institution: Universidad Autónoma de Madrid
+    when: 2022-11
+    until: 2025-05
+    short: Research assistant · UAM
+    short_es: Técnico de investigación · UAM
+    details: Project-funded contracts
+    details_es: Contratos vinculados a proyectos
+
+  # Del 1/3/2022 al 31/8/2022.
+  - title: Research Assistant
+    title_es: Técnico de investigación
+    institution: Complutense University of Madrid
+    institution_es: Universidad Complutense de Madrid
+    when: 2022-03
+    until: 2022-08
+    short: Research assistant · UCM
+    short_es: Técnico de investigación · UCM
+    details: Project-funded contract
+    details_es: Contrato vinculado a un proyecto
+
+# ── Estancias ────────────────────────────────────────────────────────────────
+visits:
+  - title: Visiting Ph.D. Researcher
+    title_es: Estancia predoctoral de investigación
+    institution: Universiteit van Amsterdam
+    institution_es: Universidad de Ámsterdam
+    supervisor: Dr. Dora Matzke
+    lab: Amsterdam Mathematical Psychology Lab
+    lab_url: https://www.ampl-psych.com/
+    when: 2026-03
+    until: 2026-05
+    place: amsterdam
+    logo: uva.png
+    short: Research visit · Amsterdam
+    short_es: Estancia · Ámsterdam
+
+# ── Cursos recibidos ─────────────────────────────────────────────────────────
+training:
+  - title: Measuring Individual Differences in Experimental Psychology
+    institution: "XV Conference of the Spanish Society for Experimental Psychology (SEPEX) and II Joint Meeting of the SEPEX and the Belgian Psychological Association (BAPS)"
+    institution_es: XV Congreso de la Sociedad Española de Psicología Experimental (SEPEX) y II Reunión Conjunta de la SEPEX y la Belgian Psychological Association (BAPS)
+    hours: 2.5
+    when: 2026-09-08
+    place: valencia
+    logo: sepexbaps.png
+    short: Individual differences workshop (SEPEX)
+    short_es: Taller de diferencias individuales (SEPEX)
+
+  - title: How do I preregister my study? A hands-on workshop
+    institution: "XV Conference of the Spanish Society for Experimental Psychology (SEPEX) and II Joint Meeting of the SEPEX and the Belgian Psychological Association (BAPS)"
+    institution_es: XV Congreso de la Sociedad Española de Psicología Experimental (SEPEX) y II Reunión Conjunta de la SEPEX y la Belgian Psychological Association (BAPS)
+    hours: 2.5
+    when: 2026-09-08
+    place: valencia
+    logo: sepexbaps.png
+    short: Preregistration workshop (SEPEX)
+    short_es: Taller de prerregistro (SEPEX)
+
+  - title: "Bayesian Cognitive Modeling: A Practical Course"
+    institution: Universiteit van Amsterdam
+    institution_es: Universidad de Ámsterdam
+    when: 2024
+    place: amsterdam
+    logo: uva.png
+    short: Bayesian Cognitive Modeling (UvA)
+
+  - title: Practical Introduction to Advances in Exploratory Factor Analysis Applied to Item Analysis
+    title_es: Introducción práctica a los avances en análisis factorial exploratorio aplicados al análisis de ítems
+    institution: University of the Basque Country
+    institution_es: Universidad del País Vasco (UPV/EHU)
+    when: 2023
+    place: vitoria
+    logo: ehu.svg
+    short: EFA for item analysis (UPV/EHU)
+    short_es: AFE para análisis de ítems (UPV/EHU)
+
+  - title: Introduction to Exploratory Graph Analysis (EGA) with R
+    title_es: Introducción a Exploratory Graph Analysis (EGA) con R
+    institution: University of Zaragoza
+    institution_es: Universidad de Zaragoza
+    when: 2022
+    place: zaragoza
+    logo: unizar.svg
+    short: Exploratory Graph Analysis with R (Univ. of Zaragoza)
+    short_es: Exploratory Graph Analysis con R (Univ. de Zaragoza)
+
+  - title: Principles, Statistical and Computational Tools for Reproducible Data Science
+    institution: Harvard University (HarvardX)
+    institution_es: Universidad de Harvard (HarvardX)
+    when: 2020
+    place: cambridge
+    online: true
+    logo: harvard.png
+    short: Reproducible Data Science (HarvardX)
+    certificate: https://courses.edx.org/certificates/d9d5e1f33f6f4c4cb9a43da41912cfa6
+
+  - title: Professional Certificate in Data Science
+    institution: Harvard University
+    institution_es: Universidad de Harvard (HarvardX)
+    when: 2020
+    place: cambridge
+    online: true
+    logo: harvard.png
+    short: Data Science, 7 courses (HarvardX)
+    short_es: Data Science, 7 cursos (HarvardX)
+    courses:
+      - title: "Data Science: R basics"
+        certificate: https://courses.edx.org/certificates/2d9521b4289a45adb89344b808b6f60b
+      - title: "Data Science: Visualization"
+        certificate: https://courses.edx.org/certificates/025e5081c72a40c79428ca56145281d5
+      - title: "Data Science: Probability"
+        certificate: https://courses.edx.org/certificates/a4747f3de2164ab48da36dc6dbeab1d4
+      - title: "Data Science: Inference and Modeling"
+        certificate: https://courses.edx.org/certificates/09f023dfd1bf4b8b896db4a905670733
+      - title: "Data Science: Productivity Tools"
+        certificate: https://courses.edx.org/certificates/b26c03638c3c46e4a97fcb822f70210c
+      - title: "Data Science: Wrangling"
+        certificate: https://courses.edx.org/certificates/51759921d48a416186b5517318d72135
+      - title: "Data Science: Linear Regression"
+        certificate: https://courses.edx.org/certificates/470c6bb6fe2b4fe8913208d5edda44a3
+
+# ── Docencia ─────────────────────────────────────────────────────────────────
+teaching:
+  - title: Meta-analysis, Latent Class and Latent Profile Analysis
+    title_es: Metaanálisis, análisis de clases latentes y análisis de perfiles latentes
+    role: Lead instructor
+    role_es: Docente principal
+    program: Advanced Statistical Training for Researchers
+    program_es: Formación estadística avanzada para investigadores
+    organizer: Deusto FamilyPsych, Deusto University
+    organizer_es: Deusto FamilyPsych, Universidad de Deusto
+    when: 2025
+    place: bilbao
+    logo: deusto.png
+    short: Meta-analysis, LCA and LPA (Deusto FamilyPsych)
+    short_es: Metaanálisis, LCA y LPA (Deusto FamilyPsych)
+
+  - title: "Introduction to Bayesian Psychometrics: Applications to Factor Analysis"
+    title_es: "Introducción a la psicometría bayesiana: aplicaciones al análisis factorial"
+    role: Seminar instructor
+    role_es: Docente del seminario
+    program: National interfaculty training seminar
+    program_es: Seminario nacional de formación interfacultades
+    organizer: ASCOFAPSI (Colombian Association of Faculties of Psychology)
+    organizer_es: ASCOFAPSI (Asociación Colombiana de Facultades de Psicología)
+    when: 2025
+    place: bogota
+    online: true
+    logo: ascofapsi.png
+    short: Bayesian psychometrics (ASCOFAPSI)
+    short_es: Psicometría bayesiana (ASCOFAPSI)
+
+  - title: "Beyond Maximum Likelihood: Introduction to Bayesian Factor Analysis"
+    title_es: "Más allá de la máxima verosimilitud: introducción al análisis factorial bayesiano"
+    role: Seminar instructor
+    role_es: Docente del seminario
+    program: Master’s program in Quantitative Research Methods
+    program_es: Máster en Metodología de las Ciencias del Comportamiento y de la Salud
+    organizer: Universidad Autónoma de Madrid
+    when: 2025
+    place: madrid
+    logo: uam.png
+    short: Bayesian factor analysis (Master’s, UAM)
+    short_es: AF bayesiano (Máster, UAM)
+
+  - title: "ChatGPT and Psychometrics: Optimizing the Design, Refinement, and Data Analysis of Measurement Instruments"
+    title_es: "ChatGPT y psicometría: cómo optimizar el diseño, el refinamiento y el análisis de datos de los instrumentos de medida"
+    role: Seminar instructor
+    role_es: Docente del seminario
+    program: Master’s program in Quantitative Research Methods
+    program_es: Máster en Metodología de las Ciencias del Comportamiento y de la Salud
+    organizer: Universidad Autónoma de Madrid
+    when: 2024
+    place: madrid
+    logo: uam.png
+    short: ChatGPT and psychometrics (Master’s, UAM)
+    short_es: ChatGPT y psicometría (Máster, UAM)
+
+  - title: Data Analysis in Psychology
+    title_es: Análisis de Datos en Psicología
+    role: Course instructor
+    role_es: Profesor de la asignatura
+    program: Undergraduate program (Bachelor’s in Psychology)
+    program_es: Grado en Psicología
+    organizer: Nebrija University
+    organizer_es: Universidad Nebrija
+    when: 2023
+    until: 2024
+    place: madrid
+    logo: nebrija.png
+    short: Lecturer in Data Analysis · Nebrija
+    short_es: Profesor de Análisis de Datos · Nebrija
+
+  - title: Adapting Our Teaching to the Revolution of AI and ChatGPT
+    title_es: Adaptar nuestra docencia a la revolución de la IA y ChatGPT
+    role: Workshop instructor
+    role_es: Docente del taller
+    program: Faculty training
+    program_es: Formación del profesorado
+    organizer: Universidad Autónoma de Madrid
+    when: 2023
+    place: madrid
+    logo: uam.png
+    short: AI and ChatGPT in teaching (UAM)
+    short_es: IA y ChatGPT en la docencia (UAM)
+
+  - title: How can we Adapt Our Teaching to the Revolution of AI and ChatGPT?
+    title_es: "¿Cómo podemos adaptar nuestra docencia a la revolución de la IA y ChatGPT?"
+    role: Workshop instructor
+    role_es: Docente del taller
+    program: Faculty training
+    program_es: Formación del profesorado
+    organizer: University of Costa Rica
+    organizer_es: Universidad de Costa Rica
+    when: 2023
+    place: sanjose
+    online: true
+    logo: ucr.png
+    short: AI and ChatGPT in teaching (Univ. of Costa Rica)
+    short_es: IA y ChatGPT en la docencia (Univ. de Costa Rica)
+
+# ── Premios y ayudas ─────────────────────────────────────────────────────────
+# type: award (premio) | grant (ayuda para un proyecto)
+# talk: el título de la charla premiada, igual que en talks.yml: así el globo sabe cuál lleva premio.
+awards:
+  - title: SIPS Commendation
+    type: award
+    organization: Society for the Improvement of Psychological Science
+    when: 2026-07
+    url: https://improvingpsych.org/mission/awards/
+    project: Psicometríes
+    project_url: https://www.youtube.com/@psicometries
+
+  - title: Best Oral Communication Award
+    title_es: Premio a la mejor comunicación oral
+    type: award
+    organization: Ibero-American Association for Research on Individual Differences
+    organization_es: Asociación Iberoamericana para la Investigación de las Diferencias Individuales (AIIDI)
+    when: 2025
+    url: https://sites.google.com/view/xiv-jornadas-aiidi-2025/inicio
+    talk: "New Hierarchical Models to Answer Old Psychometric Questions in Experimental Research: Which Task Best Measures Inhibition?"
+    prize: MASK-5 Measurement Instrument
+    prize_es: Cuestionario MASK-5
+    prize_url: https://www.hogrefe-tea.com/public/catalogo/producto/MASK-5-Cuestionario-de-Personalidad-de-los-Big-Five
+
+  - title: Dissemination and Transfer in Methodology Award
+    title_es: Premio AEMCCO de Divulgación y Transferencia en Metodología
+    type: award
+    organization: Spanish Association of Methodology for Behavioral Sciences
+    organization_es: Asociación Española de Metodología de las Ciencias del Comportamiento (AEMCCO)
+    when: 2024
+    url: https://www.aemcco.org/listado_noimg.php?Seccion=Premios%20AEMCCO
+    project: Ecuación Triunfo
+    funding: €1,000
+
+  - title: Julio Olea Grant
+    title_es: Ayuda AEMCCO-Julio Olea para la investigación
+    type: grant
+    organization: Spanish Association of Methodology for Behavioral Sciences
+    organization_es: Asociación Española de Metodología de las Ciencias del Comportamiento (AEMCCO)
+    when: 2024
+    url: https://www.aemcco.org/listado_noimg.php?Seccion=Ayudas%20AEMCCO
+    project: "The union of psychometrics and experimental psychology: Bayesian hierarchical models with common factors for response times"
+    project_es: "La unión de la psicometría y la psicología experimental: modelos jerárquicos bayesianos con factores comunes para tiempos de respuesta"
+    funding: €2,400

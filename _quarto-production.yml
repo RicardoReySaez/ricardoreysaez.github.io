@@ -1,0 +1,8 @@
+# Perfil «production»: la web definitiva (repo RicardoReySaez/ricardoreysaez.github.io).
+# Lo activa el workflow de publicación solo en ese repo (lanzamiento, fase F10).
+website:
+  site-url: https://ricardoreysaez.github.io/
+  google-analytics: "G-EX8XBWJEYL"   # D14: aplazada; de momento, igual que en la web actual
+
+execute:
+  freeze: true     # GitHub no tiene R: usa siempre los resultados guardados en _freeze/

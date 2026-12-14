@@ -1,0 +1,61 @@
+# EL ROBOT DE LOS LUNES
+# 1. Pone al día versiones de preprints, visitas, descargas y citas, y vuelve a publicar la web.
+# 2. Si encuentra un trabajo tuyo nuevo, o algo que necesita tu visto bueno, te abre un aviso (pestaña Issues) y GitHub te escribe.
+#
+# Solo funciona cuando el repo está en GitHub. También a mano: pestaña Actions → «Robot de los lunes» → Run workflow.
+#
+# Opcional: una clave gratuita de OpenAlex (https://openalex.org/settings/api), guardada en
+# Settings → Secrets and variables → Actions con el nombre OPENALEX_KEY. Sin ella también funciona, con menos margen.
+
+name: Robot de los lunes
+
+on:
+  schedule:
+    - cron: '17 5 * * 1'     # lunes, 5:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write            # para guardar los cambios en data/
+  actions: write             # para lanzar «Publicar web»
+  issues: write              # para avisarte
+
+concurrency:
+  group: robot
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: 1.10.18   # la misma que en publish.yml
+
+      - name: Buscar versiones y trabajos nuevos
+        run: quarto run scripts/sync-works.ts
+        env:
+          OPENALEX_KEY: ${{ secrets.OPENALEX_KEY }}
+
+      - name: Actualizar visitas, descargas y citas
+        run: quarto run scripts/update-stats.ts
+        env:
+          OPENALEX_KEY: ${{ secrets.OPENALEX_KEY }}
+
+      - name: Guardar y publicar si algo ha cambiado
+        run: |
+          quarto run scripts/check-data.ts
+          git add data/publications.yml data/stats.yml data/citations.yml
+          if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Actualizar versiones, visitas, descargas y citas"
+          git pull --rebase
+          git push
+          gh workflow run publish.yml
+
+      - name: Avisar si hace falta
+        run: bash .github/issue.sh novedades "Novedades para la web" data/_build/novedades.md

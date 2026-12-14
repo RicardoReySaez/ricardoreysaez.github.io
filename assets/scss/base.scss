@@ -1,0 +1,164 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Base común a claro y oscuro. Los colores salen de las variables CSS que
+   define cada tema (light.scss / dark.scss), así que aquí no hay ni un hex de tema.
+   Tipografía (D16): Fraunces (nombre y titulares) · Source Serif 4 (texto) ·
+   JetBrains Mono (etiquetas, navegación y código).
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/*-- scss:defaults --*/
+$font-family-sans-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+$font-family-monospace: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+$headings-font-family: Fraunces, Georgia, serif;
+$headings-font-weight: 650;
+$font-size-root: 17px;
+$line-height-base: 1.65;
+
+/*-- scss:rules --*/
+$display: Fraunces, Georgia, serif;
+$mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+$ease: cubic-bezier(.2, .7, .2, 1);
+$spring: cubic-bezier(.3, 1.6, .5, 1);
+
+:root { --f-display: #{$display}; --f-mono: #{$mono}; }   /* para las hojas de assets/css/ */
+body { -webkit-font-smoothing: antialiased; }
+::selection { background: var(--mark); }
+h1, h2, h3, h4, .title { font-variation-settings: "SOFT" 100; letter-spacing: -.005em; }
+a { text-underline-offset: .18em; text-decoration-thickness: from-font; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+/* ── Cabecera ─────────────────────────────────────────────────────────────── */
+#quarto-header .navbar {
+  background: color-mix(in srgb, var(--bg) 86%, transparent) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.navbar-brand { display: flex; align-items: center; gap: 10px; }
+.navbar-brand-logo { padding: 0; margin-right: 0; }
+.navbar .navbar-logo, .navbar svg.navbar-logo {
+  width: 40px; height: 40px; max-height: none;
+  transition: transform .5s $spring;
+  view-transition-name: seal;
+}
+.navbar-brand:hover .navbar-logo { transform: rotate(-12deg) scale(1.08); }
+.navbar .seal-crown { transition: filter .4s; }
+.navbar-brand:hover .seal-crown { filter: drop-shadow(0 0 14px var(--seal-crown)); }
+.navbar-title {
+  font-family: $display; font-weight: 650; font-size: 1.1rem; letter-spacing: -.005em;
+  font-variation-settings: "SOFT" 100; color: var(--ink);
+}
+.navbar .nav-link {
+  font-family: $mono; font-size: .84rem; font-weight: 500; letter-spacing: .01em;
+  color: var(--ink) !important; border-radius: 8px; padding: 6px 10px !important;
+  transition: background-color .2s, color .2s;
+}
+.navbar .nav-link:hover { background: var(--surface); color: var(--accent) !important; }
+.navbar .nav-link.active {
+  color: var(--accent) !important;
+  box-shadow: inset 0 -2px 0 var(--accent); border-radius: 8px 8px 0 0;
+}
+.quarto-navbar-tools { display: flex; align-items: center; gap: 6px; }
+@media (max-width: 991.98px) {      /* menú plegado: Quarto solo reserva sitio para buscar y la hamburguesa */
+  .navbar-brand-container { max-width: calc(100% - 205px) !important; }
+  .navbar .nav-link.active { box-shadow: inset 2px 0 0 var(--accent); border-radius: 0 8px 8px 0; }
+}
+@media (max-width: 479.98px) {      /* móvil: solo el sello, centrado */
+  .navbar-brand:not(.navbar-brand-logo) { display: none; }
+  .navbar-brand-container { max-width: none !important; }
+}
+
+/* Botón EN/ES (lo añade scripts/post-render.ts) */
+.lang-switch {
+  display: inline-grid; place-items: center; min-width: 38px; height: 30px; padding: 0 9px;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--surface);
+  font: 600 .72rem/1 $mono; letter-spacing: .06em; color: var(--ink) !important; text-decoration: none;
+  transition: border-color .2s, color .2s;
+}
+.lang-switch:hover, .lang-switch:focus-visible { border-color: var(--accent); color: var(--accent) !important; }
+
+/* Tema: la corona sustituye al interruptor de Quarto (hueca de día, rellena de noche) */
+$crown: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 17 L5 7 L9.5 11 L12 4.5 L14.5 11 L19 7 L21 17 Z'/%3E%3Cpath d='M4 20h16'/%3E%3C/svg%3E";
+$crown-full: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 17 L5 7 L9.5 11 L12 4.5 L14.5 11 L19 7 L21 17 Z'/%3E%3Cpath d='M4 20h16' fill='none'/%3E%3C/svg%3E";
+.quarto-color-scheme-toggle {
+  display: inline-grid !important; place-items: center; width: 36px; height: 36px; padding: 0 !important;
+  border: 1px solid var(--line); border-radius: 50%; background: var(--surface);
+  color: var(--accent) !important; transition: border-color .2s, transform .3s $spring;
+}
+.quarto-color-scheme-toggle:hover { border-color: var(--accent); transform: rotate(-10deg); }
+.quarto-color-scheme-toggle .bi { display: none !important; }
+.quarto-color-scheme-toggle::before {
+  content: ""; width: 20px; height: 20px; background: currentColor;
+  -webkit-mask: url($crown) center / contain no-repeat; mask: url($crown) center / contain no-repeat;
+}
+body.quarto-dark .quarto-color-scheme-toggle::before {
+  -webkit-mask-image: url($crown-full); mask-image: url($crown-full);
+}
+#quarto-search .aa-DetachedSearchButton { border-radius: 50%; }
+
+/* ── Títulos de página ────────────────────────────────────────────────────── */
+#title-block-header .title {
+  font-family: $display; font-weight: 700; font-size: clamp(2rem, 4.4vw, 2.9rem);
+  letter-spacing: -.01em; line-height: 1.1;
+}
+#title-block-header .description { color: var(--ink-soft); font-style: italic; }
+
+/* ── Nombre en la portada (lo demás, en assets/css/home.css) ──────────────── */
+.hero-name {
+  font-family: $display; font-weight: 700; font-size: clamp(2.4rem, 6vw, 4.2rem); line-height: 1.02;
+  letter-spacing: -.01em; margin: 0 0 .6rem;
+  em { font-style: italic; white-space: nowrap; color: var(--accent); }
+}
+
+/* ── Avisos de obra ───────────────────────────────────────────────────────── */
+.wip {
+  max-width: 980px; margin: 24px auto; padding: 16px 18px; border: 1px dashed var(--line);
+  border-left: 3px solid var(--accent); border-radius: 12px; background: var(--surface); color: var(--ink-soft);
+  p:last-child { margin-bottom: 0; }
+  strong { color: var(--ink); }
+}
+.lost, .lost-home { max-width: 720px; margin-inline: auto; text-align: center; }      /* página 404 */
+.lost {
+  margin-top: clamp(8px, 5vh, 56px);
+  p { color: var(--ink-soft); font-style: italic; margin: 0 0 1.4rem; }
+  .said { font: 650 clamp(1.5rem, 3.4vw, 2.1rem)/1.2 $display; font-variation-settings: "SOFT" 100; color: var(--ink); margin: 1.6rem 0 .6rem; text-wrap: balance; }
+  .tail { display: block; width: 100%; height: auto; overflow: visible; }
+  .area { fill: color-mix(in srgb, var(--accent) 13%, transparent); }
+  .curve { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
+  .axis { fill: none; stroke: var(--ink-soft); stroke-width: 1; }
+  .num { font: 700 104px/1 $display; font-variation-settings: "SOFT" 100; text-anchor: middle; fill: var(--ink); }
+  .tick { font: 500 13px/1 $mono; text-anchor: middle; fill: var(--ink-soft); }
+  @media (max-width: 640px) { .tick { font-size: 21px; } .num { font-size: 128px; } }
+}
+.lost-home p { margin: 0 0 3vh; font: 600 .84rem $mono; }
+.lost[data-lang="en"] .es, .lost[data-lang="es"] .en, body:has(.lost[data-lang="en"]) .lost-home .es, body:has(.lost[data-lang="es"]) .lost-home .en { display: none; }
+
+/* ── Pie ──────────────────────────────────────────────────────────────────── */
+.nav-footer { border-top: 1px solid var(--line); font-size: .86rem; color: var(--ink-soft); }
+.nav-footer a { color: var(--ink-soft); }
+.nav-footer a:hover { color: var(--accent); }
+.social { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.social a { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; transition: color .2s, transform .3s $spring; }
+.social a:hover { transform: translateY(-2px); }
+@media (max-width: 991.98px) {        /* en tableta y móvil, el pie en una sola columna */
+  .nav-footer { flex-direction: column; align-items: center; gap: 6px; padding: 14px 0 18px; }
+  .nav-footer > div { flex: 0 0 auto !important; text-align: center !important; margin: 0 !important; }
+  .social { gap: 6px; }
+}
+
+/* ── Aviso de la web de pruebas (perfil staging) ──────────────────────────── */
+#quarto-announcement.alert {
+  background: var(--surface); color: var(--ink-soft); border: 0; border-bottom: 1px solid var(--line);
+  border-radius: 0; font-size: .86rem; padding-block: 8px;
+  strong { color: var(--ink); }
+  .quarto-announcement-icon { color: var(--yellow); }
+  .quarto-announcement-action { color: var(--ink-soft); }
+  .quarto-announcement-action:hover { color: var(--accent); }
+}
+
+/* ── Movimiento ───────────────────────────────────────────────────────────── */
+@view-transition { navigation: auto; }   /* transición suave entre páginas */
+html.theme-sweep::view-transition-old(root), html.theme-sweep::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

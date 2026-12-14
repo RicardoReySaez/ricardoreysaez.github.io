@@ -1,0 +1,6 @@
+Letras para las tarjetas que salen al compartir la web (_templates/card.typ). No se publican: solo se usan al construirla.
+Typst no lee los .woff2 de assets/fonts/, así que aquí están las mismas familias en .ttf y .otf. Licencia SIL Open Font License 1.1
+(texto completo en assets/fonts/OFL-fraunces.txt y assets/fonts/OFL-sourceserif4.txt).
+
+Fraunces 1.000     https://github.com/undercasetype/Fraunces/releases/tag/1.000     14/12/2026
+Source Serif 4     https://github.com/adobe-fonts/source-serif (rama release)       14/12/2026

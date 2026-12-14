@@ -1,0 +1,8 @@
+# EL ROBOT DE LOS LUNES · lo que necesita saber de ti (scripts/sync-works.ts)
+
+# tu usuario de PsyArXiv/OSF: osf.io/uyskp (el ORCID lo lee de profile.yml)
+osf: uyskp
+
+# Trabajos tuyos que no van en Publications. Pon aquí el DOI y el robot no volverá a avisarte.
+ignore:
+  - 10.1167/jov.23.9.5710        # «Hard to ignore?…»: resumen de un congreso; ya está en talks.yml

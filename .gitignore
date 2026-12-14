@@ -1,13 +1,14 @@
-.Rproj.user
-.Rhistory
-.RData
-.Ruserdata
-
 /.quarto/
+/_site/
+/data/_build/
+
+# notas de trabajo: solo en este ordenador
+/PLAN.md
+/PLAN.html
+/propuestas/
 
 **/*.quarto_ipynb
-
-# Quarto/LaTeX intermediates from CV PDF renders.
-CV/index.tex
-CV/_latex-pretty/
-CV/_latex-awesomecv/
+.Rproj.user/
+.Rhistory
+.DS_Store
+Thumbs.db

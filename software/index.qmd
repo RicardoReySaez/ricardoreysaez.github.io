@@ -1,0 +1,14 @@
+---
+title: "Software"
+description: "R packages for psychometrics and Bayesian modelling."
+listing:
+  id: list
+  contents: ../data/_build/software.yml
+  template: ../_templates/software.ejs
+  template-params: { lang: en }
+  sort: false
+include-after-body: ../assets/js/lists.html
+---
+
+::: {#list}
+:::

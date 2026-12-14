@@ -1,0 +1,12 @@
+<script>
+/* Portada: el sello se enciende cada vez que se entra (el movimiento está en assets/css/home.css, en .live).
+   Al cargar, lo hace solo. Aquí se repite en los dos casos en que el navegador no carga la página de nuevo o la carga sin
+   que nadie la vea: al volver con «atrás» y al abrirla en una pestaña que estaba detrás. */
+(() => {
+  'use strict';
+  const page = document.querySelector('.title-page');
+  const light = () => { page.classList.remove('live'); void page.offsetWidth; page.classList.add('live'); };
+  addEventListener('pageshow', (e) => { if (e.persisted) light(); });
+  if (document.hidden) document.addEventListener('visibilitychange', light, { once: true });
+})();
+</script>

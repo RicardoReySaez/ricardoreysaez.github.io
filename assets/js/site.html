@@ -1,0 +1,27 @@
+<script>
+/* Cambio claro ⇄ oscuro con barrido circular desde la corona (PLAN §4.4). Cambia las hojas el mecanismo de Quarto
+   (quartoToggleColorScheme); qué tema toca, y hasta cuándo vale lo que elija el lector, está en theme.html. */
+(() => {
+  'use strict';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isDark = () => document.body.classList.contains('quarto-dark');
+  // al volver a una página que seguía abierta (con «atrás» o desde otra pestaña), que tenga el tema que toca
+  const sync = () => { if (document.hidden || typeof window.quartoToggleColorScheme !== 'function' || isDark() === rrsTheme.dark()) return; rrsTheme.tell(isDark()); window.quartoToggleColorScheme(); };
+  addEventListener('pageshow', sync); document.addEventListener('visibilitychange', sync);
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest('.quarto-color-scheme-toggle');
+    if (!t || typeof window.quartoToggleColorScheme !== 'function') return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    const flip = () => { window.quartoToggleColorScheme(); rrsTheme.choose(isDark()); };
+    if (!document.startViewTransition || reduce) return flip();
+    const r = t.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    document.documentElement.classList.add('theme-sweep');
+    const vt = document.startViewTransition(flip);
+    vt.ready.then(() => document.documentElement.animate(
+      { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
+      { duration: 700, easing: 'cubic-bezier(.2,.7,.2,1)', pseudoElement: '::view-transition-new(root)' }));
+    vt.finished.finally(() => document.documentElement.classList.remove('theme-sweep'));
+  }, true);
+})();
+</script>

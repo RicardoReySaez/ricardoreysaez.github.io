@@ -1,0 +1,8 @@
+# TEMAS · los filtros de la página Publications
+# Nombre corto (el que se pone en publications.yml): nombre en inglés y en castellano. Salen en este orden.
+
+psychometrics: { name: Psychometrics, name_es: Psicometría }
+hierarchical:  { name: Hierarchical modeling, name_es: Modelos jerárquicos }
+bayesian:      { name: Bayesian statistics, name_es: Estadística bayesiana }
+experimental:  { name: Experimental psychology, name_es: Psicología experimental }
+clinical:      { name: Clinical & social, name_es: Clínica y social }

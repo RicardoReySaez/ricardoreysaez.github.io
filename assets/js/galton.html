@@ -1,0 +1,308 @@
+<script>
+/* Un tablero de Galton (el «tablón de Gauss») con físicas.
+   Dos partes: galton() es la física, sin nada de pantalla (se puede probar fuera del navegador);
+   lo de debajo la dibuja y la conecta al ratón, al dedo y al teclado.
+   Medidas en unidades propias, con el origen en el eje de giro y la y hacia abajo. */
+
+/* <física> */
+function galton(rnd = Math.random) {
+  const N = 130, R = 4.4, PEG = 5, BAR = 1.8;                  // bolitas, su radio, el de los clavos y el grosor de la barra
+  const ROWS = 10, PITCH = 25.8, STEP = 16.4;                  // filas de clavos, ancho de cada canal y salto entre filas
+  const X = 142, TOP = -196, BOTTOM = 196, NECK = 18;          // caja por dentro y media boca del depósito
+  const FUNNEL = -182, LIP = -104, MOUTH = -94, FOOT = 72, GATE = -99, SPLIT = 71;
+  const G = 1400, H = 1 / 480, TURN = 6;                       // gravedad, paso de tiempo y giro máximo (rad/s)
+
+  // la silueta es simétrica: basta con la mitad derecha, de arriba abajo, con la normal hacia dentro
+  const side = [[0, TOP], [X, TOP], [X, FUNNEL], [NECK, LIP], [NECK, MOUTH], [X, FOOT], [X, BOTTOM], [0, BOTTOM]];
+  const walls = side.slice(1).map((b, i) => {
+    const a = side[i], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy);
+    return { ax: a[0], ay: a[1], ux: dx / l, uy: dy / l, l, nx: -dy / l, ny: dx / l };
+  });
+  const pegs = [];
+  for (let i = 0; i < ROWS; i++) for (let j = 0; j <= i; j++) pegs.push([(j - i / 2) * PITCH, -78 + i * STEP]);
+  const splits = Array.from({ length: ROWS }, (_, k) => (k - (ROWS - 1) / 2) * PITCH);
+
+  const x = new Float64Array(N), y = new Float64Array(N), vx = new Float64Array(N), vy = new Float64Array(N);
+  const s = { N, R, PEG, BAR, GATE, NECK, SPLIT, BOTTOM, X, PITCH, ROWS, x, y, vx, vy, pegs, splits, side, angle: 0, spin: 0, gate: 0, gateTo: 0, mode: 'free', to: 0, still: 0 };
+  // gate: 0 = barra metida, 1 = fuera · mode: 'free' (suelto), 'hold' (en la mano) o 'go' (girando solo hasta «to»)
+
+  /** Media anchura de la caja a la altura h. */
+  const half = (h) => (h < FUNNEL || h > FOOT ? X : h < LIP ? X - (h - FUNNEL) / (LIP - FUNNEL) * (X - NECK) : h < MOUTH ? NECK : NECK + (h - MOUTH) / (FOOT - MOUTH) * (X - NECK));
+  const ox = new Float64Array(N), oy = new Float64Array(N);     // último sitio bueno de cada una, por si un apretón la saca de la caja
+
+  // choque con algo fijo: n es la normal hacia la bolita y «deep» lo que se ha metido
+  function bump(i, nx, ny, deep, e) {
+    x[i] += nx * deep; y[i] += ny * deep;
+    const vn = vx[i] * nx + vy[i] * ny;
+    if (vn >= 0) return;
+    const j = -(1 + (vn < -30 ? e : 0)) * vn;
+    vx[i] += j * nx; vy[i] += j * ny;
+    if (vn > -30) return;                                       // casi quieta: sin fricción, para que no se quede en equilibrio sobre un clavo
+    const vt = -vx[i] * ny + vy[i] * nx, f = Math.max(-.04 * j, Math.min(.04 * j, vt));
+    vx[i] += f * ny; vy[i] -= f * nx;
+  }
+  // contra un tramo redondeado (listones y barra), por los dos lados
+  function rod(i, x0, y0, x1, y1, rad, e) {
+    const dx = x1 - x0, dy = y1 - y0, k = Math.max(0, Math.min(1, ((x[i] - x0) * dx + (y[i] - y0) * dy) / (dx * dx + dy * dy || 1)));
+    const px = x[i] - x0 - k * dx, py = y[i] - y0 - k * dy, d = Math.hypot(px, py);
+    if (d < R + rad && d > 1e-9) bump(i, px / d, py / d, R + rad - d, e);
+  }
+  const tip = () => -NECK - 1 + s.gate * (2 * NECK + 4);        // punta de la barra
+
+  function fixed(i) {
+    const m = x[i] < 0 ? -1 : 1;                                // espejo: se trabaja siempre en la mitad derecha
+    if (m < 0) { x[i] = -x[i]; vx[i] = -vx[i]; }
+    for (const w of walls) {
+      const px = x[i] - w.ax, py = y[i] - w.ay, t = px * w.ux + py * w.uy;
+      if (t >= 0 && t <= w.l) { const d = px * w.nx + py * w.ny; if (d < R && d > -14) bump(i, w.nx, w.ny, R - d, .25); }
+      else if (t < 0) { const d = Math.hypot(px, py); if (d < R && d > 1e-9) bump(i, px / d, py / d, R - d, .25); }
+    }
+    if (m < 0) { x[i] = -x[i]; vx[i] = -vx[i]; }
+    if (y[i] > -78 - PEG - R && y[i] < SPLIT + R) {
+      const row = Math.round((y[i] + 78) / STEP);
+      for (let q = Math.max(0, row - 1); q <= Math.min(ROWS - 1, row + 1); q++) {
+        const j = Math.max(0, Math.min(q, Math.round(x[i] / PITCH + q / 2)));
+        const px = x[i] - (j - q / 2) * PITCH, py = y[i] + 78 - q * STEP, d = Math.hypot(px, py);
+        if (d < R + PEG && d > 1e-9) bump(i, px / d, py / d, R + PEG - d, .1);
+      }
+    }
+    if (y[i] > SPLIT - R - 1) {
+      const k = Math.max(0, Math.min(ROWS - 1, Math.round(x[i] / PITCH + (ROWS - 1) / 2)));
+      rod(i, splits[k], SPLIT, splits[k], BOTTOM, .7, .2);
+    }
+    if (Math.abs(y[i] - GATE) < R + BAR && s.gate < 1) rod(i, tip(), GATE, X, GATE, BAR, .1);
+  }
+  function pairs() {
+    for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) {
+      const dy = y[j] - y[i]; if (dy > 2 * R || dy < -2 * R) continue;
+      const dx = x[j] - x[i], d2 = dx * dx + dy * dy; if (d2 >= 4 * R * R || d2 < 1e-12) continue;
+      const d = Math.sqrt(d2), nx = dx / d, ny = dy / d, deep = (2 * R - d) / 2;
+      x[i] -= nx * deep; y[i] -= ny * deep; x[j] += nx * deep; y[j] += ny * deep;
+      const vn = (vx[j] - vx[i]) * nx + (vy[j] - vy[i]) * ny;
+      if (vn < 0) { const q = -(1 + (vn < -30 ? .25 : 0)) * vn / 2; vx[i] -= q * nx; vy[i] -= q * ny; vx[j] += q * nx; vy[j] += q * ny; }
+    }
+  }
+
+  /** Cómo quiere girar el tablero: aceleración angular, con velocidad y tirón limitados. */
+  function torque() {
+    const cap = (v, m) => Math.max(-m, Math.min(m, v));
+    if (s.mode === 'hold') return cap((cap((s.to - s.angle) * 14, TURN) - s.spin) * 30, 60);
+    if (s.mode === 'go') {
+      if (Math.abs(s.to - s.angle) < .002 && Math.abs(s.spin) < .01) { s.angle = s.to; s.spin = 0; s.mode = 'free'; return 0; }
+      return cap((cap((s.to - s.angle) * 4.5, 3.4) - s.spin) * 12, 22);
+    }
+    const flat = Math.round(s.angle / Math.PI) * Math.PI, off = s.angle - flat;    // suelto: se frena, y cerca de la vertical se asienta
+    if (Math.abs(off) < .1 && Math.abs(s.spin) < 1.5) {
+      if (Math.abs(off) < .001 && Math.abs(s.spin) < .01) { s.angle = flat; s.spin = 0; return 0; }
+      return -off * 60 - s.spin * 14;
+    }
+    if (Math.abs(s.spin) < .02) { s.spin = 0; return 0; }
+    return -2.6 * s.spin;
+  }
+
+  function tick() {
+    const acc = torque(), w = s.spin + acc * H; s.angle += (s.spin + w) / 2 * H; s.spin = w;
+    const open = s.gateTo - s.gate; s.gate += Math.max(-H * 5, Math.min(H * 7, open));
+    // la gravedad, vista desde el tablero, más las fuerzas de ir montado en algo que gira
+    const gx = Math.sin(s.angle) * G, gy = Math.cos(s.angle) * G, w2 = w * w, drag = 1 - 6 * H;                 // el rozamiento hace que cada clavo decida de nuevo: sin él, las bolitas resbalan hasta las paredes y no sale la campana
+    for (let i = 0; i < N; i++) {
+      const ax = gx + acc * y[i] + 2 * w * vy[i] + w2 * x[i], ay = gy - acc * x[i] - 2 * w * vx[i] + w2 * y[i];
+      vx[i] = (vx[i] + ax * H) * drag; vy[i] = (vy[i] + ay * H) * drag;
+      const v = Math.hypot(vx[i], vy[i]); if (v > 1500) { vx[i] *= 1500 / v; vy[i] *= 1500 / v; }
+      x[i] += vx[i] * H; y[i] += vy[i] * H;
+    }
+    pairs(); for (let i = 0; i < N; i++) fixed(i);
+    pairs();
+    for (let i = 0; i < N; i++) {
+      fixed(i);
+      if (Math.abs(x[i]) < half(y[i]) - 1 && Math.abs(y[i]) < BOTTOM - 1) { ox[i] = x[i]; oy[i] = y[i]; } else { x[i] = ox[i]; y[i] = oy[i]; vx[i] = vy[i] = 0; }
+    }
+  }
+
+  const lx = new Float64Array(N), ly = new Float64Array(N); let lap = 0;
+  /** Avanza «dt» segundos. Cuando todo lleva un rato quieto, «still» lo dice y se puede dejar de calcular. */
+  s.step = (dt) => {
+    if (s.gate !== s.gateTo || s.spin || s.mode !== 'free') s.still = 0;
+    for (let n = Math.max(1, Math.round(dt / H)); n > 0; n--) {
+      tick();
+      if (++lap < 120) continue;                                // cada cuarto de segundo: ¿se ha movido algo?
+      lap = 0; let far = 0;
+      for (let i = 0; i < N; i++) { far = Math.max(far, Math.hypot(x[i] - lx[i], y[i] - ly[i])); lx[i] = x[i]; ly[i] = y[i]; }
+      s.still = far < .35 && !s.spin && s.gate === s.gateTo && s.mode === 'free' ? s.still + 1 : 0;
+    }
+    const over = Math.cos(s.angle) < -.5;
+    if (over && s.gateTo === 1 && s.still > 1 && !s.loaded()) {  // un tapón en la boca: un golpecito, como se haría con uno de verdad
+      for (let i = 0; i < N; i++) { vx[i] += (rnd() - .5) * 320; vy[i] += (rnd() - .2) * 260; }
+      s.still = 0;
+    }
+    // boca abajo y con todas dentro, la barra se cierra sola
+    if (s.gateTo === 1 && s.gate === 1 && !s.pulling && over && s.loaded()) s.gateTo = 0;
+  };
+  s.loaded = () => { for (let i = 0; i < N; i++) if (y[i] > GATE - R - BAR + .6) return false; return true; };
+  s.counts = () => { const c = new Array(ROWS + 1).fill(0); for (let i = 0; i < N; i++) if (y[i] > SPLIT) c[Math.max(0, Math.min(ROWS, Math.round(x[i] / PITCH + ROWS / 2)))]++; return c; };
+  s.load = () => {                                              // llena el depósito y deja que se asienten
+    for (let i = 0, h = -112; i < N; h -= 8.8) {                // por filas, de abajo arriba, cada una tan ancha como el embudo
+      const n = Math.min(N - i, Math.floor(2 * (half(h) - R - 2) / 9.2));
+      for (let j = 0; j < n; j++, i++) { x[i] = ox[i] = (j - (n - 1) / 2) * 9.2 + rnd() * .6 - .3; y[i] = oy[i] = h + rnd(); vx[i] = vy[i] = 0; }
+    }
+    s.angle = s.spin = s.gate = s.gateTo = 0; s.mode = 'free';
+    s.step(3);
+  };
+  s.tip = tip;
+  return s;
+}
+/* </física> */
+
+(() => {
+  'use strict';
+  const fig = document.querySelector('[data-plate="galton"]');
+  if (!fig) return;
+  const es = document.documentElement.lang.startsWith('es'), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const b = galton(); b.load();
+
+  const canvas = document.createElement('canvas'), ctx = canvas.getContext('2d');
+  canvas.tabIndex = 0; canvas.setAttribute('role', 'img');
+  canvas.setAttribute('aria-label', es
+    ? 'Un tablero de Galton con ciento treinta bolitas en el depósito de arriba. Se tira de la barra con la barra espaciadora y se inclina con las flechas.'
+    : 'A Galton board with a hundred and thirty balls in the hopper at the top. Press the space bar to pull the bar, and the arrow keys to tilt the board.');
+  fig.querySelector('.plate-stage').append(canvas);
+
+  /* ── dibujo: en relieve, sin líneas. Placa recortada sobre un fondo hundido, clavos de plata, bolitas con volumen
+        y barra de latón: lo dorado es lo que se toca.
+        La luz viene siempre de arriba a la izquierda de la habitación: al girar el tablero, los brillos y las sombras no giran.
+        Los colores están en assets/css/plates.css, uno por tema. ── */
+  const VIEW = 268, OUT = 155, TALL = 209, ROD = 191, TAU = 2 * Math.PI;     // media ventana, medio marco y largo de la barra
+  let C = {}, hint = 0, ball, pin, knobs;
+  const colors = () => { const c = getComputedStyle(fig); for (const v of ['plate-hi', 'plate-lo', 'edge', 'recess', 'bell', 'shade', 'shade-soft', 'ball-hi', 'ball', 'ball-lo', 'pin-hi', 'pin', 'pin-lo', 'split', 'brass-hi', 'brass', 'brass-lo']) C[v] = c.getPropertyValue(`--${v}`).trim(); };
+  /** Silueta cerrada con las esquinas redondeadas. */
+  const round = (pts, r) => { const p = new Path2D(), n = pts.length, mid = [(pts[0][0] + pts[n - 1][0]) / 2, (pts[0][1] + pts[n - 1][1]) / 2]; p.moveTo(...mid); pts.forEach((q, i) => p.arcTo(...q, ...pts[(i + 1) % n], r)); p.closePath(); return p; };
+  const right = b.side.slice(1, -1);
+  const hole = round([...right, ...[...right].reverse().map(([x, y]) => [-x, y])], 5);                                              // el reloj de arena
+  const frame = round([[OUT, -TALL], [OUT, TALL], [-OUT, TALL], [-OUT, -TALL]], 17);
+  const plate = new Path2D(); plate.addPath(frame); plate.addPath(hole);
+  // la campana que deberían formar: normal con la desviación que da este tablero en las pruebas (1,71 canales; la binomial, 1,58)
+  const bell = new Path2D(`M${-5.4 * b.PITCH} ${b.BOTTOM}`);
+  for (let i = -70; i <= 70; i++) { const u = i / 70 * 5.4, h = b.N * Math.exp(-((u / 1.71) ** 2) / 2) / (1.71 * Math.sqrt(TAU)) * 3.2; bell.lineTo(u * b.PITCH, b.BOTTOM - h); }
+  bell.lineTo(5.4 * b.PITCH, b.BOTTOM); bell.closePath();
+
+  /** Una esfera con su sombra, ya pintada: dibujar cada bolita es copiar la misma estampa. */
+  function sphere(r, k, hi, mid, lo, lift) {
+    const c = document.createElement('canvas'), g = c.getContext('2d'), R = r * k, half = Math.ceil(R + lift * k * 2.4); c.width = c.height = 2 * half;
+    g.translate(half, half); g.shadowColor = C.shade; g.shadowBlur = lift * k; g.shadowOffsetX = lift * k * .45; g.shadowOffsetY = lift * k * .8;
+    const f = g.createRadialGradient(-R * .36, -R * .42, R * .04, -R * .12, -R * .14, R * 1.16); f.addColorStop(0, hi); f.addColorStop(.42, mid); f.addColorStop(1, lo);
+    g.fillStyle = f; g.beginPath(); g.arc(0, 0, R, 0, TAU); g.fill();
+    return c;
+  }
+  const stamps = () => { const k = canvas.width / (2 * VIEW); ball = sphere(b.R, k, C['ball-hi'], C.ball, C['ball-lo'], 2.6); pin = sphere(b.PEG - 1.1, k, C['pin-hi'], C.pin, C['pin-lo'], 3); knobs = sphere(9.5, k, C['brass-hi'], C.brass, C['brass-lo'], 6); };
+
+  const knob = () => b.tip() + ROD + hint;
+  function draw() {
+    if (!ball) return;                                           // el lienzo aún no tiene tamaño (la pestaña está oculta)
+    const W = canvas.width, k = W / (2 * VIEW), cos = Math.cos(b.angle), sin = Math.sin(b.angle);
+    const world = () => ctx.setTransform(k, 0, 0, k, W / 2, W / 2), board = () => ctx.setTransform(k * cos, k * sin, -k * sin, k * cos, W / 2, W / 2);
+    const stamp = (img, x, y) => ctx.drawImage(img, W / 2 + k * (x * cos - y * sin) - img.width / 2, W / 2 + k * (x * sin + y * cos) - img.height / 2);
+    const shade = (color, blur, dy) => { ctx.shadowColor = color; ctx.shadowBlur = blur * k; ctx.shadowOffsetX = dy * k * .5; ctx.shadowOffsetY = dy * k; }, flat = () => { ctx.shadowColor = 'transparent'; };
+    // degradado a lo largo de la luz, dicho en medidas del tablero para que no gire con él
+    const light = (hi, lo, r) => { const lx = .5 * r, ly = .87 * r, g = ctx.createLinearGradient(-lx * cos - ly * sin, lx * sin - ly * cos, lx * cos + ly * sin, -lx * sin + ly * cos); g.addColorStop(0, hi); g.addColorStop(1, lo); return g; };
+    const brass = (y, h) => { const s = cos < 0 ? -1 : 1, g = ctx.createLinearGradient(0, y - s * h, 0, y + s * h); g.addColorStop(0, C['brass-hi']); g.addColorStop(.45, C.brass); g.addColorStop(1, C['brass-lo']); return g; };
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, W);
+
+    // pie y su sombra en el suelo
+    world(); ctx.save(); ctx.translate(6, 262); ctx.scale(1, .045);
+    const floor = ctx.createRadialGradient(0, 0, 0, 0, 0, 120); floor.addColorStop(0, C.shade); floor.addColorStop(1, 'transparent'); ctx.fillStyle = floor; ctx.beginPath(); ctx.arc(0, 0, 120, 0, TAU); ctx.fill(); ctx.restore();
+    const foot = ctx.createLinearGradient(-50, 0, 50, 0); foot.addColorStop(0, C['plate-hi']); foot.addColorStop(1, C['plate-lo']); ctx.fillStyle = foot;
+    ctx.beginPath(); ctx.roundRect(-5.5, 0, 11, 256, 3); ctx.roundRect(-52, 253, 104, 9, 4.5); ctx.fill();
+
+    // la barra asoma por detrás de la placa; el fondo hundido, con la campana dibujada
+    board(); const g = b.GATE, kx = knob();
+    shade(C.shade, 5, 3); ctx.fillStyle = brass(g, 2.6); ctx.beginPath(); ctx.roundRect(OUT - 12, g - 2.6, kx - OUT + 12, 5.2, 2.6); ctx.fill();
+    shade(C['shade-soft'], 26, 12); ctx.fillStyle = C.recess; ctx.fill(frame); flat();
+    ctx.fillStyle = C.bell; ctx.fill(bell);
+    ctx.fillStyle = C.split; ctx.beginPath(); for (const x of b.splits) ctx.roundRect(x - .9, b.SPLIT, 1.8, b.BOTTOM - b.SPLIT, .9); ctx.fill();
+
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    for (let i = 0; i < b.N; i++) stamp(ball, b.x[i], b.y[i]);
+    for (const [x, y] of b.pegs) stamp(pin, x, y);
+
+    board(); const tip = b.tip() + hint;
+    if (tip < b.NECK) { shade(C.shade, 4, 2.4); ctx.fillStyle = brass(g, b.BAR + .4); ctx.beginPath(); ctx.roundRect(Math.max(tip, -b.NECK - 6), g - b.BAR - .4, b.NECK + 8 - Math.max(tip, -b.NECK - 6), 2 * b.BAR + .8, 1.8); ctx.fill(); }
+
+    // la placa de delante, que echa su sombra sobre el fondo
+    shade(C.shade, 11, 5); ctx.fillStyle = light(C['plate-hi'], C['plate-lo'], 230); ctx.fill(plate, 'evenodd'); flat();
+    ctx.strokeStyle = C.edge; ctx.lineWidth = 1; ctx.stroke(hole); ctx.stroke(frame);
+    ctx.setTransform(1, 0, 0, 1, 0, 0); stamp(knobs, kx, g);
+  }
+
+  /* ── bucle: solo calcula mientras algo se mueve y se ve ── */
+  let raf = 0, last = 0, seen = true, nudge = reduce ? Infinity : performance.now() + 5200, nudges = 0;
+  function frameStep(now) {
+    raf = 0;
+    const dt = Math.min(1 / 30, (now - last) / 1000 || 1 / 60); last = now;
+    if (b.still < 3) b.step(dt);
+    // mientras nadie la toque, la barra hace tres veces el gesto de salir
+    const q = (now - nudge) / 900; hint = q > 0 && q < 1 ? 7 * Math.sin(Math.PI * q) ** 2 : 0;
+    if (q >= 1) nudge = ++nudges < 3 ? now + 3200 : Infinity;
+    draw(); wake();
+  }
+  const busy = () => b.still < 3 || b.mode !== 'free' || b.spin || b.gate !== b.gateTo;
+  function wake() {
+    if (raf || !seen || document.hidden) return;
+    if (busy() || (nudge < performance.now() + 60)) { raf = requestAnimationFrame(frameStep); return; }
+    if (nudge < Infinity) { clearTimeout(wake.t); wake.t = setTimeout(go, nudge - performance.now()); }
+  }
+  const go = () => { last = performance.now(); if (!raf && seen && !document.hidden) raf = requestAnimationFrame(frameStep); };
+  const stir = () => { b.still = 0; go(); };
+  const bar = (to = b.gateTo > .5 ? 0 : 1) => { nudge = Infinity; b.gateTo = to; stir(); };
+  const turn = (rad) => { b.to = rad; b.mode = 'go'; stir(); };
+  const over = () => turn((b.mode === 'go' ? Math.round(b.to / Math.PI) : Math.round(b.angle / Math.PI)) * Math.PI + Math.PI);
+
+  /* ── ratón y dedo: la bola de la barra se arrastra; lo demás, gira el tablero ── */
+  const at = (e) => {                                            // el puntero, desde el eje y en medidas del tablero
+    const r = canvas.getBoundingClientRect(), k = 2 * VIEW / r.width, x = (e.clientX - r.left - r.width / 2) * k, y = (e.clientY - r.top - r.height / 2) * k;
+    const c = Math.cos(b.angle), s = Math.sin(b.angle);
+    return { x, y, bx: x * c + y * s, by: -x * s + y * c, a: Math.atan2(y, x), d: Math.hypot(x, y), k };
+  };
+  const onBar = (p) => Math.hypot(p.bx - knob(), p.by - b.GATE) < Math.max(16, 22 * p.k);
+  const onBoard = (p) => Math.abs(p.bx) < OUT + 8 && Math.abs(p.by) < TALL + 8;
+  let grip = null;
+  canvas.addEventListener('pointerdown', (e) => {
+    if (e.button) return;
+    const p = at(e);
+    if (onBar(p)) { grip = { bar: true, x: p.bx, from: b.gateTo, moved: 0 }; b.pulling = true; nudge = Infinity; }
+    else if (onBoard(p)) { grip = { a: p.a }; b.mode = 'hold'; b.to = b.angle; stir(); }
+    else return;
+    canvas.setPointerCapture(e.pointerId); canvas.style.cursor = 'grabbing';
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    const p = at(e);
+    if (!grip) { canvas.style.cursor = onBar(p) ? 'pointer' : onBoard(p) ? 'grab' : 'default'; return; }
+    if (grip.bar) { const d = p.bx - grip.x; grip.moved = Math.max(grip.moved, Math.abs(d)); b.gateTo = Math.max(0, Math.min(1, grip.from + d / 40)); }
+    else { if (p.d > 16) b.to += Math.atan2(Math.sin(p.a - grip.a), Math.cos(p.a - grip.a)); grip.a = p.a; }
+    stir();
+  });
+  const drop = () => {
+    if (!grip) return;
+    if (grip.bar) { b.pulling = false; bar(grip.moved < 3 ? (grip.from > .5 ? 0 : 1) : grip.from > .5 ? (b.gateTo < .7 ? 0 : 1) : (b.gateTo > .3 ? 1 : 0)); }
+    else turn(b.to + b.spin * .3);                              // al soltarlo termina el gesto, con algo de inercia
+    grip = null; canvas.style.cursor = '';
+  };
+  for (const ev of ['pointerup', 'pointercancel']) canvas.addEventListener(ev, drop);
+  canvas.addEventListener('keydown', (e) => {
+    const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (step) turn((b.mode === 'go' ? b.to : b.angle) + step * Math.PI / 18);
+    else if (e.key === ' ' || e.key === 'Enter') bar();
+    else return;
+    e.preventDefault();
+  });
+  fig.querySelector('[data-do="bar"]').addEventListener('click', () => bar());
+  fig.querySelector('[data-do="over"]').addEventListener('click', over);
+
+  const fit = () => { const w = canvas.clientWidth, d = Math.min(2, devicePixelRatio || 1); if (!w) return; canvas.width = canvas.height = Math.round(w * d); stamps(); draw(); };
+  const repaint = () => { colors(); stamps(); draw(); };
+  colors(); new ResizeObserver(fit).observe(canvas);
+  new MutationObserver(() => [0, 120, 600].forEach((ms) => setTimeout(repaint, ms))).observe(document.body, { attributes: true, attributeFilter: ['class'] });   // al cambiar de tema
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) go(); }).observe(canvas);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) go(); });
+  fig.board = b;
+})();
+</script>

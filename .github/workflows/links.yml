@@ -1,0 +1,38 @@
+# EL REVISOR DE ENLACES
+# El día 1 de cada mes comprueba los enlaces de la web a otros sitios. Si alguno ya no funciona, te abre un aviso (pestaña Issues).
+# Solo funciona cuando el repo está en GitHub. También a mano: pestaña Actions → «Revisar enlaces» → Run workflow.
+
+name: Revisar enlaces
+
+on:
+  schedule:
+    - cron: '23 6 1 * *'     # día 1, 6:23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: 1.10.18   # la misma que en publish.yml
+
+      - name: Renderizar
+        run: quarto render
+        env:
+          QUARTO_PROFILE: production
+
+      - name: Comprobar los enlaces
+        run: quarto run scripts/check-links.ts
+
+      - name: Avisar si hace falta
+        run: bash .github/issue.sh enlaces "Enlaces que ya no funcionan" data/_build/enlaces.md

@@ -1,0 +1,23 @@
+---
+title: "El cuaderno de la incertidumbre"
+description: "Un blog personal sobre lo que voy aprendiendo, casi siempre de R, modelado y estadística."
+body-classes: blog-page
+listing:
+  id: posts
+  contents: "*/index.qmd"
+  template: ../../_templates/posts.ejs
+  sort: "date desc"
+  fields: [title, subtitle, date, categories, image]
+  feed: { type: partial }
+toc: false
+citation: false
+appendix-style: none
+google-scholar: false
+author: []
+grid: { body-width: 1040px, margin-width: 60px }
+---
+
+::: {#posts}
+:::
+
+[RSS](index.xml){.feed}

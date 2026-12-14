@@ -1,0 +1,23 @@
+/* Las piezas interactivas. Los colores salen de los temas (light.scss / dark.scss). El globo de About va en worlds.css. */
+.plate { margin: 0; min-width: 0; }
+.plate-caption { margin-top: 12px; font-size: .9rem; line-height: 1.5; color: var(--ink-soft); }
+.plate-caption p { margin: 0 0 .45em; }
+
+/* ── El tablero de Galton. Lo dibuja assets/js/galton.html ───────── */
+.galton { display: grid; justify-items: center; }
+.galton {            /* papel y arena, bolas del acento, clavos de plata y el latón de la corona */
+  --plate-hi: #FFFDF7; --plate-lo: #EBDFC9; --edge: rgba(255, 255, 255, .85); --recess: #DACDB3; --bell: rgba(20, 33, 61, .085);
+  --shade: rgba(74, 56, 22, .42); --shade-soft: rgba(74, 56, 22, .26);
+  --ball-hi: #8FB6F2; --ball: #1E5BB8; --ball-lo: #123C80; --pin-hi: #FFFFFF; --pin: #9AA3B2; --pin-lo: #5A6474; --split: #F3EAD8; --brass-hi: #FFEBB0; --brass: #DDA628; --brass-lo: #946A0C;
+}
+.quarto-dark .galton {
+  --plate-hi: #2B3344; --plate-lo: #161B26; --edge: rgba(232, 235, 240, .13); --recess: #07090D; --bell: rgba(232, 235, 240, .075);
+  --shade: rgba(0, 0, 0, .75); --shade-soft: rgba(0, 0, 0, .6);
+  --ball-hi: #FFB3B7; --ball: #EF4B55; --ball-lo: #9C1C29; --pin-hi: #FFFFFF; --pin: #AEB7C6; --pin-lo: #525C6E; --split: #3A4458; --brass-hi: #FFF0C4; --brass: #F2C14E; --brass-lo: #A87A18;
+}
+.galton .plate-stage { width: min(clamp(320px, calc(100svh - 442px), 540px), 100%); }       /* en ordenador manda home.css */
+.galton canvas { display: block; width: 100%; aspect-ratio: 1; touch-action: pan-y; border-radius: 18px; -webkit-user-select: none; user-select: none; }
+.galton canvas:focus:not(:focus-visible) { outline: 0; }
+.galton .plate-caption { max-width: 33em; margin: 10px auto 0; text-align: center; font-style: italic; font-size: .95rem; text-wrap: balance; }
+.galton .plate-caption a, .galton .plate-caption button { font: inherit; color: var(--ink); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: from-font; text-underline-offset: .2em; transition: color .2s; }
+.galton .plate-caption a:hover, .galton .plate-caption button:hover { color: var(--accent); }

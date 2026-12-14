@@ -1,0 +1,23 @@
+# PERFIL · datos de la cabecera del CV (web y PDF)
+
+name: Ricardo Rey-Sáez
+cite_as: Rey-Sáez, R.            # así te busca la web en las listas de autores para destacarte
+role: Ph.D. Candidate
+role_es: Doctorando en Psicología
+affiliation: Universidad Autónoma de Madrid
+lab: Cognition, Attention and Learning Lab
+lab_url: https://calluam.wordpress.com/quienes-somos/
+tagline: Psychometrics · Bayesian Statistics · Open Science
+tagline_es: Psicometría · Estadística bayesiana · Ciencia abierta
+about: "My research sits somewhere between Bayesian modelling, psychometrics, and experimental psychology. More specifically, I am interested in developing measurement models that can capture individual differences in how people perform on experimental tasks."
+email: ricardoreysaez95@gmail.com
+website: https://ricardoreysaez.github.io
+
+links:
+  orcid: https://orcid.org/0000-0001-6739-2035
+  scholar: https://scholar.google.com/citations?user=SxTNYh4AAAAJ
+  github: https://github.com/RicardoReySaez
+  researchgate: https://www.researchgate.net/profile/Ricardo-Rey-Saez
+  bluesky: https://bsky.app/profile/ricardoreysaez.bsky.social
+  x: https://x.com/RicardoRey_95
+  youtube: https://www.youtube.com/@psicometries

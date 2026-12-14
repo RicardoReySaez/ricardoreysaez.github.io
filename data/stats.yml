@@ -1,0 +1,20 @@
+# CIFRAS · las escribe scripts/update-stats.ts: no hace falta editarlas
+# views y downloads: PsyArXiv, todas las versiones · crossref: citas que cuenta Crossref (sin decir de quién)
+# cran: descargas de cada paquete, desde que salió
+
+updated: 2026-12-14
+works:
+  unified-framework: { views: 468, downloads: 748, crossref: 2 }
+  pavlovian-biases: { views: 487, downloads: 738, crossref: 0 }
+  multilevel-sdt: { views: 122, downloads: 125, crossref: 0 }
+  multisite-power: { views: 71, downloads: 250, crossref: 0 }
+  rotation-algorithm: { views: 94, downloads: 596, crossref: 1 }
+  unconscious-wm-multisite: { views: 341, downloads: 503, crossref: 3 }
+  school-well-being: { views: 162, downloads: 594, crossref: 0 }
+  positive-affect-esm: { crossref: 4 }
+  partner-violence-invariance: { crossref: 5 }
+  perinatal-depression: { crossref: 2 }
+  seven-wonderings: { views: 613, downloads: 1486, crossref: 0 }
+  replica-validacion-cruzada: { crossref: 2 }
+  analisis-datos-r: {  }
+cran: { uSDT: 1009 }

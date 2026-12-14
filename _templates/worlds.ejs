@@ -1,0 +1,69 @@
+```{=html}
+<%
+// El globo y el cuaderno de bitácora de About. Los datos llegan preparados por scripts/lib/worlds.ts.
+// Aquí se escribe el cuaderno entero (se lee también sin JavaScript); el globo lo dibuja assets/js/worlds.html.
+const es = templateParams.lang === 'es', logos = `${es ? '../../' : '../'}assets/logos/`;
+const t = (en, sp) => (es ? sp : en);
+const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const tx = (o, k) => esc((es && o[`${k}_es`]) || o[k]);
+const { events, cities, stats } = items[0], city = Object.fromEntries(cities.map((c) => [c.id, c]));
+const num = (n) => n.toLocaleString(es ? 'es-ES' : 'en-US');
+
+const KIND = {
+  talk: t('Conference', 'Congreso'), visit: t('Research visit', 'Estancia'), teaching: t('Teaching', 'Docencia'), training: t('Training', 'Formación'),
+};
+const TYPE = { oral: t('Oral', 'Oral'), poster: t('Poster', 'Póster'), organizer: t('Symposium organizer', 'Organizador de simposio'), visit: KIND.visit, teaching: KIND.teaching, training: KIND.training };
+const doctor = (s) => esc(es ? s.replace(/^Dr\.? /, '') : s);      // «Dr. Dora Matzke» → «Dora Matzke»
+const and = (x) => (es ? ` ${/^h?[iíy](?![aeoáéó])/i.test(x.replace(/<[^>]+>/g, '')) ? 'e' : 'y'} ${x}` : `, &amp; ${x}`);      // «A, B, & C» · «A, B y C»
+const people = (w) => {
+  const a = w.authors.map((x) => `<span class="who${x.me ? ' me' : ''}">${esc(x.name)}</span>`);
+  if (a.length < 2) return a.join('');
+  return w.hidden ? `${a.slice(0, -1).join(', ')}, …${es ? and(a.at(-1)) : ` &amp; ${a.at(-1)}`}` : a.slice(0, -1).join(', ') + and(a.at(-1));
+};
+const more = (w) => [
+  w.authors && people(w), w.lab && esc(w.lab), w.supervisor && `${t('with', 'con')} ${doctor(w.supervisor)}`, w.program && tx(w, 'program'),
+  w.hours && t(`${w.hours} hours`, `${num(w.hours)} horas`), w.courses && t(`${w.courses} courses`, `${w.courses} cursos`),
+].filter(Boolean).join(' · ');
+const work = (w) => `<li><p class="wt">${tx(w, 'title')}</p>${more(w) ? `<p class="wa">${more(w)}</p>` : ''}` +
+  `<p class="wk">${TYPE[w.type]}${w.symposium ? ` · ${t('Symposium', 'Simposio')}: <i>${esc(w.symposium)}</i>` : ''}${w.award ? ` · <b>${t('Best oral presentation award', 'Premio a la mejor comunicación oral')}</b>` : ''}</p></li>`;
+
+const entry = (e, i) => {
+  const c = city[e.place], where = `${tx(c, 'name')}, ${tx(c, 'country')}`, name = e.works.some((w) => w.award) ? `${tx(e, 'name')} · ${t('award', 'premio')}` : tx(e, 'name');
+  const full = e.url ? `<a href="${esc(e.url)}">${tx(e, 'full')}</a>` : tx(e, 'full');
+  return `<li class="entry" data-place="${c.id}" data-kind="${e.kind}">` +
+    `<button type="button" class="entry-row" aria-expanded="false" aria-controls="entry-${i}"><i class="mark${e.online ? ' online' : ''}" title="${KIND[e.kind]}${e.online ? ' (online)' : ''}"></i>` +
+    `<span class="entry-name">${name}</span><span class="entry-where">${tx(c, 'name')} · ${tx(c, 'country')}${e.online ? ' · online' : ''}</span></button>` +
+    `<div class="entry-more" id="entry-${i}" hidden><div class="entry-head">${e.logo ? `<span class="entry-logo"><img src="${logos}${esc(e.logo)}" alt="" loading="lazy"></span>` : ''}` +
+    `<div><p class="entry-full">${full}</p><p class="entry-when">${tx(e, 'date')} · ${e.online ? 'online' : where}</p></div></div>` +
+    `<ul class="entry-works">${e.works.map(work).join('')}</ul>` +
+    (c.events > 1 ? `<button type="button" class="only" data-only="${c.id}">${t(`Only ${tx(c, 'name')} (${c.events})`, `Solo ${tx(c, 'name')} (${c.events})`)}</button>` : '') + '</div></li>';
+};
+const years = [...new Set(events.map((e) => e.year))];
+
+// lo que necesita el globo: cada ciudad, dónde está y de qué color va su estrella
+const data = { cities: cities.map((c) => ({ id: c.id, name: (es && c.name_es) || c.name, lon: c.lon, lat: c.lat, home: c.home, kind: c.kind, online: c.online, events: c.events, works: c.works })) };
+%>
+<p class="worlds-stats"><%= t(`From Madrid to ${stats.cities} cities in ${stats.countries} countries, through conferences, research visits and courses shared with colleagues.`, `De Madrid a ${stats.cities} ciudades de ${stats.countries} países, entre congresos, estancias y cursos compartidos con colegas.`) %></p>
+<div class="worlds" data-vendor="<%= es ? '../../' : '../' %>assets/vendor/">
+<figure class="worlds-globe">
+<div class="worlds-stage">
+<canvas tabindex="0" role="img" aria-label="<%= t('A globe with the places in the logbook. Drag it or use the arrow keys to turn it, and + and − to zoom. Everything on it is also in the logbook.', 'Un globo con los lugares del cuaderno de bitácora. Arrástralo o usa las flechas para girarlo, y + y − para acercarte. Todo lo que señala está también en el cuaderno.') %>"></canvas>
+<p class="worlds-note" data-note="wheel"><%= t('Ctrl + wheel to zoom', 'Ctrl + rueda para acercarte') %></p>
+<p class="worlds-note" data-note="error"><%= t('The map could not be loaded. The logbook still works.', 'No se ha podido cargar el mapa. El cuaderno sigue funcionando.') %></p>
+<div class="worlds-zoom"><button type="button" data-zoom="in" aria-label="<%= t('Zoom in', 'Acercar') %>" title="<%= t('Zoom in (+)', 'Acercar (+)') %>">+</button><button type="button" data-zoom="out" aria-label="<%= t('Zoom out', 'Alejar') %>" title="<%= t('Zoom out (−)', 'Alejar (−)') %>">−</button><button type="button" data-zoom="all" aria-label="<%= t('Whole globe', 'Globo entero') %>" title="<%= t('Whole globe (0)', 'Globo entero (0)') %>"><i class="bi bi-globe2" aria-hidden="true"></i></button></div>
+</div>
+<figcaption class="plate-caption"><%= t('Drag the globe to turn it, and press a star to see only what happened there.', 'Arrastra el globo para girarlo y pulsa una estrella para ver solo lo que pasó allí.') %></figcaption>
+<ul class="worlds-key"><% for (const k of ['talk', 'visit', 'teaching', 'training']) { %><li data-kind="<%= k %>"><i class="mark"></i><%= KIND[k] %></li><% } %><li><i class="mark online"></i>Online</li><li><i class="bi-crown"></i>Madrid</li></ul>
+</figure>
+<div class="worlds-log">
+<div class="worlds-log-in">
+<h3 class="no-anchor"><%= t('Logbook', 'Cuaderno de bitácora') %></h3>
+<div class="worlds-filter" role="status" hidden><span><%= t('Only', 'Solo') %> <b data-filter-name></b></span><button type="button" data-clear><%= t('See all', 'Ver todo') %></button></div>
+<div class="worlds-list" tabindex="-1">
+<% for (const y of years) { %><section><h4 class="no-anchor"><%= y %></h4><ul><%= events.map((e, i) => (e.year === y ? entry(e, i) : '')).join('') %></ul></section>
+<% } %></div>
+</div>
+</div>
+</div>
+<script type="application/json" id="worlds-data"><%= JSON.stringify(data).replace(/</g, '\\u003c') %></script>
+```

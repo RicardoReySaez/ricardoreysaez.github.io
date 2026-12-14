@@ -1,0 +1,28 @@
+---
+title: "El título"
+subtitle: "Una frase debajo del título."
+description: "Un párrafo de entrada. Es también lo que sale en Google y al compartir el enlace."
+date: 2026-12-31
+image: cover.svg
+categories:
+  - Statistics
+---
+
+```{r}
+#| include: false
+source("../../scripts/plots.R")
+```
+
+Copia este fichero en `blog/nombre-del-post/index.qmd` y escribe aquí.
+
+Una fórmula con colores: ${\color{seagreen}Y_i} \sim {\color{#7E57C2}\mathrm{Normal}}({\color{#9a2515}\mu} = {\color{#0197FD}\beta_0} + {\color{#0197FD}\beta_1}\cdot{\color{darkorange}X_i})$. Y en el texto: la [**variable dependiente**]{style="color:seagreen;"}. Para resaltar con rotulador: [**una idea**]{.underline}.
+
+```{r}
+#| echo: false
+#| fig-cap: "El pie de la figura."
+#| fig-alt: "Qué se ve en la figura, para quien no puede verla."
+ggplot(mtcars, aes(wt, mpg, colour = factor(cyl))) +
+  geom_point(size = 2.4) +
+  labs(x = "Weight", y = "Miles per gallon") +
+  scale_rrs() + theme_rrs()
+```

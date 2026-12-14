@@ -1,0 +1,138 @@
+```{=html}
+<%
+// Página Publications. Los datos llegan preparados por scripts/build-data.ts.
+// Textos de la interfaz: t('inglés', 'castellano').
+const es = templateParams.lang === 'es';
+const t = (en, sp) => (es ? sp : en);
+const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const topics = items[0].topics;
+const papers = items.filter((p) => p.n), books = items.filter((p) => !p.n);
+const count = (type) => papers.filter((p) => p.type === type).length;
+const langOf = (p) => (p.lang && p.lang !== (es ? 'es' : 'en') ? ` lang="${p.lang}"` : !p.lang && es ? ' lang="en"' : '');
+
+// «18 de noviembre de 2026» en los preprints; el año en lo demás
+const dateOf = (p) => {
+  const [y, m, d] = p.when.split('-').map(Number);
+  return d ? new Date(Date.UTC(y, m - 1, d)).toLocaleDateString(es ? 'es-ES' : 'en-US', { dateStyle: 'long', timeZone: 'UTC' }) : p.when;
+};
+const venueOf = (p) => {
+  const num = p.volume ? `${p.volume}${p.issue ? `(${p.issue})` : ''}` : '';
+  const bits = [num, es ? p.pages?.replace(/^Article (?=\w*\d)/, 'artículo ') : p.pages].filter(Boolean).join(', ');
+  return [`<i>${esc(p.venue)}</i>${bits ? `, ${esc(bits)}` : ''}`, p.type === 'preprint' && p.version, dateOf(p),
+    p.status && t(p.status, 'Publicación anticipada en línea')].filter(Boolean).join(' · ');
+};
+
+// Autores: con más de 12, los tres primeros y el último; el resto, al pulsar
+const glue = (s) => esc(s).replace(/(,|\.) (?=\p{Lu}\.)/gu, '$1&nbsp;');   // «González, F.» no se parte entre líneas
+const name = (a) => (a.me ? `<b class="me">${glue(a.name)}</b>` : glue(a.name));
+const and = (x) => (es ? ` ${/^h?[iíy](?![aeoáéó])/i.test(x.replace(/<[^>]+>/g, '')) ? 'e' : 'y'} ${x}` : `, &amp; ${x}`);      // «A, B, & C» · «A, B y C»
+const join = (list) => (list.length < 2 ? list.join('') : list.slice(0, -1).join(', ') + and(list.at(-1)));
+const authorsOf = (p) => {
+  const all = p.authors.map(name);
+  if (all.length <= 12) return join(all);
+  const rest = all.length - 4, id = `au-${p.id}`;
+  return `<span data-short>${all.slice(0, 3).join(', ')}, <button type="button" class="more" data-authors="${id}" aria-expanded="false">` +
+    `${t(`+${rest} more authors`, `${rest} autores más`)}</button>${and(all.at(-1))}</span><span id="${id}" hidden>${join(all)}</span>`;
+};
+// Iconos: enlaces que salen de la página. El nombre largo aparece al pasar el ratón; en pantallas táctiles se ve el corto.
+const icon = (href, glyph, tip, label) => (href ? `<a class="ic" href="${esc(href)}" aria-label="${esc(tip)}" data-tip="${esc(tip)}">` +
+  `${glyph === 'psi' ? '<i class="psi" aria-hidden="true">Ψ</i>' : `<i class="bi bi-${glyph}" aria-hidden="true"></i>`}<span aria-hidden="true">${label}</span></a>` : '');
+const isOpen = (href) => /osf\.io|github\.com|zenodo/.test(href ?? '');
+const linksOf = (p) => [
+  icon(p.type === 'preprint' ? null : p.url, 'file-earmark-text', t('Published article', 'Artículo publicado'), t('Article', 'Artículo')),
+  icon(p.preprint, 'psi', `${p.type === 'preprint' ? t('Preprint on PsyArXiv', 'Preprint en PsyArXiv') : t('Open version on PsyArXiv', 'Versión en abierto en PsyArXiv')}${p.version ? ` (${p.version})` : ''}`, 'PsyArXiv'),
+  icon(p.links?.pdf === p.url ? null : p.links?.pdf, 'file-earmark-arrow-down', t('Full text', 'Texto completo'), t('Full text', 'Texto')),
+  icon(p.links?.data, 'database', isOpen(p.links?.data) ? t('Open data', 'Datos en abierto') : t('Data source', 'Fuente de los datos'), t('Data', 'Datos')),
+  icon(p.links?.code, 'code-slash', t('Open code', 'Código en abierto'), t('Code', 'Código')),
+  icon(p.links?.materials, 'box-seam', t('Open materials', 'Materiales en abierto'), t('Materials', 'Materiales')),
+  icon(p.links?.prereg, 'clipboard-check', t('Preregistration', 'Prerregistro'), t('Preregistration', 'Prerregistro')),
+].join('');
+
+// Estadísticas (data/stats.yml), en una sola línea; los ceros no se muestran
+const num = (n) => n.toLocaleString(es ? 'es-ES' : 'en-US');
+const stat = (n, glyph, one, many) => (n ? `<span><i class="bi bi-${glyph}" aria-hidden="true"></i><b>${num(n)}</b> ${n === 1 ? one : many}</span>` : '');
+const statsOf = (p) => {
+  const s = p.stats ?? {};
+  const line = stat(s.views, 'eye', t('view', 'visita'), t('views', 'visitas')) + stat(s.downloads, 'download', t('download', 'descarga'), t('downloads', 'descargas')) +
+    (s.citations ? `<button type="button" aria-expanded="false" aria-controls="citing-${p.id}" data-drawer="citing-${p.id}" title="${t('See who cites it', 'Ver quién lo cita')}">` +
+      `<i class="bi bi-quote" aria-hidden="true"></i><b>${num(s.citations)}</b> <span>${s.citations === 1 ? t('citation', 'cita') : t('citations', 'citas')}</span></button>` : '');
+  return line ? `<p class="stats">${line}</p>` : '';
+};
+// Quién cita (data/citations.yml)
+const citingOf = (p) => {
+  if (!p.stats?.citations) return '';
+  const missing = p.stats.citations - p.citing.length;
+  const list = p.citing.map((c) => `<li><a href="${esc(c.url)}">${esc(c.title)}</a> <span>${esc(c.authors)}${c.year ? ` (${c.year})` : ''}${c.venue ? ` · <i>${esc(c.venue)}</i>` : ''}</span></li>`).join('');
+  const scholar = `https://scholar.google.com/scholar?q=${encodeURIComponent(`"${p.title}"`)}`;
+  return `<div class="drawer citing" id="citing-${p.id}" hidden="until-found"><p class="lab">${t('Cited by', 'Lo citan')}</p>${list ? `<ul>${list}</ul>` : ''}<p class="note">` +
+    (missing > 0 ? `${list ? t(`Crossref counts ${missing} more, without saying which.`, `Crossref cuenta ${missing} más, sin decir ${missing > 1 ? 'cuáles' : 'cuál'}.`) : t(`Crossref counts ${missing}, without saying which.`, `Crossref cuenta ${missing}, sin decir ${missing > 1 ? 'cuáles' : 'cuál'}.`)} ` : '') +
+    `${t('Google Scholar may list others:', 'Google Scholar puede tener otras:')} <a href="${esc(scholar)}">${t('see there', 'verlo allí')}</a>.</p></div>`;
+};
+const updated = new Date(`${items[0].updated}T00:00:00Z`).toLocaleDateString(es ? 'es-ES' : 'en-US', { dateStyle: 'long', timeZone: 'UTC' });
+const drawer = (p, kind, label) => `<button type="button" aria-expanded="false" aria-controls="${kind}-${p.id}" data-drawer="${kind}-${p.id}">${label}</button>`;
+const copy = (target, label) => `<button type="button" class="copy" data-copy="${target}" data-done="${t('Copied', 'Copiado')}">${label}</button>`;
+%>
+<div class="filters" data-filters hidden>
+  <div class="seg" role="group" aria-label="<%= t('Type', 'Tipo') %>">
+    <button type="button" data-type="" aria-pressed="true"><%= t('All', 'Todo') %> <small><%= papers.length %></small></button>
+    <button type="button" data-type="article" aria-pressed="false"><%= t('Articles', 'Artículos') %> <small><%= count('article') %></small></button>
+    <button type="button" data-type="preprint" aria-pressed="false">Preprints <small><%= count('preprint') %></small></button>
+  </div>
+  <div class="topics" role="group" aria-label="<%= t('Topic', 'Tema') %>">
+    <% for (const x of topics) { %><button type="button" data-topic="<%= x.id %>" aria-pressed="false"><%= esc(t(x.name, x.name_es)) %> <small></small></button>
+    <% } %>
+  </div>
+  <p class="shown" role="status"><span data-shown data-text="<%= t('Showing {n} of {total}', 'Se muestran {n} de {total}') %>"></span> <button type="button" data-reset><%= t('Show all', 'Ver todo') %></button></p>
+</div>
+
+<ol class="pubs" reversed>
+<% for (const p of papers) { %>
+  <li class="pub" id="<%= p.id %>" value="<%= p.n %>" data-type="<%= p.type %>" data-topics="<%= p.tags.map((x) => x.id).join(' ') %>">
+    <a class="n" href="#<%= p.id %>" aria-label="<%= t('Link to publication', 'Enlace a la publicación') %> <%= p.n %>"><%= p.n %></a>
+    <div class="body">
+      <h2 class="t no-anchor"<%= langOf(p) %>><a href="<%= esc(p.url) %>"><%= esc(p.title) %></a></h2>
+      <p class="a"><%= authorsOf(p) %></p>
+      <p class="v"><span class="tag <%= p.type %>"><%= p.type === 'preprint' ? 'Preprint' : t('Article', 'Artículo') %></span> <%= venueOf(p) %></p>
+      <%= statsOf(p) %>
+      <div class="instr">
+        <%= linksOf(p) %>
+        <%= p.abstract ? drawer(p, 'abs', t('Abstract', 'Resumen')) : '' %>
+        <%= drawer(p, 'cite', t('Cite', 'Citar')) %>
+      </div>
+      <%= citingOf(p) %>
+      <% if (p.abstract) { %><div class="drawer" id="abs-<%= p.id %>" hidden="until-found"><p<%= langOf(p) %>><%= esc(p.abstract) %></p></div><% } %>
+      <div class="drawer" id="cite-<%= p.id %>" hidden="until-found">
+        <div class="cite"><span class="lab">APA</span><p id="apa-<%= p.id %>"><%= p.apa.replace(/&/g, '&amp;') %> <%= esc(p.cite_url) %></p><%= copy(`apa-${p.id}`, t('Copy', 'Copiar')) %></div>
+        <div class="cite"><span class="lab">BibTeX</span><pre id="bib-<%= p.id %>"><%= esc(p.bibtex) %></pre><%= copy(`bib-${p.id}`, t('Copy', 'Copiar')) %></div>
+      </div>
+    </div>
+  </li>
+<% } %>
+</ol>
+<p class="sources"><%= t(`Views and downloads: PsyArXiv, all versions. Citations: OpenAlex, Semantic Scholar, OpenCitations and Crossref. Updated on ${updated}.`, `Visitas y descargas: PsyArXiv, todas las versiones. Citas: OpenAlex, Semantic Scholar, OpenCitations y Crossref. Actualizado el ${updated}.`) %></p>
+
+<h2 class="section no-anchor" id="books"><%= t('Textbook', 'Manual') %></h2>
+<ul class="pubs books">
+<% for (const p of books) { %>
+  <li class="pub" id="<%= p.id %>">
+    <span class="n" aria-hidden="true">✦</span>
+    <div class="body">
+      <h3 class="t no-anchor"<%= langOf(p) %>><a href="<%= esc(p.url) %>"><%= esc(p.title) %></a></h3>
+      <p class="a"><%= join(p.authors.map(name)) %></p>
+      <p class="v"><span class="tag book"><%= t('Book', 'Libro') %></span> <i><%= esc(p.venue) %></i> · <%= p.year %></p>
+      <%= statsOf(p) %>
+      <div class="instr">
+        <%= icon(p.url, 'book', t('Publisher’s page', 'Página de la editorial'), t('Publisher', 'Editorial')) %>
+        <%= drawer(p, 'cite', t('Cite', 'Citar')) %>
+      </div>
+      <div class="drawer" id="cite-<%= p.id %>" hidden="until-found">
+        <div class="cite"><span class="lab">APA</span><p id="apa-<%= p.id %>"><%= p.apa.replace(/&/g, '&amp;') %> <%= esc(p.cite_url) %></p><%= copy(`apa-${p.id}`, t('Copy', 'Copiar')) %></div>
+        <div class="cite"><span class="lab">BibTeX</span><pre id="bib-<%= p.id %>"><%= esc(p.bibtex) %></pre><%= copy(`bib-${p.id}`, t('Copy', 'Copiar')) %></div>
+      </div>
+      <%= citingOf(p) %>
+    </div>
+  </li>
+<% } %>
+</ul>
+<noscript><style>.drawer[hidden] { display: block; content-visibility: visible; } .pub [data-drawer], .copy { display: none; }</style></noscript>
+```

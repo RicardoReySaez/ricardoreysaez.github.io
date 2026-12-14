@@ -1,0 +1,54 @@
+# Publica la web en GitHub Pages cada vez que se sube algo a «main» (unos 2 minutos).
+# Requisito único, en el repo de GitHub: Settings → Pages → Source: «GitHub Actions».
+#
+# La rama «v2» sirve para probar: construye la web entera, pero no la publica.
+# Fuera del repo ricardoreysaez.github.io se usa el perfil «staging» (sin indexar).
+
+name: Publicar web
+
+on:
+  push:
+    branches: [main, v2]
+  workflow_dispatch:        # botón «Run workflow» en la pestaña Actions
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:                # si subes dos cambios seguidos, solo se publica el último
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: 1.10.18   # la misma que en tu ordenador
+
+      - name: Renderizar
+        run: quarto render
+        env:
+          QUARTO_PROFILE: ${{ github.event.repository.name == 'ricardoreysaez.github.io' && 'production' || 'staging' }}
+
+      - name: Comprobar enlaces y mayúsculas
+        run: quarto run scripts/check-site.ts
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

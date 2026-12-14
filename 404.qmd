@@ -1,0 +1,35 @@
+---
+pagetitle: "404"
+page-layout: full
+search: false
+---
+
+```{=html}
+<div class="lost">
+<svg class="tail" viewBox="0 0 720 300" aria-hidden="true">
+<path class="area" d="M10 249.5L17 249.2L24 248.8L31 248.2L38 247.3L45 246.1L52 244.4L59 242.0L66 238.9L73 234.9L80 229.7L87 223.3L94 215.4L101 206.1L108 195.2L115 182.9L122 169.2L129 154.5L136 139.2L143 123.7L150 108.7L157 94.7L164 82.3L171 72.3L178 65.0L185 60.9L192 60.1L199 62.8L206 68.8L213 77.7L220 89.1L227 102.5L234 117.2L241 132.5L248 148.0L255 163.0L262 177.1L269 190.1L276 201.6L283 211.6L290 220.1L297 227.1L304 232.8L311 237.3L318 240.8L325 243.5L332 245.4L339 246.9L346 247.9L353 248.6L360 249.1L367 249.4L374 249.6L381 249.8L388 249.9L395 249.9L402 250.0L409 250.0L416 250.0L423 250.0L430 250.0L437 250.0L444 250.0L451 250.0L458 250.0L465 250.0L472 250.0L479 250.0L486 250.0L493 250.0L500 250.0L507 250.0L514 250.0L521 250.0L528 250.0L535 250.0L542 250.0L549 250.0L556 250.0L563 250.0L570 250.0L577 250.0L584 250.0L591 250.0L598 250.0L605 250.0L612 250.0L619 250.0L626 250.0L633 250.0L640 250.0L647 250.0L654 250.0L661 250.0L668 250.0L675 250.0L682 250.0L689 250.0L696 250.0L703 250.0L710 250.0L710 250L10 250Z"/><path class="axis" d="M10 250H710M34 250v6M86 250v6M138 250v6M190 250v6M242 250v6M294 250v6M346 250v6M590 250v6"/><path class="curve" d="M10 249.5L17 249.2L24 248.8L31 248.2L38 247.3L45 246.1L52 244.4L59 242.0L66 238.9L73 234.9L80 229.7L87 223.3L94 215.4L101 206.1L108 195.2L115 182.9L122 169.2L129 154.5L136 139.2L143 123.7L150 108.7L157 94.7L164 82.3L171 72.3L178 65.0L185 60.9L192 60.1L199 62.8L206 68.8L213 77.7L220 89.1L227 102.5L234 117.2L241 132.5L248 148.0L255 163.0L262 177.1L269 190.1L276 201.6L283 211.6L290 220.1L297 227.1L304 232.8L311 237.3L318 240.8L325 243.5L332 245.4L339 246.9L346 247.9L353 248.6L360 249.1L367 249.4L374 249.6L381 249.8L388 249.9L395 249.9L402 250.0L409 250.0L416 250.0L423 250.0L430 250.0L437 250.0L444 250.0L451 250.0L458 250.0L465 250.0L472 250.0L479 250.0L486 250.0L493 250.0L500 250.0L507 250.0L514 250.0L521 250.0L528 250.0L535 250.0L542 250.0L549 250.0L556 250.0L563 250.0L570 250.0L577 250.0L584 250.0L591 250.0L598 250.0L605 250.0L612 250.0L619 250.0L626 250.0L633 250.0L640 250.0L647 250.0L654 250.0L661 250.0L668 250.0L675 250.0L682 250.0L689 250.0L696 250.0L703 250.0L710 250.0"/>
+<text class="num" x="590" y="242">404</text>
+<text class="tick en" x="190" y="280">the pages of this site</text><text class="tick es" x="190" y="280">las páginas de esta web</text>
+<text class="tick en" x="590" y="280">you are here</text><text class="tick es" x="590" y="280">estás aquí</text>
+</svg>
+<div class="en" lang="en">
+<p class="said" role="heading" aria-level="1">The probability of landing exactly here was zero</p>
+<p>And yet, here you are. The page you were looking for has moved, or never existed.</p>
+</div>
+<div class="es" lang="es">
+<p class="said" role="heading" aria-level="1">La probabilidad de caer justo aquí era cero</p>
+<p>Y, sin embargo, aquí estás. La página que buscabas ha cambiado de sitio o nunca existió.</p>
+</div>
+</div>
+<script>
+// Un solo idioma: el de la dirección (/es/…) o, si no lo dice, el del navegador. Sin JavaScript salen los dos.
+(() => {
+  const lang = /\/es\//.test(location.pathname) || (document.referrer === '' && /^es\b/i.test(navigator.language)) ? 'es' : 'en';
+  document.querySelector('.lost').dataset.lang = lang; document.documentElement.lang = lang;
+})();
+</script>
+```
+
+::: {.lost-home}
+[Back to the home page](index.qmd){.en lang=en} [Volver a la portada](es/index.qmd){.es lang=es}
+:::

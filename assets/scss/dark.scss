@@ -1,0 +1,52 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Oscuro = KH2 · «la noche, negro y plata» (PLAN §4.1, D4)
+   Acento: Valor (rojo), fijo.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/*-- scss:defaults --*/
+$rrs-bg:       #0C0E13;
+$rrs-surface:  #151922;
+$rrs-ink:      #E8EBF0;   // blanco plata
+$rrs-ink-soft: #A2ABBB;
+$rrs-line:     #2A3140;
+$rrs-red:      #EF4B55;   // Forma Valor ★ acento
+$rrs-blue:     #6B9BF2;   // Forma Sabiduría
+$rrs-yellow:   #F2C14E;   // Forma Maestra
+$rrs-green:    #47C299;   // Cura: contratos (categoría)
+$rrs-silver:   #D5DAE3;   // Forma Final
+$rrs-link:     #8DB0F5;
+
+$body-bg:    $rrs-bg;
+$body-color: $rrs-ink;
+$link-color: $rrs-link;
+$primary:    $rrs-red;
+$secondary:  $rrs-ink-soft;
+$border-color: $rrs-line;
+$navbar-bg:  $rrs-bg;
+$navbar-fg:  $rrs-ink;
+$navbar-hl:  $rrs-red;
+$footer-bg:  $rrs-bg;
+$footer-fg:  $rrs-ink-soft;
+$code-bg:    $rrs-surface;
+$code-color: #F2A07B;
+
+/*-- scss:rules --*/
+:root {
+  color-scheme: dark;
+  --bg: #{$rrs-bg};
+  --surface: #{$rrs-surface};
+  --ink: #{$rrs-ink};
+  --ink-soft: #{$rrs-ink-soft};
+  --line: #{$rrs-line};
+  --blue: #{$rrs-blue};
+  --red: #{$rrs-red};
+  --yellow: #{$rrs-yellow};
+  --green: #{$rrs-green};
+  --silver: #{$rrs-silver};
+  --accent: var(--red);
+  --link: #{$rrs-link};
+  --mark: color-mix(in srgb, var(--yellow) 28%, transparent);
+  --shadow: 0 1px 0 rgba(0, 0, 0, .4), 0 10px 30px -12px rgba(0, 0, 0, .7);
+  /* sello, variante «Oscuro A · Plata» (D6) */
+  --seal-bg: #0C0E13; --seal-ring: #E8EBF0; --seal-ghost: #A2ABBB; --seal-rho: #F4F1E8; --seal-crown: #F2C14E;
+}

@@ -1,0 +1,25 @@
+---
+pagetitle: "Ricardo Rey-Sáez"
+description-meta: "Ricardo Rey-Sáez, doctorando en Psicología en la Universidad Autónoma de Madrid. Psicometría, estadística bayesiana y ciencia abierta."
+page-layout: full
+body-classes: home-page
+include-after-body:
+  - ../assets/js/home.html
+  - ../assets/js/galton.html
+---
+
+```{=html}
+<div class="title-page live">
+<div class="hero">
+<img class="hero-seal" src="../assets/logo/rrs-seal.svg" alt="Mi sello: las letras griegas ro, ro y sigma, mis iniciales">
+<h1 class="hero-name"><span class="ini">R</span>icardo <em><span class="ini">R</span>ey-<span class="ini">S</span>áez</em></h1>
+<p class="hero-line">Doctorando en Psicología en la Universidad Autónoma de Madrid</p>
+<p class="hero-line">Psicometría · Estadística bayesiana · Ciencia abierta</p>
+</div>
+
+<div class="plate galton" data-plate="galton">
+<div class="plate-stage"></div>
+<p class="plate-caption"><button type="button" data-do="bar">Tira de la barra</button> y deja caer las bolitas por el <a href="https://es.wikipedia.org/wiki/M%C3%A1quina_de_Galton">tablero de Galton</a>.<br>Arrástralo para inclinarlo, o <button type="button" data-do="over">dale la vuelta</button> para volver a llenarlo.</p>
+</div>
+</div>
+```

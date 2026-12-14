@@ -1,0 +1,115 @@
+```{=html}
+<%
+// Página CV. Los datos llegan preparados por scripts/lib/cv.ts (los mismos que usa el PDF, _templates/cv.typ).
+// Textos de la interfaz: t('inglés', 'castellano'). Textos de los datos: tx(elemento, 'campo') usa campo_es si existe.
+const es = templateParams.lang === 'es', root = es ? '../../' : '../', pdf = `${root}CV/CV_RRS.pdf`;
+const t = (en, sp) => (es ? sp : en);
+const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const tx = (o, k) => esc((es && o[`${k}_es`]) || o[k]);
+const cv = items[0], me = cv.profile, links = me.links;
+const langOf = (o) => (o.lang && o.lang !== templateParams.lang ? ` lang="${o.lang}"` : '');
+const link = (url, html) => (url ? `<a href="${esc(url)}">${html}</a>` : html);
+
+const doctor = (s) => esc(es ? s.replace(/^Dr\.? /, '') : s);      // «Dr. Dora Matzke» → «Dora Matzke»
+const and = (x) => (es ? ` ${/^h?[iíy](?![aeoáéó])/i.test(x.replace(/<[^>]+>/g, '')) ? 'e' : 'y'} ${x}` : `, &amp; ${x}`);      // «A, B, & C» · «A, B y C»
+const people = (p) => {
+  const a = p.authors.map((x) => (x.me ? `<b class="me">${esc(x.name)}</b>` : esc(x.name)));
+  if (a.length < 2) return a.join('');
+  return p.hidden ? `${a.slice(0, -1).join(', ')}, …${es ? and(a.at(-1)) : ` &amp; ${a.at(-1)}`} (${t(`${p.total} authors`, `${p.total} autores`)})` : a.slice(0, -1).join(', ') + and(a.at(-1));
+};
+const row = (o, body) => `<li class="row"${o.id ? ` id="${esc(o.id)}"` : ''}><span class="when">${tx(o, 'date')}</span><div>${body}</div></li>`;
+const list = (rows) => `<ol class="cv-list">${rows.join('')}</ol>`;
+/** Lista larga: se ven los primeros y el resto al pulsar. Sin JavaScript se ve entera. */
+const folded = (id, rows, n, label) => (rows.length <= n + 1 ? list(rows) : `${list(rows.slice(0, n))}<div class="fold" id="rest-${id}" hidden="until-found">${list(rows.slice(n))}</div>` +
+  `<button type="button" class="more-btn" data-fold="rest-${id}" aria-expanded="false" data-less="${t('Show fewer', 'Ver menos')}">${label}</button>`);
+const certificate = (url) => (url ? ` <a class="cert" href="${esc(url)}" title="${t('Verified certificate', 'Certificado verificado')}" aria-label="${t('Verified certificate', 'Certificado verificado')}"><i class="bi bi-patch-check" aria-hidden="true"></i></a>` : '');
+const KIND = { oral: t('Oral', 'Oral'), poster: t('Poster', 'Póster'), organizer: t('Symposium organizer', 'Organizador de simposio') };
+const num = (n) => n.toLocaleString(es ? 'es-ES' : 'en-US');
+
+const render = {
+  education: () => list(cv.education.map((e) => row(e, `<h3 class="no-anchor">${tx(e, 'degree')} ${tx(e, 'field')}</h3><p class="org">${tx(e, 'institution')}</p>${e.details ? `<p class="more">${tx(e, 'details')}</p>` : ''}${e.ends ? `<p class="more">${tx(e, 'ends')}</p>` : ''}`))),
+  positions: () => list(cv.positions.map((p) => row(p, `<h3 class="no-anchor">${tx(p, 'title')}</h3><p class="org">${tx(p, 'institution')}</p>${p.details || p.ends ? `<p class="more">${[p.details && tx(p, 'details'), p.ends && tx(p, 'ends')].filter(Boolean).join(', ')}</p>` : ''}`))),
+  visits: () => list(cv.visits.map((v) => row(v, `<h3 class="no-anchor">${tx(v, 'title')}</h3><p class="org">${tx(v, 'institution')}</p>` +
+    (v.supervisor ? `<p class="more">${t('Supervised by', 'Con')} ${doctor(v.supervisor)}${v.lab ? `, ${link(v.lab_url, esc(v.lab))}` : ''}</p>` : '')))),
+  awards: () => list(cv.awards.map((a) => row(a, `<h3 class="no-anchor">${link(a.url, tx(a, 'title'))}</h3><p class="org">${tx(a, 'organization')}</p><p class="more">` + [
+    a.talk && `${t('Presentation', 'Comunicación')}: <i>${esc(a.talk)}</i>`, a.project && `${t('Project', 'Proyecto')}: ${link(a.project_url, `<i>${tx(a, 'project')}</i>`)}`,
+    a.funding && esc(es ? a.funding.replace(/^€([\d,]+)$/, (_, n) => `${num(+n.replace(',', ''))} €`) : a.funding), a.prize && `${t('Prize', 'Premio')}: ${link(a.prize_url, tx(a, 'prize'))}`,
+  ].filter(Boolean).join(' · ') + '</p>'))),
+  publications: () => folded('publications', cv.publications.map(paper), 6, t(`Show all ${cv.publications.length} publications`, `Ver las ${cv.publications.length} publicaciones`)) +
+    `<p class="see"><a href="../publications/index.html">${t('Abstracts, data, code and citations', 'Resúmenes, datos, código y citas')}</a></p>`,
+  books: () => `<ol class="cv-list">${cv.books.map((b) => `<li class="row"><span class="when">${esc(b.year)}</span><div><h3 class="no-anchor"${langOf(b)}>${link(b.url, esc(b.title))}</h3><p class="more">${people(b)} · <i>${esc(b.venue)}</i></p></div></li>`).join('')}</ol>`,
+  software: () => `<ol class="cv-list">${cv.software.map((s) => `<li class="row"><span class="when">R · ${s.cran ? 'CRAN' : 'GitHub'}</span><div><h3 class="no-anchor">${link(s.docs ?? s.github, esc(s.name))}</h3>` +
+    `<p class="more">${tx(s, 'description')}.${s.coauthors.length ? ` ${t('With', 'Con')} ${s.coauthors.map(esc).join(', ').replace(/\.$/, '')}.` : ''}</p></div></li>`).join('')}</ol>`,
+  talks: () => {                                        // se ven los congresos necesarios para llegar a seis trabajos
+    let n = 0, shown = 0;
+    while (shown < cv.talks.length && n < 6) n += cv.talks[shown++].works.length;
+    return folded('talks', cv.talks.map(meeting), shown, t(`Show all ${cv.counts.talks} presentations at ${cv.counts.meetings} conferences`, `Ver las ${cv.counts.talks} presentaciones en ${cv.counts.meetings} congresos`)) +
+      `<p class="see"><a href="../about/index.html#around-the-world">${t('See them on the globe', 'Verlos en el globo')}</a></p>`;
+  },
+  teaching: () => list(cv.teaching.map((c) => row(c, `<h3 class="no-anchor">${tx(c, 'title')}</h3><p class="org">${tx(c, 'organizer')}</p><p class="more">${tx(c, 'role')} · ${tx(c, 'program')}</p>`))),
+  training: () => list(cv.training.map((c) => row(c, `<h3 class="no-anchor">${tx(c, 'title')}${certificate(c.certificate)}</h3><p class="org">${tx(c, 'institution')}${c.hours ? ` · ${t(`${c.hours} hours`, `${num(c.hours)} horas`)}` : ''}</p>` +
+    (c.courses.length ? `<ul class="chips" aria-label="${t('Courses, with their certificates', 'Cursos, con sus certificados')}">${c.courses.map((x) => `<li>${link(x.certificate, esc(x.short))}</li>`).join('')}</ul>` : '')))),
+};
+function paper(p) {
+  return `<li class="row"><a class="when n" href="../publications/index.html#${esc(p.id)}" aria-label="${t('Details of publication', 'Detalles de la publicación')} ${p.n}">${p.n}</a><div><h3 class="no-anchor"${langOf(p)}>${link(p.url, esc(p.title))}</h3>` +
+    `<p class="more">${people(p)} (${esc(p.year)}). <i>${esc(p.venue)}</i>${esc(es ? p.tail.replace(/\bArticle (?=\w*\d)/, 'artículo ') : p.tail)}.${p.status ? ` ${t(esc(p.status), p.status === 'Advance online publication' ? 'Publicación anticipada en línea' : esc(p.status))}.` : ''}</p></div></li>`;
+}
+function meeting(c) {
+  return row(c, `<h3 class="no-anchor">${link(c.url, tx(c, 'name'))}</h3><p class="org">${tx(c, 'where')}</p><ul class="works">` + c.works.map((w) =>
+    `<li><p class="wt">${esc(w.title)}</p><p class="more"><span class="kind ${w.type}">${KIND[w.type]}</span> ${people(w)}${w.symposium ? ` · ${t('Symposium', 'Simposio')}: <i>${esc(w.symposium)}</i>` : ''}</p></li>`).join('') + '</ul>');
+}
+
+const L = cv.timeline, step = 100 / L.years.length;
+const tip = (d, sep = ' · ') => `${tx(d, 'label')}${sep}${tx(d, 'when')}`;
+const social = [['mail', `mailto:${me.email}`, t('Email', 'Correo electrónico')], ['orcid', links.orcid, 'ORCID'], ['googlescholar', links.scholar, 'Google Scholar'], ['github', links.github, 'GitHub'],
+  ['researchgate', links.researchgate, 'ResearchGate'], ['bluesky', links.bluesky, 'Bluesky'], ['x', links.x, 'X (Twitter)'], ['youtube', links.youtube, 'YouTube']].filter(([, url]) => url);
+const figures = [[cv.counts.publications, 'publications', t('publications', 'publicaciones')], [cv.counts.talks, 'talks', t('conference presentations', 'presentaciones en congresos')],
+  [cv.counts.software, 'software', t('R packages', 'paquetes de R')], [cv.counts.awards, 'awards', t('awards and grants', 'premios y ayudas')]].filter(([, id]) => cv.sections.some((s) => s.id === id));
+%>
+<header class="cv-head">
+  <img src="<%= root %>assets/logo/rrs-seal.svg" class="cv-seal" alt="">
+  <div>
+    <p class="cv-name"><%= esc(me.name) %></p>
+    <p class="cv-role"><%= tx(me, 'role') %> · <%= tx(me, 'affiliation') %><br><a href="<%= esc(me.lab_url) %>"><%= esc(me.lab) %></a></p>
+    <nav class="social" aria-label="<%= t('Contact and profiles', 'Contacto y perfiles') %>">
+      <% for (const [icon, url, name] of social) { %><a href="<%= esc(url) %>" aria-label="<%= esc(name) %>" title="<%= esc(name) %>"><span class="ico ico-<%= icon %>"></span></a><% } %>
+    </nav>
+  </div>
+  <a class="cv-pdf" href="<%= pdf %>" download="Rey-Saez_CV.pdf"><i class="bi bi-file-earmark-arrow-down" aria-hidden="true"></i> <%= t('Download PDF', 'Descargar PDF') %><% if (es) { %> <small>(en inglés)</small><% } %></a>
+</header>
+
+<ul class="figures">
+  <% for (const [n, id, label] of figures) { %><li><a href="#<%= id %>"><b data-count="<%= n %>"><%= num(n) %></b> <span><%= label %></span></a></li><% } %>
+</ul>
+
+<figure class="chrono" style="--step: <%= step %>%; --today: <%= L.today %>%">
+  <figcaption class="visually-hidden"><%= t('Timeline of education, research positions and visits, teaching, conferences and awards. The sections below give the same information in full.', 'Cronograma de formación, contratos, estancias, docencia, congresos y premios. Las secciones de abajo dan la misma información completa.') %></figcaption>
+  <div class="track years" aria-hidden="true"><% L.years.forEach((y, i) => { %><span style="left: <%= (i + .5) * step %>%"><%= y %></span><% }) %></div>
+  <% L.rows.forEach((r, i) => { %>
+  <div class="lane <%= r.kind %>" style="--i: <%= i %>">
+    <% if (r.bars.length === 1) { %><a class="lane-name" href="#<%= r.bars[0].href %>"><%= tx(r, 'label') %></a><% } else { %><a class="lane-name" href="#<%= r.kind %>"><%= tx(r, 'label') %></a><% } %>
+    <div class="track">
+      <% for (const b of r.bars) { %><a class="bar<%= b.open && !b.plan ? ' open' : '' %>" href="#<%= b.href %>" tabindex="-1" style="left: <%= b.x %>%; width: <%= b.w %>%" data-tip="<%= tip(b, '&#10;') %>" aria-label="<%= tip(b) %>"></a><%
+      if (b.plan) { %><a class="bar plan" href="#<%= b.href %>" tabindex="-1" style="left: <%= b.plan.x %>%; width: <%= b.plan.w %>%" data-tip="<%= tip(b, '&#10;') %>" aria-hidden="true"></a><% } } %>
+      <% for (const d of r.dots) { %><a class="dot<%= d.x > 70 ? ' end' : '' %>" href="#<%= d.href %>" tabindex="-1" style="left: <%= d.x %>%" data-tip="<%= tip(d, '&#10;') %>" aria-label="<%= tip(d) %>"></a><% } %>
+    </div>
+  </div>
+  <% }) %>
+  <div class="now" aria-hidden="true"><span class="track"><i><%= t('today', 'hoy') %></i></span></div>
+</figure>
+
+<div class="cv-cols">
+  <nav class="cv-nav" aria-label="<%= t('Sections of the CV', 'Secciones del CV') %>">
+    <% for (const s of cv.sections) { %><a href="#<%= s.id %>"><%= esc(es ? s.nav_es : s.nav) %></a><% } %>
+  </nav>
+  <div class="cv-body">
+    <% for (const s of cv.sections) { %>
+    <section id="<%= s.id %>">
+      <h2 class="section no-anchor"><%= tx(s, 'title') %></h2>
+      <%= render[s.id]() %>
+    </section>
+    <% } %>
+  </div>
+</div>
+<noscript><style>.fold[hidden] { display: block !important; content-visibility: visible; } .more-btn { display: none; }</style></noscript>
+```

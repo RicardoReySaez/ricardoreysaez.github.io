@@ -1,0 +1,19 @@
+# Perfil «staging»: la web de pruebas (repo RicardoReySaez/web-v2).
+# Lo activa el workflow de publicación cuando el repo NO es ricardoreysaez.github.io.
+website:
+  site-url: https://ricardoreysaez.github.io/web-v2/
+  announcement:
+    content: "**Preview** of the new website, under construction · **Vista previa** de la web nueva, en obras"
+    type: info
+    icon: cone-striped
+    dismissable: true
+    position: below-navbar
+
+format:
+  html:
+    include-in-header:
+      - text: |
+          <meta name="robots" content="noindex, nofollow">
+
+execute:
+  freeze: true     # GitHub no tiene R: usa siempre los resultados guardados en _freeze/

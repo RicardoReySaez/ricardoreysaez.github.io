@@ -1,0 +1,16 @@
+---
+title: "Curriculum Vitae"
+pagetitle: "CV"
+description-meta: "Currículum de Ricardo Rey-Sáez: formación, estancias, premios, publicaciones, congresos y docencia."
+page-layout: full
+listing:
+  id: cv
+  contents: ../../data/_build/cv.yml
+  template: ../../_templates/cv.ejs
+  template-params: { lang: es }
+  sort: false
+include-after-body: ../../assets/js/cv.html
+---
+
+::: {#cv}
+:::

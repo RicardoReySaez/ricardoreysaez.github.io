@@ -1,0 +1,17 @@
+<script>
+/* Tema claro de día y oscuro de noche, según la hora de quien visita la web. Si pulsa la corona, manda lo que elija hasta el
+   siguiente cambio de día a noche (o al revés), como en el modo automático de los móviles; y vale para todas las páginas, también
+   al cambiar de idioma. Va en la cabecera para decidirlo antes de que se pinte nada; el barrido de la corona está en site.html. */
+window.rrsTheme = (() => {
+  'use strict';
+  const DAY = 8, NIGHT = 20;                                   // claro de 8:00 a 20:00
+  const read = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
+  const write = (k, v) => { try { localStorage.setItem(k, v); } catch { /* navegación privada: solo cuenta la hora */ } };
+  const byHour = () => { const h = new Date().getHours(); return h < DAY || h >= NIGHT; };
+  const nextChange = () => { const d = new Date(), h = d.getHours(); d.setHours(h < DAY ? DAY : h < NIGHT ? NIGHT : 24 + DAY, 0, 0, 0); return +d; };
+  const dark = () => { const [choice, until] = (read('rrs-theme') ?? '').split(' '); return Date.now() < +until ? choice === 'dark' : byHour(); };
+  const tell = (isDark) => write('quarto-color-scheme', isDark ? 'alternate' : 'default');      // donde lo busca Quarto
+  tell(dark());
+  return { dark, tell, choose: (isDark) => write('rrs-theme', `${isDark ? 'dark' : 'light'} ${nextChange()}`) };
+})();
+</script>

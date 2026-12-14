@@ -1,0 +1,2 @@
+# los guiones de shell se ejecutan en GitHub (Linux): siempre con finales de línea LF
+*.sh text eol=lf

@@ -1,0 +1,273 @@
+<script>
+/* El globo de About y su cuaderno de bitácora. El cuaderno ya viene escrito (_templates/worlds.ejs); aquí se dibuja
+   el globo y se conectan los dos: pasar por una entrada lleva el globo a su ciudad, y pulsar una estrella deja solo esa ciudad.
+   Los colores están en assets/css/worlds.css. El mapa y las bibliotecas que lo leen (d3-geo y topojson) están en
+   assets/vendor/ y se cargan cuando el globo está a punto de verse. */
+(() => {
+  'use strict';
+  const fig = document.querySelector('.worlds'), source = document.getElementById('worlds-data');
+  if (!fig || !source) return;
+  const VENDOR = fig.dataset.vendor, LIBS = ['d3-array.min.js', 'd3-geo.min.js', 'topojson-client.min.js'], MAP = (detail) => `${VENDOR}countries-${detail}.js`;
+  const es = document.documentElement.lang.startsWith('es'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const RAD = Math.PI / 180, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), $ = (s) => fig.querySelector(s);
+  const cities = JSON.parse(source.textContent).cities, byId = Object.fromEntries(cities.map((c) => [c.id, c])), home = cities.find((c) => c.home);
+
+  /* ── estado ─────────────────────────────────────────────────────────────── */
+  const canvas = $('canvas'), ctx = canvas.getContext('2d'), list = $('.worlds-list'), bar = $('.worlds-filter'), entries = [...fig.querySelectorAll('.entry')];
+  let W = 0, R = 0, GAP = 0, RING = 0, c0 = 0, u = 1, C = {};
+  let rot = [4, -38], zoom = 1, aim = 1, flight = null, spin = [0, 0], idle = true, idleT = 0;
+  let over = null, only = null, drag = null, pinch = null, seen = false, awake = false, born = 0, last = 0, key = '';
+  let map = null, fine = null, asked = false, arcs = [], projection, path, grid, gridFine;
+
+  /* ── cuaderno ───────────────────────────────────────────────────────────── */
+  const light = () => { const id = over ?? only; for (const li of entries) li.classList.toggle('lit', !!over && li.dataset.place === id); };
+  function open(li, on = true) {
+    for (const o of entries) if (o === li || o.classList.contains('open')) {
+      const yes = o === li && on;
+      o.classList.toggle('open', yes);
+      o.querySelector('.entry-row').setAttribute('aria-expanded', yes);
+      o.querySelector('.entry-more').hidden = !yes;
+    }
+  }
+  function filter(id) {
+    only = id;
+    for (const li of entries) li.hidden = !!id && li.dataset.place !== id;
+    for (const s of list.querySelectorAll('section')) s.hidden = !s.querySelector('.entry:not([hidden])');
+    if (id) $('[data-filter-name]').textContent = byId[id].name;
+    bar.hidden = !id;
+    list.scrollTop = 0;
+    light(); wake();
+  }
+  fig.addEventListener('click', (e) => {
+    const row = e.target.closest('.entry-row'), one = e.target.closest('[data-only]');
+    if (row) {
+      const li = row.parentElement, on = !li.classList.contains('open');
+      open(li, on);
+      if (on) travel(li.dataset.place); else if (!li.matches(':hover')) { over = null; light(); rest(); wake(); }
+    } else if (one) { const li = one.closest('.entry'); filter(one.dataset.only); open(li); li.querySelector('.entry-row').focus(); }
+    else if (e.target.closest('[data-clear]')) { filter(null); list.focus({ preventScroll: true }); rest(); }
+  });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && only) filter(null); });
+  let hoverT = 0;
+  for (const li of entries) {
+    li.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'mouse') return; clearTimeout(hoverT); hoverT = setTimeout(() => travel(li.dataset.place), 130); });
+    li.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'mouse') return; clearTimeout(hoverT); over = null; light(); rest(); wake(); });
+  }
+
+  /* ── movimiento ─────────────────────────────────────────────────────────── */
+  function rest(ms = 3500) { clearTimeout(idleT); if (!calm) idleT = setTimeout(() => { if (!drag && !over && !only && aim === 1) { idle = true; wake(); } }, ms); }
+  function hold() { idle = false; flight = null; spin = [0, 0]; clearTimeout(idleT); }
+  function fly(lon, lat, z) {
+    if (!map) return;
+    hold();
+    const to = [rot[0] + ((((-lon - rot[0]) % 360) + 540) % 360) - 180, clamp(-lat, -75, 75)];
+    flight = { from: rot, to, start: performance.now(), dur: calm ? 1 : 950 };
+    if (z) setZoom(z);
+    wake();
+  }
+  function travel(id) { over = id; light(); fly(byId[id].lon, byId[id].lat); }
+  function setZoom(z, now) {
+    aim = clamp(z, 1, 9); if (aim < 1.04) aim = 1;
+    if (now) zoom = aim;
+    canvas.classList.toggle('zoomed', aim > 1);
+    if (aim > 1) { idle = false; if (aim > 1.8) detail(); } else rest();
+    wake();
+  }
+
+  /* ── dibujo ─────────────────────────────────────────────────────────────── */
+  const COLORS = ['ink', 'ink-soft', 'bg', 'line', 'ocean', 'ocean-deep', 'land', 'coast', 'crown', 'glare', 'night', 'k-talk', 'k-visit', 'k-teaching', 'k-training'];
+  function colors() { const s = getComputedStyle(fig); for (const v of COLORS) C[v] = s.getPropertyValue(`--${v}`).trim(); }
+  const tint = (c) => C[`k-${c.kind}`];
+  function size() {
+    const d = Math.min(devicePixelRatio || 1, 2);
+    W = canvas.clientWidth; if (!W) return;
+    canvas.width = canvas.height = Math.round(W * d); ctx.setTransform(d, 0, 0, d, 0, 0);
+    c0 = W / 2; u = clamp(W / 560, .72, 1.1); GAP = 8 * u; RING = 20 * u; R = c0 - GAP - RING - 1.5;
+  }
+  /** Punto del mapa (con altura) → pantalla. z < 0: está por detrás. */
+  function spot(lonlat, high, turn) {
+    const p = turn(lonlat), l = p[0] * RAD, f = p[1] * RAD, x = Math.cos(f) * Math.sin(l), y = Math.sin(f), z = Math.cos(f) * Math.cos(l), s = R * zoom * (1 + high);
+    return { x: c0 + s * x, y: c0 - s * y, z, seen: z > 0 || Math.hypot(x, y) * (1 + high) > 1.002 };
+  }
+  function star(x, y, r) { ctx.beginPath(); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4 - Math.PI / 2, q = i % 2 ? r * .36 : r; ctx.lineTo(x + q * Math.cos(a), y + q * Math.sin(a)); } ctx.closePath(); }
+  function crown(x, y, s) { ctx.beginPath(); for (const [a, b] of [[-9, 5], [-7.6, -5], [-3, -.6], [0, -7.5], [3, -.6], [7.6, -5], [9, 5]]) ctx.lineTo(x + a * s, y + b * s); ctx.closePath(); }
+  const disc = (r) => { ctx.beginPath(); ctx.arc(c0, c0, r, 0, 7); };
+  const still = () => !drag && !pinch && !flight && zoom === aim && !spin[0] && !spin[1];
+
+  function draw(now) {
+    const ball = R * zoom, lit = over ?? only, turn = d3.geoRotation(rot);
+    projection.scale(ball).translate([c0, c0]).clipExtent([[c0 - R - 2, c0 - R - 2], [c0 + R + 2, c0 + R + 2]]).rotate(rot);
+    ctx.clearRect(0, 0, W, W);
+    // el aro, separado del globo: dos filetes y, entre ellos, una graduación que gira con la longitud. Sin relleno: se ve el papel
+    ctx.strokeStyle = C.ink; ctx.globalAlpha = .75; disc(R + GAP); ctx.lineWidth = .9; ctx.stroke(); ctx.globalAlpha = .9; disc(R + GAP + RING); ctx.lineWidth = 1.2; ctx.stroke();
+    ctx.lineWidth = .9; ctx.globalAlpha = .6; ctx.beginPath();
+    for (let i = 0; i < 180; i++) {
+      const a = (i * 2 + rot[0]) * RAD, r1 = R + GAP + 3.5 * u, r2 = r1 + (i % 15 ? i % 5 ? 4 : 7.5 : 12) * u;
+      ctx.moveTo(c0 + r1 * Math.cos(a), c0 + r1 * Math.sin(a)); ctx.lineTo(c0 + r2 * Math.cos(a), c0 + r2 * Math.sin(a));
+    }
+    ctx.stroke(); ctx.globalAlpha = 1;
+
+    // el contorno del mundo, justo por fuera para no pisar ni rutas ni estrellas
+    disc(R + .6); ctx.globalAlpha = .9; ctx.lineWidth = 1.4; ctx.stroke(); ctx.globalAlpha = 1;
+
+    ctx.save(); disc(R); ctx.clip();
+    // el mar y la tierra
+    const sea = ctx.createRadialGradient(c0 - ball * .35, c0 - ball * .4, ball * .1, c0, c0, ball);
+    sea.addColorStop(0, C.ocean); sea.addColorStop(1, C['ocean-deep']);
+    disc(ball); ctx.fillStyle = sea; ctx.fill();
+    ctx.beginPath(); path(zoom > 3 ? gridFine : grid); ctx.strokeStyle = C.coast; ctx.globalAlpha = .11; ctx.lineWidth = .7; ctx.stroke(); ctx.globalAlpha = 1;
+    const m = fine && zoom > 1.8 && still() ? fine : map;
+    ctx.lineJoin = 'round';
+    ctx.beginPath(); path(m.land); ctx.fillStyle = C.land; ctx.fill(); ctx.strokeStyle = C.coast; ctx.globalAlpha = .75; ctx.lineWidth = .8; ctx.stroke();
+    ctx.beginPath(); path(m.borders); ctx.globalAlpha = zoom > 1.8 ? .4 : .24; ctx.lineWidth = zoom > 1.8 ? .8 : .55; ctx.stroke(); ctx.globalAlpha = 1;
+    // luz y sombra, quietas
+    const sun = ctx.createRadialGradient(c0 - ball * .42, c0 - ball * .48, 0, c0 - ball * .2, c0 - ball * .24, ball * 1.28);
+    sun.addColorStop(0, C.glare); sun.addColorStop(.5, 'rgba(255, 255, 255, 0)'); sun.addColorStop(.501, 'rgba(0, 0, 0, 0)'); sun.addColorStop(.68, 'rgba(0, 0, 0, 0)'); sun.addColorStop(1, C.night);
+    disc(ball); ctx.fillStyle = sun; ctx.fill();
+
+    // rutas desde casa: de puntos si hubo viaje, de raya y punto si fue online
+    const age = (now - born) / 1000;
+    ctx.lineCap = 'round';
+    arcs.forEach((a, i) => {
+      const grown = calm ? 1 : clamp((age - .3 - i * .09) / 1.1, 0, 1), on = a.city.id === lit, N = 60; if (!grown) return;
+      ctx.strokeStyle = tint(a.city); ctx.lineWidth = (on ? 2.6 : 1.7) * u; ctx.globalAlpha = on ? 1 : lit ? .35 : .8;
+      ctx.setLineDash(on ? [8, 7] : a.city.online ? [6, 4, 1, 4] : [1, 5]); ctx.lineDashOffset = on && !calm ? -age * 22 : 0;
+      ctx.beginPath();
+      for (let j = 0, pen = false; j <= N * grown; j++) { const s = spot(a.way(j / N), a.high * Math.sin(Math.PI * j / N), turn); if (s.seen) ctx[pen ? 'lineTo' : 'moveTo'](s.x, s.y); pen = s.seen; }
+      ctx.stroke();
+    });
+    ctx.setLineDash([]); ctx.globalAlpha = 1;
+
+    // ciudades: la iluminada y la corona de casa, encima de todo
+    const shown = [];
+    for (const c of [...cities].sort((a, b) => a.home - b.home || (a.id === lit) - (b.id === lit))) {
+      const s = spot([c.lon, c.lat], 0, turn); c.at = s; c.ok = s.z > 0 && Math.hypot(s.x - c0, s.y - c0) < R - 3; if (!c.ok) continue;
+      shown.push(c);
+      const on = c.id === lit, big = u * (c.home ? on ? 1.35 : 1.1 : (on ? 11 : 6.6) + .6 * Math.min(3, c.works - 1));
+      c.home ? crown(s.x, s.y - 2, big) : star(s.x, s.y, big);
+      ctx.lineWidth = 3.2 * u; ctx.strokeStyle = C.bg; ctx.stroke();
+      ctx.fillStyle = c.home ? C.crown : c.online ? C.bg : tint(c); ctx.fill();
+      if (c.online || c.home) { ctx.lineWidth = (c.home ? 1 : 1.7) * u; ctx.strokeStyle = c.home ? C.ink : tint(c); ctx.stroke(); }
+    }
+    ctx.restore();
+
+    // nombres: el de la iluminada, siempre; de cerca, todos los que quepan sin pisarse
+    const taken = [], h = 20;
+    ctx.font = '600 12px "JetBrains Mono", monospace'; ctx.textBaseline = 'middle';
+    for (const c of shown.sort((a, b) => (b.id === lit) - (a.id === lit) || b.home - a.home || b.works - a.works)) {
+      const on = c.id === lit; if (!on && zoom < 2.4) continue;
+      const text = on ? `${c.name} · ${c.events} ${es ? (c.events > 1 ? 'entradas' : 'entrada') : c.events > 1 ? 'entries' : 'entry'}` : c.name, w = ctx.measureText(text).width + 14, { x, y } = c.at;
+      const free = ([a, b]) => !taken.some((t) => a < t[0] + t[2] && a + w > t[0] && b < t[1] + h && b + h > t[1]);
+      const spots = [[x + 13, y - h / 2], [x - 13 - w, y - h / 2], [x - w / 2, y - 14 - h], [x - w / 2, y + 14]].map(([a, b]) => [clamp(a, 4, W - w - 4), b]);
+      const clear = ([a, b]) => a > x + 10 || a + w < x - 10 || b > y + 10 || b + h < y - 10;      // que no tape su propia estrella
+      const p = spots.find((s) => clear(s) && free(s)) ?? (on && (spots.find(clear) ?? spots[0])); if (!p) continue;
+      taken.push([...p, w]);
+      ctx.beginPath(); ctx.roundRect(p[0], p[1], w, h, 7); ctx.fillStyle = C.bg; ctx.globalAlpha = .95; ctx.fill(); ctx.globalAlpha = 1;
+      ctx.strokeStyle = on ? tint(c) : C.line; ctx.lineWidth = 1; ctx.stroke(); ctx.fillStyle = C.ink; ctx.fillText(text, p[0] + 7, p[1] + h / 2 + 1);
+    }
+  }
+
+  /* El bucle se para solo cuando no hay nada que mover, y cuando el globo no se ve. */
+  function wake() { if (!awake && map && seen) { awake = true; last = 0; requestAnimationFrame(frame); } }
+  function frame(now) {
+    const dt = Math.min(.05, last ? (now - last) / 1000 : .016); last = now;
+    if (!born) born = now;
+    if (flight) {
+      const k = clamp((now - flight.start) / flight.dur, 0, 1), e = k < .5 ? 4 * k ** 3 : 1 - (2 - 2 * k) ** 3 / 2;
+      rot = flight.from.map((v, i) => v + (flight.to[i] - v) * e); if (k === 1) flight = null;
+    } else if (!drag && (spin[0] || spin[1])) {                       // al soltarlo, sigue girando un poco
+      rot = [rot[0] + spin[0] * dt, clamp(rot[1] + spin[1] * dt, -75, 75)]; spin = spin.map((v) => v * Math.exp(-3.2 * dt)); if (Math.hypot(...spin) < 1) spin = [0, 0];
+    } else if (idle && !drag) rot = [rot[0] + 3 * dt, rot[1]];
+    zoom = calm || Math.abs(aim - zoom) < .003 ? aim : zoom + (aim - zoom) * (1 - Math.exp(-11 * dt));
+    const growing = !calm && now - born < 1700 + arcs.length * 90, lit = over ?? only;
+    const k = [rot[0].toFixed(2), rot[1].toFixed(2), zoom.toFixed(3), over, only, W, !!fine, still()].join();
+    if (k !== key || growing || (lit && !calm)) draw(now);
+    const moving = k !== key || growing || (lit && !calm) || !still() || idle; key = k;
+    awake = seen && moving;
+    if (awake) requestAnimationFrame(frame);
+  }
+  const repaint = () => { colors(); size(); key = ''; wake(); };
+
+  /* ── ratón, dedos y teclado ─────────────────────────────────────────────── */
+  const fingers = new Map(), where = (e) => { const b = canvas.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+  function pick(e, reach) {
+    const [x, y] = where(e); let best = null, near = reach;
+    for (const c of cities) if (c.ok) { const d = Math.hypot(c.at.x - x, c.at.y - y); if (d < near) { near = d; best = c.id; } }
+    return best;
+  }
+  const spread = () => { const [a, b] = [...fingers.values()]; return Math.hypot(a[0] - b[0], a[1] - b[1]) || 1; };
+  canvas.addEventListener('pointerdown', (e) => {
+    if (!map || e.button) return;
+    fingers.set(e.pointerId, [e.clientX, e.clientY]); canvas.setPointerCapture(e.pointerId); hold();
+    if (fingers.size === 2) { pinch = { d: spread(), z: aim }; drag = null; } else drag = { x: e.clientX, y: e.clientY, far: 0, t: e.timeStamp };
+    canvas.classList.add('grabbing'); wake();
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    if (!map) return;
+    if (fingers.has(e.pointerId)) fingers.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pinch && fingers.size === 2) { setZoom(pinch.z * spread() / pinch.d, true); return; }
+    if (!drag) { if (e.pointerType === 'mouse') { const id = pick(e, 15); if (id !== over) { over = id; light(); canvas.classList.toggle('over', !!id); id ? clearTimeout(idleT) : rest(); if (id) idle = false; wake(); } } return; }
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y, k = 60 / (R * zoom), dt = Math.max(8, e.timeStamp - drag.t) / 1000;
+    rot = [rot[0] + dx * k, clamp(rot[1] - dy * k, -75, 75)];
+    spin = [clamp(.6 * spin[0] + .4 * dx * k / dt, -130, 130), clamp(.6 * spin[1] - .4 * dy * k / dt, -45, 45)];
+    drag = { x: e.clientX, y: e.clientY, far: drag.far + Math.hypot(dx, dy), t: e.timeStamp };
+    if (drag.far > 5) over = null;
+    wake();
+  });
+  function release(e, tap) {
+    const was = drag;
+    fingers.delete(e.pointerId); if (fingers.size < 2) pinch = null;
+    if (fingers.size) return;
+    drag = null; canvas.classList.remove('grabbing');
+    if (!was || was.far > 5) { if (calm || !was || e.timeStamp - was.t > 60) spin = [0, 0]; rest(); wake(); return; }
+    spin = [0, 0];
+    if (!tap) return;
+    const id = pick(e, e.pointerType === 'mouse' ? 15 : 24);
+    if (!id || id === only) { filter(null); rest(); return; }          // en el vacío, o en la misma ciudad: otra vez todo
+    over = null; filter(id); open(entries.find((li) => li.dataset.place === id));
+    if (matchMedia('(max-width: 900px)').matches) { const top = bar.getBoundingClientRect().top; if (top > innerHeight * .72) scrollBy({ top: top - innerHeight * .55, behavior: calm ? 'auto' : 'smooth' }); }
+  }
+  canvas.addEventListener('pointerup', (e) => release(e, true));
+  canvas.addEventListener('pointercancel', (e) => release(e, false));
+  canvas.addEventListener('pointerleave', () => { if (!drag && over) { over = null; light(); canvas.classList.remove('over'); rest(); wake(); } });
+  canvas.addEventListener('dblclick', (e) => { const p = projection?.invert(where(e)); if (p && isFinite(p[0]) && !pick(e, 15)) fly(p[0], p[1], aim * 2); });
+  let told = false;
+  canvas.addEventListener('wheel', (e) => {
+    if (e.ctrlKey || e.metaKey) { e.preventDefault(); setZoom(aim * Math.exp(-e.deltaY * .01)); return; }
+    if (told) return; told = true;                                     // se avisa una vez, sin frenar la página
+    const n = $('[data-note="wheel"]'); n.classList.add('show'); setTimeout(() => n.classList.remove('show'), 1400);
+  }, { passive: false });
+  canvas.addEventListener('keydown', (e) => {
+    const step = { ArrowLeft: [-8, 0], ArrowRight: [8, 0], ArrowUp: [0, 6], ArrowDown: [0, -6] }[e.key];
+    if (step) { hold(); rot = [rot[0] + step[0] / zoom, clamp(rot[1] + step[1] / zoom, -75, 75)]; rest(); wake(); }
+    else if (e.key === '+' || e.key === '=') setZoom(aim * 1.5);
+    else if (e.key === '-') setZoom(aim / 1.5);
+    else if (e.key === '0') setZoom(1);
+    else return;
+    e.preventDefault();
+  });
+  $('.worlds-zoom').addEventListener('click', (e) => { const z = e.target.closest('[data-zoom]')?.dataset.zoom; if (z) { idle = false; spin = [0, 0]; setZoom(z === 'in' ? aim * 1.7 : z === 'out' ? aim / 1.7 : 1); } });
+
+  /* ── carga ──────────────────────────────────────────────────────────────── */
+  const script = (src) => new Promise((yes, no) => document.head.append(Object.assign(document.createElement('script'), { src, onload: yes, onerror: no })));
+  async function atlas(detail) {
+    await script(MAP(detail)); const w = window.ATLAS[detail];      // como script y no con fetch: así el globo funciona también al abrir el fichero con doble clic
+    return { land: topojson.feature(w, w.objects.land), borders: topojson.mesh(w, w.objects.countries, (a, b) => a !== b) };
+  }
+  function detail() { if (asked) return; asked = true; atlas('50m').then((m) => { fine = m; wake(); }).catch(() => {}); }   // el mapa fino, solo si alguien se acerca
+  async function start() {
+    for (const l of LIBS) await script(VENDOR + l);
+    projection = d3.geoOrthographic().clipAngle(90).precision(.5); path = d3.geoPath(projection, ctx);
+    grid = d3.geoGraticule10(); gridFine = d3.geoGraticule().step([5, 5])();
+    const from = [home.lon, home.lat];
+    arcs = cities.filter((c) => !c.home).map((city) => { const to = [city.lon, city.lat], d = d3.geoDistance(from, to); return { city, way: d3.geoInterpolate(from, to), high: .02 + .15 * d / Math.PI, d }; }).sort((a, b) => a.d - b.d);
+    const m = await atlas('110m');
+    colors(); size(); map = m; wake();
+    new ResizeObserver(() => { if (canvas.clientWidth !== W) repaint(); }).observe(canvas);
+    new MutationObserver(() => [0, 120, 600].forEach((ms) => setTimeout(repaint, ms))).observe(document.body, { attributes: true, attributeFilter: ['class'] });   // al cambiar de tema
+  }
+  const near = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; near.disconnect(); start().catch(() => $('[data-note="error"]').classList.add('show')); }, { rootMargin: '600px' });
+  near.observe(canvas);
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; wake(); }, { threshold: .15 }).observe(canvas);
+})();
+</script>

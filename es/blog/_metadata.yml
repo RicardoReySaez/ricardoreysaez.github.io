@@ -1,0 +1,21 @@
+# Lo común a todos los posts en castellano. En inglés: blog/_metadata.yml
+author:
+  - name: { given: Ricardo, family: Rey-Sáez }
+    url: https://ricardoreysaez.github.io
+    affiliation: Universidad Autónoma de Madrid
+    orcid: 0000-0001-6739-2035
+date-format: "D [de] MMMM [de] YYYY"
+toc: true
+toc-title: "En esta página"
+toc-depth: 3
+license: "CC BY-SA"
+citation: true
+google-scholar: true
+anchor-sections: true
+body-classes: post-page
+code-overflow: wrap
+template-partials: [../../_templates/title-block.html]
+html-math-method: { method: katex, url: "" }     # las pinta scripts/post-render.ts al construir la web: el navegador no carga nada
+grid: { sidebar-width: 0px, body-width: 720px, margin-width: 260px }
+knitr:
+  opts_chunk: { dev: svglite, dev.args: { fix_text_size: false, bg: transparent }, fig.width: 6.2, fig.height: 3.5 }

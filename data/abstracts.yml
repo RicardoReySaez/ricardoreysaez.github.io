@@ -1,0 +1,196 @@
+# RESÚMENES · uno por publicación, con el mismo id que en publications.yml
+# Salen al pulsar «Abstract». Si falta alguno, ese botón no aparece.
+# Descargados el 13/12/2026 de Crossref y PubMed, en el idioma original. Para añadir uno, copia el formato:
+#
+# mi-articulo: >-
+#   El texto, en una o varias líneas, con dos espacios delante.
+
+unified-framework: >-
+  To address Cronbach’s longstanding call to unify experimental and correlational psychology, hierarchical factor
+  models (HFMs) have emerged as a promising approach to estimate individual differences while accounting for
+  trial-level noise. As formalized by Rouder et al. (2025), this framework assumes Gaussian response times and
+  operates in raw units. Here, we generalize this framework by introducing the standardized generalized HFM
+  (GenHFM), which incorporates two natural extensions: Explicitly modeling asymmetric distributions and
+  implementing a fully standardized latent structure. First, modeling asymmetry allows us to capture the true
+  shape of response times and, crucially, quantify the bias introduced by fitting Gaussian HFMs to skewed data.
+  Second, the standardized parameterization ensures transparent prior specification and facilitates the analysis
+  of factor loadings, enabling researchers to directly compare the degree of association between experimental
+  effects and common factors, regardless of their original metrics. Consequently, this allows researchers to
+  evaluate the discriminative capacity of each task regarding the latent process, mirroring the assessment of
+  construct validity in classical psychometrics within experimental settings. We conducted a simulation study
+  showing that Gaussian HFMs can underestimate true correlations by up to 50%, whereas GenHFM yields unbiased and
+  more efficient estimates. Finally, we reanalyze data from two published studies using executive control tasks to
+  illustrate the empirical application of these models. Furthermore, we show that GenHFM achieves better
+  predictive accuracy than alternative models typically used in the field.
+
+pavlovian-biases: >-
+  Cues that signal reward can become motivational magnets, capturing attention automatically even when doing so
+  runs counter to our goals. Once established, these Pavlovian attentional biases persist even when they no longer
+  predict reward, which has been interpreted as an inflexible form of attentional sign-tracking. Here, we asked
+  whether explicit knowledge can nonetheless update such biases by examining their time course after a reversal of
+  stimulus–reward contingencies. Across three experiments (N = 216), two of them preregistered, verbal
+  instructions about the reversal effectively abolished the bias at the onset of the reversal stage, both with
+  (Experiment 1) and without (Experiment 2a) trial-by-trial reward feedback. In contrast, when participants were
+  not informed of the reversal but received feedback (Experiment 2b), the bias persisted over the same initial
+  blocks and was only gradually reversed through experience, and the extent of this reversal was associated with
+  participants’ awareness of the new contingencies. Computational modeling of a previously published dataset
+  further suggests that explicit knowledge about the reversal prompted an immediate, model-based revaluation of
+  the stimuli’s learned values. These findings show that reversal instructions can modulate previously acquired
+  Pavlovian attentional biases, and suggest that these biases, even if expressed automatically, are not
+  necessarily independent of explicit knowledge.
+
+multilevel-sdt: >-
+  To test for unconscious processing, researchers typically compare measures of a stimulus’s influence on behavior
+  with measures of awareness of that stimulus. Three common hypotheses are often tested: whether influence is
+  significant while awareness is not (group-level dissociation), whether both measures are independent across
+  participants (correlation), or whether influence persists when awareness is extrapolated to be zero (regression
+  intercept). Conventional analyses suffer from three well-known methodological limitations: First, both measures
+  often differ in scale and number of trials, complicating meaningful comparisons of their relative sensitivities.
+  Second, analyses based on participant-level sensitivities ignore measurement error, which attenuates
+  correlations and inflates regression intercepts, leading to misleading evidence for unconscious processing.
+  Third, the correlation hypothesis requires evidence of null association, but conventional significance tests
+  provide limited evidence for the absence of an effect. To address these problems, we introduce a multilevel
+  signal detection theory (SDT) model that jointly analyzes trial-level responses from both measures and allows
+  all three hypotheses to be tested directly while accounting for measurement error. The model supports both
+  frequentist and Bayesian estimation, allowing researchers to run non-superiority tests and quantify evidence for
+  null hypotheses using Bayes factors. We illustrate this approach through reanalyses of three published studies
+  on unconscious processing. The {uSDT} R package provides an accessible way to fit the joint multilevel SDT model
+  and evaluate all three hypotheses more rigorously.
+
+multisite-power: >-
+  Multisite collaborations are increasingly common in psychological science. Planning a multisite study with
+  repeated measures involves more than deciding how many participants to recruit. Researchers must also determine
+  how many sites to include and how many observations to collect from each participant. These decisions become
+  particularly challenging when the experimental effect may vary across both participants and sites.
+  Unfortunately, most widely used power analysis tools do not accommodate the complexity of these structures. In
+  this tutorial, we provide a practical introduction to multilevel power analysis for three-level multisite
+  studies. We first discuss how to identify and model the effect of interest, accounting for different sources of
+  heterogeneity and the population to which researchers intend to generalize their findings. We then demonstrate
+  how to estimate statistical power through simulation using {simr} and how to optimize the number of trials,
+  participants, and sites using {mlpwr}, considering their relative costs. Finally, we illustrate how to explore
+  alternative assumptions about effect size and between-site heterogeneity, verify the power of the selected
+  architecture, assess estimation precision, and calculate the minimum detectable effect size. The accompanying R
+  code provides an adaptable workflow to help researchers plan multisite studies that balance their inferential
+  goals with their available resources.
+
+rotation-algorithm: >-
+  Posterior samples of factor loadings in Bayesian exploratory factor analysis are not directly comparable across
+  Markov Chain Monte Carlo (MCMC) iterations due to rotational indeterminacy. As a result, their posterior means
+  are typically close to zero because they cancel across rotationally equivalent orientations, yielding
+  uninterpretable factor loading estimates. Alignment-based post-processing is therefore required, but existing
+  approaches face a trade-off: exact alignment methods do not scale well beyond low-dimensional settings, whereas
+  scalable alternatives rely on approximations that can reduce accuracy. We introduce an efficient version of the
+  Rotation-Sign-Permutation (RSP) algorithm of Papastamoulis and Ntzoufras (2022) that overcomes these limitations
+  by making exact alignment scalable to a large number of factors. Simulations and empirical examples demonstrate
+  that this algorithm achieves higher alignment accuracy in high-dimensional settings with negligible
+  computational overhead. An optimized C++ implementation is available in the open-source R package BayesianEFA.
+
+unconscious-wm-multisite: >-
+  Although in recent years some studies have found evidence suggesting that working memory (WM) may operate on
+  unconscious perceptual contents, decisive demonstrations of the existence of unconscious WM are lacking. In the
+  present Registered Report, we replicate the first study on this topic by Soto et al. (Working memory without
+  consciousness. Curr Biol 2011; 21:R912–3): a visual discrimination task asking participants to report the
+  direction in which a subliminal Gabor grating was rotated after a 2-s delay. We acquired a multisite sample from
+  19 laboratories, with a larger number of participants (N = 531) and trials (720 in two sessions) than those
+  typically used in previous studies. As a result, a large-sample, international, and open-access dataset is now
+  available for researchers and future analyses. Furthermore, some minimal baseline requirements were guaranteed
+  for the experimental task (i.e. number of valid trials, motivation, and consistent labels for the Perceptual
+  Awareness Scale). The results showed (1) above-chance WM performance in cue-present trials reported as unseen
+  (.55 accuracy), (2) a significant positive correlation between WM performance and cue detection sensitivity (r
+  = .228), and (3) a significant above-chance intercept in the regression of performance on sensitivity (β₀ = .521).
+  These findings suggest that WM can operate on unconscious representations, although it remains positively
+  associated with perceptual sensitivity. Crucially, because measurement error could compromise the interpretation
+  of these three results, we provide evidence for our measures’ excellent reliability and, more fundamentally, for
+  their validity.
+
+school-well-being: >-
+  Understanding how young children experience well-being at school is essential for designing responsive and
+  developmentally appropriate educational practices. Despite increasing interest in school well-being, research
+  capturing children’s own perspectives in preschool and early primary education remains scarce. This study
+  presents the Children’s Voices on School Well-Being (CV-SWB), designed to access young children’s school-related
+  experiences through individually administered interviews combining brief structured items and open-ended
+  justifications. A total of 548 children aged 3 to 12 participated. Quantitative responses indicated a set of
+  school well-being dimensions reflecting key aspects of children’s experiences of belonging and fairness, school
+  liking, daily peer interactions, adult care, and experiences of conflict. These dimensions showed a broadly
+  comparable structure across gender and age groups, suggesting that core aspects of school well-being can be
+  meaningfully identified from early childhood, even if their psychological meaning may continue to evolve across
+  development. Qualitative analyses of children’s narratives further enriched the interpretation of these domains,
+  highlighting how young learners articulate relational, emotional, and contextual aspects of school life. This
+  study contributes to early childhood research by providing a developmentally appropriate and feasible approach
+  to accessing young children’s perspectives on school well-being within educational settings.
+
+positive-affect-esm: >-
+  Decreased levels of positive affect (PA) are a hallmark of depression. Current models propose as potential main
+  mechanisms a dysfunctional use of emotion regulation (ER) strategies (i.e. dampening, positive rumination), and
+  a maladaptive activation of pro-hedonic goals. However, the role of these mechanisms in PA in daily life remains
+  understudied. We used a 10-day ESM design to assess how these mechanisms influence each other and contribute to
+  depressive symptomatology-related low momentary PA in 139 individuals. Higher depressive symptoms were
+  associated with lower PA, pro-hedonic goals, more frequent use of positive rumination, and higher use of
+  dampening. Further, experiencing higher levels of PA predicted lower following time point use of dampening in
+  individuals with higher symptoms. Finally, using positive rumination was more beneficial (i.e. predicted higher
+  PA increases one moment later) for individuals with higher symptomatology. Our findings suggest that
+  moment-to-moment changes in PA daily life are affected by, and have an effect on, both pro-hedonic goals and the
+  use of dampening and positive rumination, highlighting specific cognitive-affective mechanisms that should be
+  considered when designing interventions aimed at improving low PA characterising depression symptomatology.
+
+partner-violence-invariance: >-
+  Objective: Attitudes justifying intimate partner violence against women (IPVAW) contribute to its persistence,
+  and cross-national research on these attitudes can provide a window into the normative context of IPVAW and a
+  key indicator to monitor global progress in preventing IPVAW. Monitoring cross-national attitudes about IPVAW
+  requires psychometrically comparable cross-national data. Hence, assessing the measurement invariance of
+  available attitudinal items is key to make unbiased comparisons. Method: This study draws on data from 126,858
+  women 15–49 years who participated in the United Nations Children’s Fund Multiple Indicator Cluster Surveys
+  (MICS) in 12 Latin-American and Caribbean (LAC) countries between 2013 and 2020. We use exact and approximate
+  invariance methods to assess the cross-country measurement invariance of five items designed to measure
+  attitudes justifying IPVAW. Results: Items were approximately invariant across included countries. Attitudinal
+  scores derived from the alignment optimization (approximate invariance) model rank the countries in four blocks
+  based on paired comparisons of latent mean attitudes. In relative terms, women in Guyana had the highest levels
+  of IPVAW justification, and women in Costa Rica, Mexico, Dominican Republic, and Cuba had the lowest levels of
+  IPVAW justification. Conclusions: This study confirms that MICS items to measure IPVAW attitudes are
+  approximately invariant in national samples of reproductive age women in 12 LAC countries. The analysis shows
+  the appropriate analytical steps to assess and to ensure cross-national comparability of these items and
+  represents an important first step in efforts to monitor global progress in preventing IPVAW with robust survey
+  measures of attitudes justifying this type of violence.
+
+perinatal-depression: >-
+  Objective: The aim of this research was to study the ways in which problems of adaptation to pregnancy influence
+  the development of symptoms of perinatal depression via the presence of brooding and low maternal-fetal bonding,
+  in addition to other risk factors previously established in the literature. Study design: Representative sample
+  of pregnant women in the third trimester of gestation (N = 594) completed an online survey that included
+  sociodemographic data and measures of perinatal depression, adjustment to pregnancy, bonding, and brooding.
+  Other risk factors were also assessed as covariates, such as previous history of depression, generalized
+  anxiety, perceived social support, and experience of stressful life events. Descriptive and correlational
+  analyses were performed on the scores obtained by the subjects with the different instruments. A path model was
+  formulated to establish the pathways through which adjustment influences perinatal depression symptomatology. On
+  the one hand, the presence of brooding (worst adjustment to pregnancy → high brooding → perinatal depression
+  symptomatology), and on the other hand, the quality of maternal-fetal bonding (worst adjustment to pregnancy →
+  poor quality fetal-maternal bonding → perinatal depression symptomatology) would act as a mediator. Results: The
+  factors proposed by the literature were predictive of perinatal depressive symptomatology and the quality of
+  adjustment to pregnancy. Problems adjusting to changes during pregnancy and experiencing it unsatisfactorily may
+  predict individual differences in perinatal depressive symptoms. Significantly, this relationship was mediated
+  by two key factors, the presence of brooding and low quality of the maternal-fetal bond. Conclusion: Our results
+  provide evidence in favor of the existence of multiple paths through which difficulties in adapting to pregnancy
+  can favor the occurrence of higher levels of perinatal depressive symptoms and identify new avenues for
+  developing research in this area and preventive interventions empirically informed.
+
+seven-wonderings: >-
+  The irruption of Large Language Models (LLMs) in our daily lives has opened up an intriguing future for the
+  course of psychometrics. We give a glimpse of that future through our seven “wonderings” of LLMs: a series of
+  wanderings on how current LLMs can instill wonder in researchers and professionals by assisting them in each
+  step of the design, refinement, and analysis of psychometric tools. Using GPT-4 as illustration, we have tried
+  to answer what are the capabilities of LLMs as item designers and format generators, as reviewers and
+  respondents, and as data analysts and results interpreters. We interacted with the LLM applying a systematic
+  prompt scheme, evidencing the peaks and pitfalls of its responses when addressing psychometric tasks. Finally,
+  we provide some thoughts and guidelines about the validity of the uses LLMs responses can offer, and how to
+  study and perform such validation process.
+
+replica-validacion-cruzada: >-
+  La práctica de validación cruzada sobre una misma muestra es un procedimiento habitual en la investigación
+  aplicada, y se sugiere que no debe ser aplicada porque el contraste que se está realizando finalmente no es el
+  adecuado. Es cierto que su aplicación conlleva ciertas consecuencias, pero ahondar en ellas puede ser más
+  beneficioso que intentar establecer reglas de oro. El conocimiento en profundidad de qué se está utilizando para
+  conseguir un determinado objetivo de investigación (funcionalidad y limitaciones) unido al contexto habitual en
+  investigación aplicada (escasez de recursos) puede ayudar a los investigadores a ver hasta dónde pueden llevar
+  sus conclusiones. Por tanto, en lugar de «validación cruzada: sí o no», se plantean algunos aspectos que deben
+  tenerse en consideración, siendo finalmente obligación del investigador aplicado el justificar adecuadamente la
+  ejecución de una validación cruzada en la misma muestra.

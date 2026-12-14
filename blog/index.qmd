@@ -1,49 +1,24 @@
 ---
 title: "The Uncertainty Notebook"
-description: |
-  A personal blog for the things I learn, mostly about R, modelling, and statistical thinking.<br>
-author: []
-affiliations: []
+description: "A personal blog for the things I learn, mostly about R, modelling, and statistical thinking."
+body-classes: blog-page
 listing:
-  contents:
-    - "**/index.qmd"
+  id: posts
+  contents: "*/index.qmd"
+  template: ../_templates/posts.ejs
   sort: "date desc"
-  type: default
-  categories: true
-  feed: true
-  sort-ui: false
-  filter-ui: false
-  fields: [title, author, categories, date, image, subtitle]
-citation: false
+  fields: [title, subtitle, date, categories, image]
+  feed: { type: partial }
 toc: false
-comments: false
-format:
-  html:
-    page-layout: full
-title-block-banner: false
-
-header-includes: |
-  <link rel="stylesheet" href="../assets/listing-default.css">
-  <style>
-    /* Oculta cualquier bloque de metadatos del título (Author/Affiliation/Date) */
-    .quarto-title-meta,
-    .quarto-title .quarto-title-meta,
-    .quarto-title > .quarto-title-meta,
-    dl.quarto-title-meta { 
-      display: none !important; 
-      visibility: hidden !important;
-    }
-    /* Por si el parcial deja un dt suelto con "Author" */
-    .quarto-title-block dl.quarto-title-meta dt,
-    .quarto-title-block .quarto-title-meta dt { 
-      display: none !important; 
-    }
-  </style>
-
-resources:
-  - ../assets/listing-default.css
+citation: false
+appendix-style: none
+google-scholar: false
+author: []
+grid: { body-width: 1040px, margin-width: 60px }
+aliases: [/research/index.html]
 ---
 
+::: {#posts}
+:::
 
-
-## Posts
+[RSS](index.xml){.feed}

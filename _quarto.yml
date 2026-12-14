@@ -1,155 +1,92 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  Web de Ricardo Rey-Sáez · v2
+#  Configuración común. Los perfiles añaden lo propio de cada sitio:
+#    _quarto-staging.yml     web de pruebas (sin indexar, con aviso)
+#    _quarto-production.yml  web definitiva (Google Analytics)
+#  En local, `quarto preview` usa solo este fichero.
+# ─────────────────────────────────────────────────────────────────────────────
+
 project:
   type: website
-  output-dir: docs
+  output-dir: _site
+  render:
+    - "**/*.qmd"            # solo páginas .qmd: PLAN.md, LEEME.md y propuestas/ no se publican
   resources:
-    - assets/**
-    - logosRRS/**
-    - "Model diagrams/**"
+    - assets/icons/**
+    - assets/logo/**
+    - assets/img/**
+    - assets/logos/**
+    - assets/fonts/**
+    - assets/vendor/**         # el mapa del globo y las bibliotecas que lo leen
+  pre-render:
+    - scripts/check-data.ts    # comprueba data/*.yml: si hay un error, lo explica y no renderiza
+    - scripts/build-data.ts    # prepara data/_build/ para las plantillas de _templates/
+  post-render:
+    - scripts/post-render.ts   # sello en línea, cabecera en español y botón EN/ES
+
+lang: en
 
 website:
   title: "Ricardo Rey-Sáez"
+  description: "Psychometrics, Bayesian statistics and individual differences in experimental psychology."
   site-url: https://ricardoreysaez.github.io/
-  google-analytics: "G-EX8XBWJEYL"
+  favicon: assets/logo/rrs-seal.svg
   open-graph: true
   search: true
-  page-navigation: true
+  page-navigation: false
   back-to-top-navigation: true
-  favicon: logosRRS/favicon-192.png
 
   navbar:
-    logo: logosRRS/navbar_light.svg
+    logo: assets/logo/rrs-seal.svg
+    logo-alt: "Home"
     title: "Ricardo Rey-Sáez"
-    right: 
-      - href: index.qmd
-        text: "{{< iconify f7 house-fill >}} Home"
+    collapse-below: lg
+    right:
       - href: about/index.qmd
-        text: "{{< iconify game-icons throne-king >}} About"
+        text: About
+      - href: publications/index.qmd
+        text: Publications
+      - href: software/index.qmd
+        text: Software
       - href: CV/index.qmd
-        text: "{{< iconify pepicons-pop cv >}} CV"
+        text: CV
       - href: blog/index.qmd
-        text: "{{< iconify carbon qq-plot >}} Blog"
-      - href: research/index.qmd
-        text: "{{< iconify iconoir brain-research >}} Research"
+        text: Blog
 
-  page-footer:  
-    left: >-
-      &#169; 2025 Ricardo Rey-Sáez &#8729; Made with ❤️, ChatGPT and <a href="https://quarto.org" target="_blank" rel="noopener">Quarto</a>
-    center: |
-      <a class="link-dark me-1" href="https://orcid.org/0000-0001-6739-2035" title="ORCID" target="_blank" rel="noopener">{{< iconify fa6-brands orcid >}}</a>
-      <a class="link-dark me-1" href="https://github.com/rreysa" title="GitHub" target="_blank" rel="noopener">{{< iconify fa6-brands github >}}</a>
-      <a class="link-dark me-1" href="https://www.researchgate.net/profile/Ricardo-Rey-Saez" title="ResearchGate" target="_blank" rel="noopener">{{< iconify fa6-brands researchgate >}}</a>
-      <a class="link-dark me-1" href="https://x.com/RicardoRey_95" title="Twitter/X" target="_blank" rel="noopener">{{< iconify fa6-brands twitter >}}</a>
-      <a class="link-dark me-1" href="https://bsky.app/profile/ricardoreysaez.bsky.social" title="Bluesky" target="_blank" rel="noopener">{{< iconify fa6-brands bluesky >}}</a>
-      <a class="link-dark me-1" href="https://www.youtube.com/@psicometries" title="YouTube" target="_blank" rel="noopener">{{< iconify fa6-brands youtube >}}</a>
-      <a class="link-dark me-1" href="https://scholar.google.com/citations?user=SxTNYh4AAAAJ&hl" title="Google Scholar" target="_blank" rel="noopener">{{< iconify academicons google-scholar >}}</a>
+  page-footer:
+    left: "© 2026 Ricardo Rey-Sáez"
+    center: >-
+      <nav class="social" aria-label="Elsewhere" data-es-aria="En otros sitios">
+      <a href="https://orcid.org/0000-0001-6739-2035" target="_blank" rel="noopener me" aria-label="ORCID" title="ORCID"><span class="ico ico-orcid"></span></a>
+      <a href="https://scholar.google.com/citations?user=SxTNYh4AAAAJ" target="_blank" rel="noopener me" aria-label="Google Scholar" title="Google Scholar"><span class="ico ico-googlescholar"></span></a>
+      <a href="https://github.com/RicardoReySaez" target="_blank" rel="noopener me" aria-label="GitHub" title="GitHub"><span class="ico ico-github"></span></a>
+      <a href="https://www.researchgate.net/profile/Ricardo-Rey-Saez" target="_blank" rel="noopener me" aria-label="ResearchGate" title="ResearchGate"><span class="ico ico-researchgate"></span></a>
+      <a href="https://bsky.app/profile/ricardoreysaez.bsky.social" target="_blank" rel="noopener me" aria-label="Bluesky" title="Bluesky"><span class="ico ico-bluesky"></span></a>
+      <a href="https://x.com/RicardoRey_95" target="_blank" rel="noopener me" aria-label="X (Twitter)" title="X (Twitter)"><span class="ico ico-x"></span></a>
+      <a href="https://www.youtube.com/@psicometries" target="_blank" rel="noopener me" aria-label="YouTube" title="YouTube"><span class="ico ico-youtube"></span></a>
+      <a href="mailto:ricardoreysaez95@gmail.com" aria-label="Email" data-es-aria="Correo electrónico" title="Email" data-es-title="Correo electrónico"><span class="ico ico-mail"></span></a>
+      </nav>
+    right: >-
+      <span data-es="Hecho con">Made with</span>
+      <a href="https://quarto.org" target="_blank" rel="noopener">Quarto</a>
 
-format: 
+format:
   html:
     theme:
-      light:
-        - cosmo
-        - assets/RRS-theme.scss
-        - assets/colors-light.scss
-        - assets/fonts.scss
-      dark: 
-        - cosmo
-        - assets/RRS-theme.scss
-        - assets/colors-dark.scss
-        - assets/fonts.scss
-    code-link: true
-    pagetitle: "{{< meta title >}}"
-    lightbox: true
+      light: [assets/scss/light.scss, assets/scss/base.scss]
+      dark: [assets/scss/dark.scss, assets/scss/base.scss]
+    css: [assets/css/fonts.css, assets/css/icons.css, assets/css/lists.css, assets/css/cv.css, assets/css/home.css, assets/css/plates.css, assets/css/worlds.css, assets/css/blog.css]
+    toc: false
+    html-math-method: mathml      # las fórmulas las pinta el navegador: nada que descargar
+    smooth-scroll: true
+    link-external-newwindow: true
     include-in-header:
       - text: |
-          <script type="application/ld+json">
-          {
-            "@context": "https://schema.org",
-            "@type": "WebSite",
-            "name": "Ricardo Rey-Sáez",
-            "alternateName": "Ricardo Rey Saez",
-            "url": "https://ricardoreysaez.github.io/"
-          }
-          </script>
+          <link rel="preload" href="/assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+          <link rel="preload" href="/assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
+      - file: assets/js/theme.html      # el tema, según la hora
     include-after-body:
-      - text: |
-          <script>
-          (function () {
-            function setup() {
-              // Contenedor del botón de cambio de tema
-              const wrap = document.querySelector('.quarto-color-scheme-toggle');
-              if (!wrap || wrap.querySelector('iconify-icon')) return;
-    
-              // Inserta directamente los iconos dentro del botón
-              wrap.innerHTML = `
-                <span class="q-scheme-icons" aria-hidden="true">
-                  <iconify-icon class="icon-sun"  icon="lucide:sun"  width="22" height="22"></iconify-icon>
-                  <iconify-icon class="icon-moon" icon="lucide:moon" width="22" height="22"></iconify-icon>
-                </span>`;
-    
-              // Actualiza visibilidad según modo actual
-              updateIcons();
-    
-              // Escucha cambios de tema
-              wrap.addEventListener('click', () => {
-                setTimeout(updateIcons, 20); // pequeño retardo para transición
-              });
-            }
-    
-            // Muestra/oculta los iconos según el tema activo
-            function updateIcons() {
-              const isDark = document.body.classList.contains('quarto-dark');
-              const sun  = document.querySelector('.q-scheme-icons .icon-sun');
-              const moon = document.querySelector('.q-scheme-icons .icon-moon');
-              if (!sun || !moon) return;
-              sun.style.opacity  = isDark ? 0 : 1;
-              moon.style.opacity = isDark ? 1 : 0;
-            }
-    
-            // Ejecutar al cargar la página
-            (document.readyState === 'loading')
-              ? document.addEventListener('DOMContentLoaded', setup)
-              : setup();
-          })();
-          </script>
-    
-          <style>
-          /* Contenedor general del botón */
-          .navbar .quarto-color-scheme-toggle {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0 .2rem;
-            cursor: pointer;
-            position: relative;
-            top: 4px;
-          }
-    
-          /* Contenedor interno de los iconos */
-          .q-scheme-icons {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            width: 1.1rem;
-            height: 1.6rem;
-            transform: translateY(2px);
-          }
-    
-          /* Iconos centrados con transición */
-          .q-scheme-icons iconify-icon {
-            position: absolute;
-            line-height: 1;
-            vertical-align: middle;
-            transition: opacity .25s ease;
-          }
-    
-          /* Sol y luna por defecto */
-          .q-scheme-icons .icon-sun  { opacity: 1; }
-          .q-scheme-icons .icon-moon { opacity: 0; }
-    
-          /* En modo oscuro, intercambiar */
-          body.quarto-dark .q-scheme-icons .icon-sun  { opacity: 0; }
-          body.quarto-dark .q-scheme-icons .icon-moon { opacity: 1; }
-          </style>
-execute: 
-  freeze: auto
+      - file: assets/js/site.html
+
+execute:
+  freeze: auto   # los posts con R se ejecutan en tu ordenador; GitHub usa los resultados congelados

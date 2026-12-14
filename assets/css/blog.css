@@ -1,0 +1,97 @@
+/* El blog: el listado y los posts. Los colores salen de los temas (light.scss / dark.scss), más los de aquí, que comparten
+   las ecuaciones, las palabras en color y las figuras de R (scripts/lib/posts.ts dice cuál es cuál). */
+body {              /* azul · naranja · morado · verde · rojo, y un azul en cinco pasos */
+  --p1: #1E5BB8; --p2: #A85B00; --p3: #7347B8; --p4: #12805C; --p5: #A8201A;
+  --r1: #84A9E4; --r2: #5C8FDC; --r3: #2F6BC8; --r4: #1B4C9A; --r5: #14306B;
+}
+body.quarto-dark {
+  --p1: #6B9BF2; --p2: #E0984A; --p3: #B095EE; --p4: #43B48C; --p5: #F2656E;
+  --r1: #35599C; --r2: #4C7ACB; --r3: #6B9BF2; --r4: #9BBDF8; --r5: #D5E3FD;
+}
+
+/* ── Listado ──────────────────────────────────────────────────────────────── */
+.posts { max-width: 1040px; }
+.post { display: grid; grid-template-columns: 178px minmax(0, 1fr) 300px; gap: 6px 34px; align-items: start; padding: 34px 0; border-top: 1px solid var(--line); position: relative; }
+.post + .post { border-top-style: dashed; }
+.post p { margin: 0; }
+.post .when { font: 500 .76rem/1.75 var(--f-mono); color: var(--ink-soft); padding-top: 7px; }
+.post .when time { display: block; color: var(--ink); }
+.post h2 { font: 650 1.65rem/1.2 var(--f-display); font-variation-settings: "SOFT" 100; margin: 0; padding: 0; border: 0; text-wrap: balance; }
+.post h2 a { color: var(--ink); text-decoration: none; transition: color .2s; }
+.post h2 a::after { content: ""; position: absolute; inset: 0; }                     /* toda la fila es el enlace */
+.post:hover h2 a { color: var(--accent); }
+.post .sub { margin-top: 10px; font-style: italic; color: var(--ink-soft); line-height: 1.5; }
+.post-tags { display: flex; flex-wrap: wrap; gap: 4px 16px; list-style: none; margin: 14px 0 0; padding: 0; font: 600 .68rem/1.6 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.post .cover { border-bottom: 1px solid var(--ink-soft); overflow: hidden; }
+.post .cover svg { display: block; width: 100%; height: auto; transform-origin: 50% 100%; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.post:hover .cover svg { transform: scaleY(1.06); }
+.feed { margin: 6px 0 40px; font: 500 .76rem/1.6 var(--f-mono); color: var(--ink-soft); }
+@media (max-width: 991.98px) {
+  .post { grid-template-columns: minmax(0, 1fr) 220px; }
+  .post .when { grid-column: 1 / -1; padding: 0; display: flex; gap: 16px; }
+}
+@media (max-width: 640px) {
+  .post { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 24px 0 28px; }
+  .post .cover { order: -1; }
+}
+
+.part { display: inline-block; text-wrap: balance; }          /* «¿Pregunta? Subtítulo»: cada parte, por su lado */
+
+/* ── Cabecera del post ────────────────────────────────────────────────────── */
+.post-head { margin-bottom: 2.4rem; }
+.post-page .post-head { padding-bottom: 1.6rem; border-bottom: 1px solid var(--line); }
+.post-meta { display: flex; flex-wrap: wrap; gap: 2px 18px; margin: 0 0 .9rem; font: 500 .78rem/1.6 var(--f-mono); color: var(--ink-soft); }
+.post-meta time { color: var(--accent); }
+.post-page #title-block-header .title { font-size: clamp(2rem, 4.2vw, 2.75rem); line-height: 1.12; margin: 0; text-wrap: balance; }
+.post-page .post-head .subtitle { margin: .9rem 0 0; font-size: 1.16rem; line-height: 1.5; font-style: italic; color: var(--ink-soft); }
+.post-page #title-block-header .description { margin-top: 1.3rem; font-style: normal; font-size: .98rem; line-height: 1.6; }
+.post-page .post-head .post-tags { margin-top: 1.3rem; }
+
+/* ── Texto del post ───────────────────────────────────────────────────────── */
+.post-page main { hyphens: auto; }
+.post-page main h2 { font-size: 1.6rem; margin-top: 2.6rem; padding-bottom: .35rem; border-bottom: 1px solid var(--line); }
+.post-page main h3 { font-size: 1.22rem; margin-top: 2rem; }
+.post-page main h4 { font-size: 1.04rem; margin-top: 1.7rem; }
+.post-page main :is(h2, h3, h4) { font-family: var(--f-display); text-wrap: balance; hyphens: none; }
+.post-page main u { text-decoration: none; background: linear-gradient(transparent 62%, var(--mark) 62%); }      /* el subrayado es marcador, no enlace */
+.post-page blockquote { margin: 1.5rem 0; padding: .1rem 0 .1rem 1.2rem; border-left: 2px solid var(--accent); font: 500 1.12rem/1.5 var(--f-display); color: var(--ink); }
+.post-page blockquote p { margin: 0; }
+.post-page .footnote-ref { text-decoration: none; }
+.math.display { display: block; overflow-x: auto; overflow-y: hidden; padding: .3rem 0; }
+.math .katex { font-size: 1.1em; }
+.math.display .katex-display { margin: .5em 0; }
+
+/* Código y resultados */
+.post-page main :not(pre) > code { font-size: .84em; padding: .12em .36em; border-radius: 5px; background: var(--surface); }
+.post-page div.sourceCode { margin: 1.4rem 0 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.post-page div.sourceCode pre { margin: 0; padding: 14px 16px; background: none; }
+.post-page pre.sourceCode, .post-page pre.sourceCode code { font-size: .8rem; line-height: 1.65; color: var(--ink); font-variant-ligatures: none; }     /* «<-» se ve como se escribe */
+.post-page .cell { margin-bottom: 1.6rem; }
+.post-page .cell-output-stdout pre, .post-page .cell-output-stdout code { font-size: .8rem; line-height: 1.6; color: var(--ink-soft); }
+.post-page .cell-output-stdout pre { margin: .5rem 0 0; padding: 4px 16px; border-left: 2px solid var(--line); background: none; overflow-x: auto; }
+code span.co { color: var(--ink-soft); font-style: italic; }
+code span:is(.kw, .cf) { color: var(--p3); font-weight: 600; }
+code span:is(.fu, .va) { color: var(--p1); }
+code span:is(.st, .ch, .ss) { color: var(--p4); }
+code span:is(.dv, .fl, .bn, .cn) { color: var(--p2); }
+code span:is(.at, .op, .sc, .ot, .bu, .ex) { color: var(--ink); }
+
+/* Figuras: el SVG va dentro de la página, con la letra de la web */
+.figure-r { display: block; width: 100%; height: auto; overflow: visible; }
+.figure-r :is(line, polyline, polygon, path, rect, circle) { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-miterlimit: 10; }
+@media (max-width: 640px) { .figure-r { --zoom: 1.35; } }
+.figure-r text { font-family: var(--bs-body-font-family); white-space: pre; }
+.post-page figure { margin: 0; }
+.post-page .cell:has(figure) { margin: 1.8rem 0 2rem; }
+.post-page figure p { margin: 0; }
+.post-page figcaption { margin-top: 10px; font-size: .9rem; font-style: italic; line-height: 1.5; color: var(--ink-soft); text-align: center; }
+
+/* Índice, licencia y cita */
+.post-page #TOC { font-size: .84rem; line-height: 1.4; }
+.post-page #TOC #toc-title { font: 600 .7rem/1.4 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
+.post-page #TOC .nav-link { color: var(--ink-soft); border-left: 1px solid var(--line); padding: .32rem 0 .32rem .9rem; }
+.post-page #TOC ul ul .nav-link { padding-left: 1.7rem; }
+.post-page #TOC .nav-link:is(.active, :hover) { color: var(--accent) !important; border-left-color: var(--accent); }
+.post-page #quarto-appendix.default { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .9rem; }
+.post-page #quarto-appendix.default h2 { font: 600 .7rem/1.8 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); border: 0; }
+.post-page #quarto-appendix.default pre.sourceCode { white-space: pre-wrap; overflow-wrap: anywhere; }

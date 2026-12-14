@@ -1,0 +1,51 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Claro = KH1 · «Islas del Destino, de día» (PLAN §4.1, D4)
+   Acento: Sabiduría (azul). El rojo solo como color de categoría.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/*-- scss:defaults --*/
+$rrs-bg:       #FBF7EE;   // arena / papel
+$rrs-surface:  #F3EBDB;   // arena mojada: paneles
+$rrs-ink:      #14213D;   // tinta marina
+$rrs-ink-soft: #4B5873;
+$rrs-line:     #DDD3C0;
+$rrs-blue:     #1E5BB8;   // Sabiduría ★ acento
+$rrs-red:      #C3242B;   // categoría (estancias), nunca acento
+$rrs-yellow:   #F4C430;   // marcador, docencia, corona (nunca texto)
+$rrs-green:    #11744B;   // Cura: contratos (categoría). Se distingue del resto también con daltonismo
+$rrs-silver:   #7C8798;   // detalles
+
+$body-bg:    $rrs-bg;
+$body-color: $rrs-ink;
+$link-color: $rrs-blue;
+$primary:    $rrs-blue;
+$secondary:  $rrs-ink-soft;
+$border-color: $rrs-line;
+$navbar-bg:  $rrs-bg;
+$navbar-fg:  $rrs-ink;
+$navbar-hl:  $rrs-blue;
+$footer-bg:  $rrs-bg;
+$footer-fg:  $rrs-ink-soft;
+$code-bg:    $rrs-surface;
+$code-color: #7A2E1F;
+
+/*-- scss:rules --*/
+:root {
+  color-scheme: light;
+  --bg: #{$rrs-bg};
+  --surface: #{$rrs-surface};
+  --ink: #{$rrs-ink};
+  --ink-soft: #{$rrs-ink-soft};
+  --line: #{$rrs-line};
+  --blue: #{$rrs-blue};
+  --red: #{$rrs-red};
+  --yellow: #{$rrs-yellow};
+  --green: #{$rrs-green};
+  --silver: #{$rrs-silver};
+  --accent: var(--blue);
+  --link: var(--blue);
+  --mark: color-mix(in srgb, var(--yellow) 50%, transparent);
+  --shadow: 0 1px 0 rgba(20, 33, 61, .06), 0 8px 24px -12px rgba(20, 33, 61, .25);
+  /* sello, variante «Claro A · Sobrio» (D5) */
+  --seal-bg: #FBF7EE; --seal-ring: #14213D; --seal-ghost: #1E5BB8; --seal-rho: #14213D; --seal-crown: #D9A21B;
+}

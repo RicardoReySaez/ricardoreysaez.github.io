@@ -1,0 +1,34 @@
+---
+pagetitle: "Sobre mí"
+description-meta: "Quién es Ricardo Rey-Sáez, y un globo con sus congresos, estancias y cursos."
+page-layout: full
+body-classes: about-page
+listing:
+  id: worlds-plate
+  contents: ../../data/_build/worlds.yml
+  template: ../../_templates/worlds.ejs
+  template-params: { lang: es }
+  sort: false
+include-after-body: ../../assets/js/worlds.html
+---
+
+::::: {.about-hero}
+::: {.portrait}
+![](../../assets/img/ricardo-rey-saez.jpg){alt="Ricardo, con el pelo rizado y gafas, con los brazos cruzados y una camiseta negra de Batman" width="720" height="717"}
+
+{{< include /_templates/_frame.qmd >}}
+:::
+
+::: {.about-text}
+# ¡Saludos, visitante! {.no-anchor}
+
+Soy doctorando en Psicología en la Universidad Autónoma de Madrid, donde me dedico a **desarrollar y validar modelos psicométricos para datos experimentales.** También disfruto mucho divulgando estadística para psicología.
+
+El giro de guion más inesperado de mi trayectoria es que, después de mucho tiempo como frecuentista, por fin me he rendido al **lado oscuro de la probabilidad: el bayesiano.**
+:::
+:::::
+
+## Por el mundo {#around-the-world .no-anchor}
+
+::: {#worlds-plate}
+:::
