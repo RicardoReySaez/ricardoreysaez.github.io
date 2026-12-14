@@ -47,5 +47,5 @@ $code-color: #7A2E1F;
   --mark: color-mix(in srgb, var(--yellow) 50%, transparent);
   --shadow: 0 1px 0 rgba(20, 33, 61, .06), 0 8px 24px -12px rgba(20, 33, 61, .25);
   /* sello, variante «Claro A · Sobrio» (D5) */
-  --seal-bg: #FBF7EE; --seal-ring: #14213D; --seal-ghost: #1E5BB8; --seal-rho: #14213D; --seal-crown: #D9A21B;
+  --seal-bg: #FBF7EE; --seal-ring: #14213D; --seal-ghost: #1E5BB8; --seal-rho: #14213D; --seal-crown: #D9A21B; --seal-fade: .33;
 }

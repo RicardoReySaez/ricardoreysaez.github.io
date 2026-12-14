@@ -47,6 +47,6 @@ $code-color: #F2A07B;
   --link: #{$rrs-link};
   --mark: color-mix(in srgb, var(--yellow) 28%, transparent);
   --shadow: 0 1px 0 rgba(0, 0, 0, .4), 0 10px 30px -12px rgba(0, 0, 0, .7);
-  /* sello, variante «Oscuro A · Plata» (D6) */
-  --seal-bg: #0C0E13; --seal-ring: #E8EBF0; --seal-ghost: #A2ABBB; --seal-rho: #F4F1E8; --seal-crown: #F2C14E;
+  /* sello, simétrico con el claro (D82): borde y ρ de la corona, en tinta; ρ y σ de detrás, en el color de acento */
+  --seal-bg: #0C0E13; --seal-ring: #E8EBF0; --seal-ghost: #EF4B55; --seal-rho: #E8EBF0; --seal-crown: #F2C14E; --seal-fade: .45;
 }

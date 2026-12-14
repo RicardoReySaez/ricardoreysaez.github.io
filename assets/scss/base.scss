@@ -41,6 +41,7 @@ a { text-underline-offset: .18em; text-decoration-thickness: from-font; }
   view-transition-name: seal;
 }
 .navbar-brand:hover .navbar-logo { transform: rotate(-12deg) scale(1.08); }
+.navbar-logo g[mask], .hero-seal g[mask] { mask: none; opacity: var(--seal-fade); }   // ρ y σ de detrás: la misma transparencia que daba la máscara, pero ajustable en cada tema y animable
 .navbar .seal-crown { transition: filter .4s; }
 .navbar-brand:hover .seal-crown { filter: drop-shadow(0 0 14px var(--seal-crown)); }
 .navbar-title {

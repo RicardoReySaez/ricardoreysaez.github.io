@@ -4,7 +4,6 @@
 .title-page { display: flex; flex-direction: column; align-items: center; text-align: center; }
 .hero { display: flex; flex-direction: column; align-items: center; }
 .hero-seal { width: clamp(78px, 12svh, 116px); height: auto; overflow: visible; margin-bottom: clamp(6px, 1.4svh, 14px); }
-.hero-seal g[mask] { mask: none; opacity: .33; }          /* lo mismo que hacía la máscara, pero así se puede encender */
 .hero-name { font-size: clamp(2.7rem, 7.4vw, 4.9rem); margin: 0 0 .5rem; }
 .hero-line { font: italic 400 clamp(1.08rem, 2.2vw, 1.3rem)/1.4 "Source Serif 4", Georgia, serif; color: var(--ink-soft); margin: 0 0 .15rem; text-wrap: balance; }
 .title-page .plate { width: 100%; margin-top: -6px; }
@@ -38,15 +37,16 @@
   .title-page .galton .plate-caption { flex: none; max-width: none; margin: 4px auto clamp(6px, 1.4svh, 16px); padding: 0 16px; }
 }
 
-/* Al entrar, siempre: el nombre, las dos líneas y el tablero ya están; el sello aparece con un desvanecimiento y se encienden
-   a la vez R y la ρ de atrás, R y la ρ de la corona, S y la σ. La clase .live la reinicia assets/js/home.html al volver atrás. */
+/* Al entrar, siempre: el nombre, las dos líneas y el tablero ya están; el sello aparece con un desvanecimiento y se enciende
+   cada inicial con su letra, que son del mismo color: Ricardo con la ρ de la corona; Rey y Sáez, con la ρ y la σ de detrás.
+   La clase .live la reinicia assets/js/home.html al volver atrás. */
 .live .hero-seal { animation: appear 1.6s cubic-bezier(.2, .7, .2, 1) backwards; }
 @keyframes appear { from { opacity: 0; filter: blur(9px); } }
 .live .ini { animation: lit-letter 2.3s ease-in-out var(--when); }
 .live .hero-seal path:is(.seal-ghost, .seal-rho) { animation: lit-fill 2.3s ease-in-out var(--when); }
 .live .hero-seal g[mask] { animation: lit-ghost 2.3s ease-in-out var(--when); }
-.hero-name > .ini, .hero-seal g[mask] ~ g[mask] { --when: 1.1s; }
-.hero-name em > .ini, .hero-seal .seal-rho { --when: 1.5s; }
+.hero-name > .ini, .hero-seal .seal-rho { --when: 1.1s; }
+.hero-name em > .ini, .hero-seal g[mask] ~ g[mask] { --when: 1.5s; }
 .hero-name em > .ini + .ini, .hero-seal g[mask] { --when: 1.9s; }
 @keyframes lit-letter { 30%, 62% { color: var(--seal-crown); text-shadow: 0 0 .32em color-mix(in srgb, var(--seal-crown) 60%, transparent); } }
 @keyframes lit-fill { 30%, 62% { fill: var(--seal-crown); } }
