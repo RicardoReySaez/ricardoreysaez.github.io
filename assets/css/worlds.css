@@ -1,26 +1,13 @@
 /* El globo y el cuaderno de bitácora de About. El globo lo dibuja assets/js/worlds.html con estos colores. */
 .worlds, .worlds-key { --k-talk: var(--blue); --k-visit: var(--red); --k-teaching: #D6990F; --k-training: var(--silver); }
-.worlds {            /* de día: mar azul claro, de atlas, tierra y soporte de marfil, y el latón del tablero de Galton */
-  --plate-hi: #FFFDF7; --plate-lo: #E6D8BE; --side: #B9A680; --edge: rgba(255, 255, 255, .85); --halo: #FFFDF7;
-  --shade: rgba(74, 56, 22, .42); --shade-soft: rgba(74, 56, 22, .26); --brass-hi: #FFEBB0; --brass: #DDA628; --brass-lo: #946A0C;
-  --sea-hi: #E6F0F8; --sea: #BDD4E7; --sea-lo: #83A7CA; --land-hi: #FFFDF7; --land-lo: #EBDFC9; --land-side: #B9A680;
-  --coast: rgba(90, 70, 30, .34); --grid: rgba(20, 33, 61, .10); --glare: rgba(255, 255, 255, .5); --night: rgba(20, 33, 61, .30);
-  /* cada color de la leyenda, con su luz y su sombra */
-  --talk-hi: #8FB6F2; --talk: #1E5BB8; --talk-lo: #123C80;
-  --visit-hi: #F3979B; --visit: #C3242B; --visit-lo: #7D1118;
-  --teaching-hi: #FFEBB0; --teaching: #DDA628; --teaching-lo: #946A0C;
-  --training-hi: #FFFFFF; --training: #8C96A8; --training-lo: #4E5869;
+.worlds {
+  --ocean: #DFEAF3; --ocean-deep: #BFD2E3; --land: #F4EBD8; --coast: #14213D; --crown: var(--seal-crown);
+  --glare: rgba(255, 255, 255, .5); --night: rgba(20, 33, 61, .20);
 }
 .quarto-dark .worlds, .quarto-dark .worlds-key { --k-teaching: var(--yellow); }
-.quarto-dark .worlds {            /* de noche: todo de la misma placa oscura, y el color, solo en las estrellas y las rutas */
-  --plate-hi: #2F384B; --plate-lo: #151A25; --side: #05070B; --edge: rgba(232, 235, 240, .14); --halo: #0C0E13;
-  --shade: rgba(0, 0, 0, .75); --shade-soft: rgba(0, 0, 0, .6); --brass-hi: #FFF0C4; --brass: #F2C14E; --brass-lo: #A87A18;
-  --sea-hi: #141922; --sea: #090C12; --sea-lo: #030406; --land-hi: #3A4459; --land-lo: #1B212D; --land-side: #05070B;
-  --coast: rgba(232, 235, 240, .24); --grid: rgba(232, 235, 240, .07); --glare: rgba(255, 255, 255, .10); --night: rgba(0, 0, 0, .55);
-  --talk-hi: #D3E2FF; --talk: #6B9BF2; --talk-lo: #2F5FB8;
-  --visit-hi: #FFB3B7; --visit: #EF4B55; --visit-lo: #9C1C29;
-  --teaching-hi: #FFF0C4; --teaching: #F2C14E; --teaching-lo: #A87A18;
-  --training-hi: #FFFFFF; --training: #D5DAE3; --training-lo: #7A8498;
+.quarto-dark .worlds {
+  --ocean: #141D2E; --ocean-deep: #0B101B; --land: #2B3449; --coast: #C9D2E0;
+  --glare: rgba(255, 255, 255, .09); --night: rgba(0, 0, 0, .5);
 }
 .about-page section.level2 { margin-top: 8px; scroll-margin-top: 66px; }
 .about-page h2 { border: 0; padding: 0; margin: 0 0 2px; font-size: clamp(1.8rem, 3.4vw, 2.4rem); text-align: center; }
@@ -38,9 +25,11 @@
 
 /* ── El globo ─────────────────────────────────────────────────────────────── */
 .worlds-globe { margin: 0; min-width: 0; }
-.worlds-stage { position: relative; width: min(100%, 620px, calc((100svh - 190px) * .9)); min-width: min(100%, 320px); margin: 0 auto; aspect-ratio: 540 / 598; }
-.worlds-stage canvas { display: block; width: 100%; height: 100%; border-radius: 18px; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.worlds-stage { position: relative; width: min(100%, 620px, calc(100svh - 190px)); min-width: min(100%, 320px); margin: 0 auto; aspect-ratio: 1; }
+.worlds-stage canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
 .worlds-stage canvas.zoomed { touch-action: none; }
+.worlds-stage canvas.grabbing { cursor: grabbing; }
+.worlds-stage canvas.over { cursor: pointer; }
 .worlds-stage canvas:focus:not(:focus-visible) { outline: 0; }
 .worlds-note { position: absolute; left: 50%; top: 50%; translate: -50% -50%; margin: 0; padding: 7px 14px; border-radius: 10px; width: max-content; max-width: 80%; text-align: center; background: color-mix(in srgb, var(--ink) 88%, transparent); color: var(--bg); font: 600 .8rem var(--f-mono); pointer-events: none; opacity: 0; transition: opacity .25s; }
 .worlds-note.show { opacity: 1; }
