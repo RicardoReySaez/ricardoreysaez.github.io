@@ -69,7 +69,7 @@
   /* ── colores y estampas ─────────────────────────────────────────────────── */
   const KINDS = ['talk', 'visit', 'teaching', 'training'], SHADES = ['-hi', '', '-lo'];
   const COLORS = ['ink', 'bg', 'plate-hi', 'plate-lo', 'edge', 'side', 'shade', 'shade-soft', 'brass-hi', 'brass', 'brass-lo', 'sea-hi', 'sea', 'sea-lo', 'land-hi', 'land-lo', 'land-side', 'coast', 'grid', 'glare', 'night', 'halo',
-    ...KINDS.flatMap((q) => SHADES.flatMap((s) => [q + s, `${q}-bead${s}`]))];
+    ...KINDS.flatMap((q) => SHADES.map((s) => q + s))];
   const three = (name) => SHADES.map((s) => C[name + s]);
   /** Una bola con su luz y su sombra, ya pintada: dibujarla es copiar la misma estampa. */
   function sphere(r, [hi, mid, lo], lift) {
@@ -81,7 +81,7 @@
   function paint() {
     const s = getComputedStyle(canvas); for (const v of COLORS) C[v] = s.getPropertyValue(`--${v}`).trim();
     S = { knob: sphere(9.5, three('brass'), 6), cap: sphere(5, three('brass'), 3) };
-    for (const q of KINDS) { S[q] = sphere(1.75, three(`${q}-bead`), 0); S[`${q}-lit`] = sphere(2.7, three(`${q}-bead`), 0); }
+    for (const q of KINDS) { S[q] = sphere(1.75, three(q), 0); S[`${q}-lit`] = sphere(2.7, three(q), 0); }
     version++;
   }
   /** Copia una estampa. Las del mapa miden siempre lo mismo en pantalla; las del soporte crecen con él. */

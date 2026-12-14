@@ -1,16 +1,15 @@
 /* El globo y el cuaderno de bitácora de About. El globo lo dibuja assets/js/worlds.html con estos colores. */
 .worlds, .worlds-key { --k-talk: var(--blue); --k-visit: var(--red); --k-teaching: #D6990F; --k-training: var(--silver); }
-.worlds {            /* de día: mar de esmalte azul, tierra y soporte de marfil, y el latón del tablero de Galton */
+.worlds {            /* de día: mar azul claro, de atlas, tierra y soporte de marfil, y el latón del tablero de Galton */
   --plate-hi: #FFFDF7; --plate-lo: #E6D8BE; --side: #B9A680; --edge: rgba(255, 255, 255, .85); --halo: #FFFDF7;
-  --shade: rgba(10, 22, 52, .46); --shade-soft: rgba(74, 56, 22, .26); --brass-hi: #FFEBB0; --brass: #DDA628; --brass-lo: #946A0C;
-  --sea-hi: #7FAAEC; --sea: #1E5BB8; --sea-lo: #123C80; --land-hi: #FFFDF7; --land-lo: #EBDFC9; --land-side: #B9A680;
-  --coast: rgba(90, 70, 30, .34); --grid: rgba(255, 255, 255, .13); --glare: rgba(255, 255, 255, .5); --night: rgba(8, 20, 50, .42);
-  /* cada color, con su luz y su sombra; «bead» son las bolitas de las rutas. El azul de los congresos va más claro que en la leyenda:
-     sobre el mar azul, el mismo tono parecería una estrella hueca, que es la de lo que fue online */
-  --talk-hi: #E3EDFF; --talk: #7BA9F6; --talk-lo: #2F70DA; --talk-bead-hi: #FFFFFF; --talk-bead: #BFD6FA; --talk-bead-lo: #7CA4E4;
-  --visit-hi: #F3979B; --visit: #C3242B; --visit-lo: #7D1118; --visit-bead-hi: #FFC4C7; --visit-bead: #EF4B55; --visit-bead-lo: #A51923;
-  --teaching-hi: #FFEBB0; --teaching: #DDA628; --teaching-lo: #946A0C; --teaching-bead-hi: #FFEBB0; --teaching-bead: #DDA628; --teaching-bead-lo: #946A0C;
-  --training-hi: #FFFFFF; --training: #8C96A8; --training-lo: #4E5869; --training-bead-hi: #FFFFFF; --training-bead: #D5DAE3; --training-bead-lo: #8C96A8;
+  --shade: rgba(74, 56, 22, .42); --shade-soft: rgba(74, 56, 22, .26); --brass-hi: #FFEBB0; --brass: #DDA628; --brass-lo: #946A0C;
+  --sea-hi: #E6F0F8; --sea: #BDD4E7; --sea-lo: #83A7CA; --land-hi: #FFFDF7; --land-lo: #EBDFC9; --land-side: #B9A680;
+  --coast: rgba(90, 70, 30, .34); --grid: rgba(20, 33, 61, .10); --glare: rgba(255, 255, 255, .5); --night: rgba(20, 33, 61, .30);
+  /* cada color de la leyenda, con su luz y su sombra */
+  --talk-hi: #8FB6F2; --talk: #1E5BB8; --talk-lo: #123C80;
+  --visit-hi: #F3979B; --visit: #C3242B; --visit-lo: #7D1118;
+  --teaching-hi: #FFEBB0; --teaching: #DDA628; --teaching-lo: #946A0C;
+  --training-hi: #FFFFFF; --training: #8C96A8; --training-lo: #4E5869;
 }
 .quarto-dark .worlds, .quarto-dark .worlds-key { --k-teaching: var(--yellow); }
 .quarto-dark .worlds {            /* de noche: todo de la misma placa oscura, y el color, solo en las estrellas y las rutas */
@@ -18,10 +17,10 @@
   --shade: rgba(0, 0, 0, .75); --shade-soft: rgba(0, 0, 0, .6); --brass-hi: #FFF0C4; --brass: #F2C14E; --brass-lo: #A87A18;
   --sea-hi: #141922; --sea: #090C12; --sea-lo: #030406; --land-hi: #3A4459; --land-lo: #1B212D; --land-side: #05070B;
   --coast: rgba(232, 235, 240, .24); --grid: rgba(232, 235, 240, .07); --glare: rgba(255, 255, 255, .10); --night: rgba(0, 0, 0, .55);
-  --talk-hi: #D3E2FF; --talk: #6B9BF2; --talk-lo: #2F5FB8; --talk-bead-hi: #D3E2FF; --talk-bead: #6B9BF2; --talk-bead-lo: #2F5FB8;
-  --visit-hi: #FFB3B7; --visit: #EF4B55; --visit-lo: #9C1C29; --visit-bead-hi: #FFB3B7; --visit-bead: #EF4B55; --visit-bead-lo: #9C1C29;
-  --teaching-hi: #FFF0C4; --teaching: #F2C14E; --teaching-lo: #A87A18; --teaching-bead-hi: #FFF0C4; --teaching-bead: #F2C14E; --teaching-bead-lo: #A87A18;
-  --training-hi: #FFFFFF; --training: #D5DAE3; --training-lo: #7A8498; --training-bead-hi: #FFFFFF; --training-bead: #D5DAE3; --training-bead-lo: #7A8498;
+  --talk-hi: #D3E2FF; --talk: #6B9BF2; --talk-lo: #2F5FB8;
+  --visit-hi: #FFB3B7; --visit: #EF4B55; --visit-lo: #9C1C29;
+  --teaching-hi: #FFF0C4; --teaching: #F2C14E; --teaching-lo: #A87A18;
+  --training-hi: #FFFFFF; --training: #D5DAE3; --training-lo: #7A8498;
 }
 .about-page section.level2 { margin-top: 8px; scroll-margin-top: 66px; }
 .about-page h2 { border: 0; padding: 0; margin: 0 0 2px; font-size: clamp(1.8rem, 3.4vw, 2.4rem); text-align: center; }
