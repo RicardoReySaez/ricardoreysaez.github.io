@@ -75,7 +75,7 @@ const figures = [[cv.counts.publications, 'publications', t('publications', 'pub
       <% for (const [icon, url, name] of social) { %><a href="<%= esc(url) %>" aria-label="<%= esc(name) %>" title="<%= esc(name) %>"><span class="ico ico-<%= icon %>"></span></a><% } %>
     </nav>
   </div>
-  <a class="cv-pdf" href="<%= pdf %>" download="Rey-Saez_CV.pdf"><i class="bi bi-file-earmark-arrow-down" aria-hidden="true"></i> <%= t('Download PDF', 'Descargar PDF') %><% if (es) { %> <small>(en inglés)</small><% } %></a>
+  <a class="cv-pdf" href="<%= pdf %>" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> <%= t('View PDF', 'Ver PDF') %><% if (es) { %> <small>(en inglés)</small><% } %></a>
 </header>
 
 <ul class="figures">
